@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrations admin | Giant Strides</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <img src="/logo.png" alt="Giant Strides Online School" class="logo" width="176" height="88">
+      <span class="badge">Admin</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" id="login-view">
+      <h1>Admin sign in</h1>
+      <form id="login-form">
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit" id="login-btn">Sign in</button>
+      </form>
+    </section>
+
+    <section id="dashboard-view" hidden>
+      <div class="card">
+        <div class="header-inner" style="padding:0">
+          <h1 style="margin:0">Registrations</h1>
+          <button class="btn btn-secondary" type="button" id="logout-btn">Sign out</button>
+        </div>
+        <p class="note" id="admin-email"></p>
+        <div class="toolbar">
+          <div class="field"><label for="search">Search</label><input id="search" type="search" placeholder="Name, phone, email, school"></div>
+          <div class="field"><label for="status-filter">Status</label>
+            <select id="status-filter"><option value="">All</option><option value="new">new</option><option value="contacted">contacted</option><option value="paid">paid</option></select>
+          </div>
+          <a class="btn btn-secondary" id="export-btn" href="/api/admin/registrations.csv" download="registrations.csv">Export CSV</a>
+        </div>
+        <p id="total-count"></p>
+        <p class="form-error" id="admin-error" role="alert" hidden></p>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Submitted (UTC)</th><th>Student</th><th>Phone</th><th>Status</th><th>WhatsApp</th><th>Update</th><th>Details</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="note" id="empty-note" hidden>No registrations match this filter.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer"><a href="/">Registration page</a></footer>
+  <script src="/admin.js?v=3" defer></script>
+</body>
+</html>

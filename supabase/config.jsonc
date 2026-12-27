@@ -1,0 +1,28 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "giant-strides-portal",
+  "api": {
+    "enabled": true,
+    "port": 54321
+  },
+  "db": {
+    "port": 54322,
+    "major_version": 17
+  },
+  "studio": {
+    "enabled": true,
+    "port": 54323,
+    "api_url": "http://127.0.0.1"
+  },
+  // Local email testing server (mail inbox at http://127.0.0.1:54324)
+  "local_smtp": {
+    "enabled": true,
+    "port": 54324
+  },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:8787",
+    "additional_redirect_urls": ["http://localhost:8787"],
+    "enable_signup": false
+  }
+}

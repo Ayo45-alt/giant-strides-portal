@@ -1,0 +1,19 @@
+# Copy to .dev.vars and fill in. .dev.vars is gitignored.
+# Local Supabase prints the URL and keys when you run `npm run db:start`.
+SUPABASE_URL="http://127.0.0.1:54321"
+SUPABASE_ANON_KEY="paste-local-anon-key"
+SUPABASE_SERVICE_ROLE_KEY="paste-local-service-role-key"
+
+# Cloudflare Turnstile TEST keys (always pass / always block):
+# https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+TURNSTILE_SITE_KEY="1x00000000000000000000AA"
+TURNSTILE_SECRET_KEY="1x0000000000000000000000000000000AA"
+
+# Comma-separated admin emails allowed into /admin (local fake address)
+ADMIN_EMAILS="admin@example.test"
+
+# Replace with the real group link before launch
+WHATSAPP_LINK="https://chat.whatsapp.com/FAKE-LOCAL-TEST-LINK"
+
+# Leave empty to skip the Meta Pixel
+META_PIXEL_ID=""

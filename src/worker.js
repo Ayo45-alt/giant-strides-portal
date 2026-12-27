@@ -1,0 +1,260 @@
+import { validateRegistration, STATUSES } from './lib/validation.js';
+import { supabaseRequest, verifyTurnstile, signInAdmin, getAdminSession, clearAuthCookies, authCookies, isAllowedAdmin } from './lib/supabase.js';
+import { toCsv } from './lib/csv.js';
+
+const BASE_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin'
+};
+
+function json(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      ...BASE_HEADERS,
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...extraHeaders
+    }
+  });
+}
+
+function withCookies(response, cookies) {
+  for (const value of cookies || []) response.headers.append('Set-Cookie', value);
+  return response;
+}
+
+async function requireAdmin(request, env) {
+  const session = await getAdminSession(request, env);
+  if (!session.user) {
+    return { response: json({ error: 'Please sign in.' }, 401), cookies: session.cookies };
+  }
+  if (!isAllowedAdmin(session.user.email, env.ADMIN_EMAILS)) {
+    return { response: json({ error: 'This email is not on the admin allowlist.' }, 403) };
+  }
+  return { email: session.user.email, cookies: session.cookies };
+}
+
+async function loadRegistrations(env, { q = '', status = '' } = {}) {
+  const result = await supabaseRequest(env, '/rest/v1/registrations?select=*&order=created_at.desc&limit=2000');
+  if (!result.ok) return { error: 'Could not load registrations.', status: 502 };
+  let rows = Array.isArray(result.data) ? result.data : [];
+  if (status && STATUSES.includes(status)) rows = rows.filter(r => r.status === status);
+  const needle = String(q || '').trim().toLowerCase();
+  if (needle) {
+    rows = rows.filter(r => [
+      r.student_full_name, r.student_phone, r.student_email,
+      r.guardian_full_name, r.guardian_phone, r.secondary_school,
+      r.intended_course, r.state_of_residence
+    ].some(v => String(v || '').toLowerCase().includes(needle)));
+  }
+  return { rows };
+}
+
+async function serveAsset(request, env, pathname) {
+  const pageMap = {
+    '/': '/index.html',
+    '/admin': '/admin.html',
+    '/admin/registration': '/admin-detail.html',
+    '/admin-detail': '/admin-detail.html',
+    '/privacy': '/privacy.html'
+  };
+  const registrationPageMatch = pathname.match(/^\/admin\/registration\/([0-9a-f-]{36})$/i);
+  const target = registrationPageMatch
+    ? `/admin-detail?id=${encodeURIComponent(registrationPageMatch[1])}`
+    : (pageMap[pathname] || pathname);
+  const assetRequest = target === pathname
+    ? request
+    : new Request(new URL(target, request.url), request);
+  const response = await env.ASSETS.fetch(assetRequest);
+  if (response.status === 404 && !pathname.includes('.')) {
+    return new Response('Not found', { status: 404, headers: BASE_HEADERS });
+  }
+  return response;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const { pathname } = url;
+    const method = request.method;
+
+    if (pathname === '/api/config' && method === 'GET') {
+      return json({
+        turnstileSiteKey: env.TURNSTILE_SITE_KEY || '',
+        whatsappLink: env.WHATSAPP_LINK || '',
+        metaPixelId: env.META_PIXEL_ID || ''
+      });
+    }
+
+    if (pathname === '/api/admin/password-reset' && method === 'POST') {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
+      const token = typeof body.accessToken === 'string' ? body.accessToken : '';
+      const password = typeof body.password === 'string' ? body.password : '';
+      if (!token || password.length < 10 || password.length > 128) {
+        return json({ error: 'Use a password between 10 and 128 characters.' }, 400);
+      }
+      const updated = await supabaseRequest(env, '/auth/v1/user', {
+        method: 'PUT',
+        token,
+        body: { password }
+      });
+      if (!updated.ok) return json({ error: 'This reset link is invalid or has expired. Request a new one.' }, 400);
+      return json({ ok: true });
+    }
+
+    if (pathname === '/api/registrations' && method === 'POST') {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
+
+      const validation = validateRegistration(body);
+      if (!validation.ok) {
+        return json({ error: 'Please check the highlighted fields.', errors: validation.errors }, 400);
+      }
+
+      const turnstileOk = await verifyTurnstile(env, body.turnstileToken, request.headers.get('CF-Connecting-IP'));
+      if (!turnstileOk) {
+        return json({ error: 'Robot check failed. Please refresh the page and try again.' }, 400);
+      }
+
+      const result = await supabaseRequest(env, '/rest/v1/registrations', {
+        method: 'POST',
+        body: validation.data,
+        extraHeaders: { Prefer: 'return=representation' }
+      });
+      if (result.ok) {
+        const registration = Array.isArray(result.data) ? result.data[0] : result.data;
+        return json({ ok: true, registrationId: registration?.id || null }, 201);
+      }
+
+      const pgCode = result.data?.code;
+      if (result.status === 409 || pgCode === '23505') {
+        return json({
+          error: 'This registration has already been submitted with the same student name and phone number. Please contact our programme team if you need to make a correction.'
+        }, 409);
+      }
+      console.error('Registration insert failed:', result.status, pgCode || 'unknown error');
+      return json({ error: 'We could not save your details right now. Please try again.' }, 502);
+    }
+
+    if (pathname === '/api/admin/login' && method === 'POST') {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
+      let result;
+      try {
+        result = await signInAdmin(request, env, body.email, body.password);
+      } catch (error) {
+        console.error('Admin sign-in request failed:', error.message);
+        return json({ error: 'We could not sign you in right now. Please try again.' }, 502);
+      }
+      if (!result.ok || !result.data?.access_token) {
+        return json({ error: 'Incorrect email or password.' }, 401);
+      }
+      if (!isAllowedAdmin(result.data.user?.email, env.ADMIN_EMAILS)) {
+        return json({ error: 'This email is not on the admin allowlist.' }, 403);
+      }
+      return withCookies(
+        json({ email: result.data.user.email }),
+        authCookies(request, result.data.access_token, result.data.refresh_token)
+      );
+    }
+
+    if (pathname === '/api/admin/logout' && method === 'POST') {
+      return withCookies(json({ ok: true }), clearAuthCookies(request));
+    }
+
+    if (pathname === '/api/admin/me' && method === 'GET') {
+      const admin = await requireAdmin(request, env);
+      if (admin.response) return withCookies(admin.response, admin.cookies);
+      return withCookies(json({ email: admin.email }), admin.cookies);
+    }
+
+    if (pathname.startsWith('/api/admin/')) {
+      const admin = await requireAdmin(request, env);
+      if (admin.response) return withCookies(admin.response, admin.cookies);
+
+      if (pathname === '/api/admin/registrations' && method === 'GET') {
+        const loaded = await loadRegistrations(env, {
+          q: url.searchParams.get('q') || '',
+          status: url.searchParams.get('status') || ''
+        });
+        if (loaded.error) return json({ error: loaded.error }, loaded.status);
+        return withCookies(json({ rows: loaded.rows, total: loaded.rows.length }), admin.cookies);
+      }
+
+      if (pathname === '/api/admin/registrations.csv' && method === 'GET') {
+        const loaded = await loadRegistrations(env, {
+          q: url.searchParams.get('q') || '',
+          status: url.searchParams.get('status') || ''
+        });
+        if (loaded.error) return json({ error: loaded.error }, loaded.status);
+        return withCookies(new Response(toCsv(loaded.rows), {
+          status: 200,
+          headers: {
+            ...BASE_HEADERS,
+            'Content-Type': 'text/csv; charset=utf-8',
+            'Content-Disposition': 'attachment; filename="registrations.csv"',
+            'Cache-Control': 'no-store'
+          }
+        }), admin.cookies);
+      }
+
+      const match = pathname.match(/^\/api\/admin\/registrations\/([0-9a-f-]{36})$/i);
+      if (match && method === 'GET') {
+        const loaded = await supabaseRequest(env, `/rest/v1/registrations?id=eq.${match[1]}&limit=1`);
+        const row = Array.isArray(loaded.data) ? loaded.data[0] : null;
+        if (!loaded.ok) return json({ error: 'Could not load registration.' }, 502);
+        if (!row) return json({ error: 'Registration not found.' }, 404);
+        return withCookies(json({ row }), admin.cookies);
+      }
+      if (match && method === 'PATCH') {
+        let body;
+        try { body = await request.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
+        const status = body.status;
+        if (!STATUSES.includes(status)) return json({ error: 'Invalid status.' }, 400);
+
+        const existing = await supabaseRequest(env, `/rest/v1/registrations?id=eq.${match[1]}&select=status`);
+        const previous = Array.isArray(existing.data) ? existing.data[0]?.status : null;
+        if (!previous) return json({ error: 'Registration not found.' }, 404);
+
+        const updated = await supabaseRequest(env, `/rest/v1/registrations?id=eq.${match[1]}`, {
+          method: 'PATCH',
+          body: { status },
+          extraHeaders: { Prefer: 'return=representation' }
+        });
+        if (!updated.ok) return json({ error: 'Could not update status.' }, 502);
+        const row = Array.isArray(updated.data) ? updated.data[0] : null;
+        if (!row) return json({ error: 'Registration not found.' }, 404);
+
+        await supabaseRequest(env, '/rest/v1/audit_log', {
+          method: 'POST',
+          body: {
+            actor_email: admin.email,
+            action: 'status_change',
+            table_name: 'registrations',
+            record_id: match[1],
+            details: { from: previous, to: status }
+          }
+        });
+        return withCookies(json({ row }), admin.cookies);
+      }
+
+      return json({ error: 'Not found.' }, 404);
+    }
+
+    const whatsappMatch = pathname.match(/^\/api\/registrations\/([0-9a-f-]{36})\/whatsapp-click$/i);
+    if (whatsappMatch && method === 'POST') {
+      const updated = await supabaseRequest(env, `/rest/v1/registrations?id=eq.${whatsappMatch[1]}`, {
+        method: 'PATCH',
+        body: { whatsapp_joined_at: new Date().toISOString() },
+        extraHeaders: { Prefer: 'return=minimal' }
+      });
+      if (!updated.ok) return json({ error: 'Could not record the click.' }, 502);
+      return json({ ok: true });
+    }
+
+    return serveAsset(request, env, pathname);
+  }
+};
