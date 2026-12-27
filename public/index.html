@@ -132,7 +132,7 @@
           <h2>Review & submit</h2>
           <p class="note">All four statements must be ticked. Read our <a href="/privacy">privacy notice (DRAFT)</a>.</p>
           <div class="check-stack"><label><input type="checkbox" name="consent_programme"> I understand that this is a three-month UTME preparation programme.</label><label><input type="checkbox" name="consent_no_auto_enrolment"> I understand that completing this form does not automatically confirm my enrolment.</label><label><input type="checkbox" name="consent_updates"> I agree to receive programme updates and registration information through WhatsApp or email.</label><label><input type="checkbox" name="consent_minor"> If I am registering a minor, I confirm that I am the parent or authorised guardian.</label></div>
-          <p class="field-error" data-error-for="consent"></p><div class="field"><div id="turnstile-widget"></div><p class="field-error" data-error-for="turnstile"></p></div><p class="form-error" id="form-error" role="alert" hidden></p>
+          <p class="field-error" data-error-for="consent"></p><div class="field"><div id="turnstile-widget"></div><p class="field-error" data-error-for="turnstile" role="alert"></p><button type="button" class="btn btn-secondary turnstile-retry" id="turnstile-retry" hidden>Retry robot check</button></div><p class="form-error" id="form-error" role="alert" hidden></p>
         </section>
         <div class="nav-buttons"><button type="button" class="btn btn-secondary" id="back-btn" hidden>Back</button><button type="button" class="btn btn-primary" id="next-btn">Next step</button><button type="submit" class="btn btn-primary" id="submit-btn" hidden>Submit registration</button></div>
       </form>

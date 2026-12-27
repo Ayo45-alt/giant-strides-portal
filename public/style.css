@@ -84,6 +84,7 @@ input.invalid, select.invalid, textarea.invalid { border-color: var(--error); }
 .success h1 { font-size: 1.5rem; margin-bottom: 14px; }
 .success p { color: var(--muted); }
 .success .btn { width: auto; margin: 10px 0 14px; padding: 12px 20px; }
+.turnstile-retry { width: auto; margin-top: 8px; min-height: 40px; padding: 8px 14px; }
 .reset-view { max-width: 520px; margin: 48px auto; padding: 30px; }
 .reset-view h1 { margin-bottom: 8px; }
 .reset-view .btn { width: 100%; margin-top: 6px; }

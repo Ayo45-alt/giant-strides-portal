@@ -18,6 +18,7 @@
   const resetForm = document.getElementById('reset-form');
   const resetError = document.getElementById('reset-error');
   const resetSuccess = document.getElementById('reset-success');
+  const turnstileRetry = document.getElementById('turnstile-retry');
   const stepHeading = document.getElementById('step-heading');
   const stepDescription = document.getElementById('step-description');
   const mobileProgressFill = document.getElementById('mobile-progress-fill');
@@ -37,6 +38,7 @@
   let config = {};
   let fbqReady = false;
   let registrationId = null;
+  let turnstileLoadAttempt = 0;
 
   function loadState() {
     try {
@@ -193,26 +195,56 @@
     window.fbq('track', 'PageView');
   }
 
+  function turnstileError(message, code) {
+    turnstileToken = '';
+    const suffix = code ? ` (Error code: ${String(code)})` : '';
+    setError('turnstile', `${message}${suffix}`);
+    if (turnstileRetry) turnstileRetry.hidden = false;
+  }
+
   function loadTurnstile(siteKey) {
     if (!siteKey) {
-      setError('turnstile', 'Robot check is not configured. Please contact the programme team.');
+      turnstileError('Robot check is not configured. Please contact the programme team.');
       return;
     }
     const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    const attempt = ++turnstileLoadAttempt;
+    script.src = `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&attempt=${attempt}`;
     script.async = true;
     script.defer = true;
     script.onload = () => {
-      if (!window.turnstile) return;
+      if (!window.turnstile) {
+        turnstileError('Robot check could not start. Please tap Retry.');
+        return;
+      }
       turnstileWidget = window.turnstile.render('#turnstile-widget', {
         sitekey: siteKey,
-        callback: token => { turnstileToken = token; setError('turnstile', ''); },
+        callback: token => {
+          turnstileToken = token;
+          setError('turnstile', '');
+          if (turnstileRetry) turnstileRetry.hidden = true;
+        },
         'expired-callback': () => { turnstileToken = ''; },
-        'error-callback': () => { turnstileToken = ''; }
+        'error-callback': code => turnstileError('Robot check could not load. Please tap Retry.', code)
       });
     };
-    script.onerror = () => setError('turnstile', 'Robot check could not load. Check your internet connection and refresh the page.');
+    script.onerror = () => turnstileError('Robot check could not load. Check your internet connection, then tap Retry.');
     document.head.appendChild(script);
+  }
+
+  if (turnstileRetry) {
+    turnstileRetry.addEventListener('click', () => {
+      turnstileRetry.hidden = true;
+      setError('turnstile', '');
+      turnstileToken = '';
+      if (turnstileWidget !== null && window.turnstile) {
+        try { window.turnstile.remove(turnstileWidget); } catch { /* retry with a fresh widget */ }
+        turnstileWidget = null;
+      }
+      const widget = document.getElementById('turnstile-widget');
+      if (widget) widget.textContent = '';
+      loadTurnstile(config.turnstileSiteKey);
+    });
   }
 
   function collectForm() {
