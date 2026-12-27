@@ -6,6 +6,7 @@
   const subtitle = document.getElementById('detail-subtitle');
   const error = document.getElementById('detail-error');
   const grid = document.getElementById('detail-grid');
+  const deleteButton = document.getElementById('delete-registration');
 
   const fields = [
     ['Student full name', 'student_full_name'], ['Student phone', 'student_phone'],
@@ -52,7 +53,25 @@
       dd.textContent = value(row, key);
       grid.append(dt, dd);
     }
+    deleteButton.hidden = false;
   }
+
+  deleteButton.addEventListener('click', async () => {
+    const name = title.textContent || 'this registration';
+    if (!window.confirm(`Delete ${name}? This permanently removes the registration and cannot be undone.`)) return;
+    deleteButton.disabled = true;
+    error.hidden = true;
+    try {
+      const response = await fetch(`/api/admin/registrations/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Could not delete registration.');
+      window.location.href = '/admin';
+    } catch (err) {
+      error.textContent = err.message;
+      error.hidden = false;
+      deleteButton.disabled = false;
+    }
+  });
 
   if (!id) {
     error.textContent = 'This registration link is invalid.';

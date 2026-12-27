@@ -240,6 +240,27 @@ export default {
         });
         return withCookies(json({ row }), admin.cookies);
       }
+      if (match && method === 'DELETE') {
+        const deleted = await supabaseRequest(env, `/rest/v1/registrations?id=eq.${match[1]}`, {
+          method: 'DELETE',
+          extraHeaders: { Prefer: 'return=representation' }
+        });
+        if (!deleted.ok) return json({ error: 'Could not delete registration.' }, 502);
+        const row = Array.isArray(deleted.data) ? deleted.data[0] : null;
+        if (!row) return json({ error: 'Registration not found.' }, 404);
+
+        await supabaseRequest(env, '/rest/v1/audit_log', {
+          method: 'POST',
+          body: {
+            actor_email: admin.email,
+            action: 'delete',
+            table_name: 'registrations',
+            record_id: match[1],
+            details: { student_full_name: row.student_full_name, student_phone: row.student_phone }
+          }
+        });
+        return withCookies(json({ ok: true }), admin.cookies);
+      }
 
       return json({ error: 'Not found.' }, 404);
     }
