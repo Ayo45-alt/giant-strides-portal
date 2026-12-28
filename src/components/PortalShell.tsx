@@ -23,6 +23,8 @@ import {
   X,
   ClipboardList,
   AlertTriangle,
+  BookOpen,
+  Sparkles,
 } from 'lucide-react';
 import { useAuth } from './AuthProvider';
 import { BrandLogo, SubscriptionBadge } from './BrandUI';
@@ -45,6 +47,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   const studentNav: NavItem[] = [
     { label: 'Dashboard', href: '/dashboard', icon: <LayoutDashboard className="h-5 w-5" /> },
     { label: 'Submit Score', href: '/submit-score', icon: <PlusCircle className="h-5 w-5" />, highlight: true },
+    { label: 'Practice & Goals', href: '/practice', icon: <Sparkles className="h-5 w-5" /> },
     { label: 'My Performance', href: '/performance', icon: <TrendingUp className="h-5 w-5" /> },
     { label: 'Score History', href: '/history', icon: <History className="h-5 w-5" /> },
     { label: 'Timetable', href: '/timetable', icon: <Calendar className="h-5 w-5" /> },
@@ -57,12 +60,13 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   const managerNav: NavItem[] = [
     { label: 'Overview', href: '/manager', icon: <LayoutDashboard className="h-5 w-5" /> },
     { label: 'Students', href: '/manager/students', icon: <Users className="h-5 w-5" /> },
+    { label: 'Courses & Bank', href: '/manager/subjects', icon: <BookOpen className="h-5 w-5" /> },
     { label: 'Daily Monitor', href: '/manager/submissions', icon: <CheckSquare className="h-5 w-5" /> },
     { label: 'Classes & Attendance', href: '/manager/classes', icon: <Calendar className="h-5 w-5" /> },
     { label: 'Mock Exams', href: '/manager/assessments', icon: <Award className="h-5 w-5" /> },
     { label: 'Subscriptions', href: '/manager/subscriptions', icon: <CreditCard className="h-5 w-5" /> },
     { label: 'Reminders & Alerts', href: '/manager/notifications', icon: <Bell className="h-5 w-5" /> },
-    { label: 'Reports & Ranks', href: '/manager/reports', icon: <FileBarChart2 className="h-5 w-5" /> },
+    { label: 'Reports & Analytics', href: '/manager/reports', icon: <FileBarChart2 className="h-5 w-5" /> },
   ];
 
   const tutorNav: NavItem[] = [

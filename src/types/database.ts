@@ -209,3 +209,28 @@ export interface ExternalRegistration {
   created_at: string;
   provisioned?: boolean;
 }
+
+export interface PracticeQuestion {
+  id: string;
+  subject_id: string;
+  question_text: string;
+  option_a: string;
+  option_b: string;
+  option_c: string;
+  option_d: string;
+  correct_option: 'A' | 'B' | 'C' | 'D';
+  explanation: string | null;
+  difficulty: 'easy' | 'medium' | 'hard';
+  is_active: boolean;
+  subject?: Subject;
+}
+
+export interface StudentGoal {
+  id: string;
+  student_id: string;
+  daily_target_sessions: number;
+  daily_target_score: number;
+  xp_points: number;
+  badges: string[];
+  updated_at: string;
+}
