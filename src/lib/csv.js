@@ -56,8 +56,8 @@ export const INTEREST_CSV_COLUMNS = [
 ];
 
 const PAYMENT_LABELS = {
-  monthly: 'Monthly ₦15,000',
-  full: 'Full three months ₦40,000',
+  monthly: 'Monthly ₦20,000',
+  full: 'Full three months ₦55,000',
   enquiry: 'I would like to make further enquiries'
 };
 
@@ -90,8 +90,8 @@ export function toCsv(rows) {
 
 export function toInterestCsv(rows) {
   const labels = {
-    monthly_15000: '₦15,000 monthly for three months',
-    full_40000: '₦40,000 upfront for the full programme',
+    monthly_15000: '₦20,000 monthly for three months',
+    full_40000: '₦55,000 upfront for the full programme',
     enquire: 'Further enquiries'
   };
   const lines = [INTEREST_CSV_COLUMNS.map(([, label]) => csvCell(label)).join(',')];

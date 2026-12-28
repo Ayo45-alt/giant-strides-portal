@@ -25,13 +25,13 @@
 
   const STATUS_LABELS = { new: 'new', contacted: 'contacted', paid: 'paid' };
   const PAYMENT_LABELS = {
-    monthly: 'Monthly ₦15,000',
-    full: 'Full three months ₦40,000',
+    monthly: 'Monthly ₦20,000',
+    full: 'Full three months ₦55,000',
     enquiry: 'I would like to make further enquiries'
   };
   const INTEREST_PAYMENT_LABELS = {
-    monthly_15000: '₦15,000 monthly',
-    full_40000: '₦40,000 upfront',
+    monthly_15000: '₦20,000 monthly',
+    full_40000: '₦55,000 upfront',
     enquire: 'Further enquiries'
   };
   const READY_LABELS = {

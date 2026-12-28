@@ -27,8 +27,8 @@
   ];
 
   const paymentLabels = {
-    monthly: 'Paid monthly — ₦15,000 per month',
-    full: 'Paid once for all 3 months — ₦40,000 total',
+    monthly: 'Paid monthly — ₦20,000 per month',
+    full: 'Paid once for all 3 months — ₦55,000 total',
     enquiry: 'Further enquiries requested'
   };
 

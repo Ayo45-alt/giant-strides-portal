@@ -30,8 +30,8 @@ export const DEVICES = [
 ];
 
 export const PAYMENT_OPTIONS = {
-  monthly: 'Monthly ₦15,000',
-  full: 'Full three months ₦40,000',
+  monthly: 'Monthly ₦20,000',
+  full: 'Full three months ₦55,000',
   enquiry: 'I would like to make further enquiries'
 };
 
