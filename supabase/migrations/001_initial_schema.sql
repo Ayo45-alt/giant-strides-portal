@@ -512,6 +512,14 @@ CREATE POLICY "audit_logs_insert_auth" ON public.audit_logs FOR INSERT TO authen
   WITH CHECK (actor_id = auth.uid());
 
 -- 20. DEFAULT PROGRAMME SEED (Cohort + Core UTME Subjects ONLY, zero dummy student records)
+-- 21. EXPLICIT GRANTS (ensures service_role, authenticated & anon work on restricted projects)
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT SELECT ON public.cohorts, public.subjects TO anon;
+
 INSERT INTO public.cohorts (name, programme_type, description, daily_deadline_time, grace_period_days, monthly_fee_ngn)
 VALUES ('UTME 2027 Cohort A', 'UTME', 'Giant Strides Flagship UTME Accountability & Preparation Cohort', '21:00:00', 3, 20000.00)
 ON CONFLICT DO NOTHING;
