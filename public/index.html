@@ -1,167 +1,67 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>UTME Success Bootcamp 2027 | Giant Strides Online School</title>
-  <meta name="description" content="Register your interest for the Giant Strides Online School UTME Success Bootcamp 2027.">
+  <meta name="description" content="Conquer next UTME and get into your dream university with the Giant Strides UTME Success Bootcamp 2027.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="landing-v3">
   <header class="site-header">
     <div class="wrap header-inner">
       <img src="/logo.png" alt="Giant Strides Online School" class="logo" width="1774" height="887">
     </div>
   </header>
-
-  <main class="wrap">
-    <section class="landing-view" id="landing-view">
-      <div class="landing-heading">
-        <p class="eyebrow">2027 UTME PREPARATION PROGRAMME</p>
-        <h1>UTME Success Bootcamp <span>2027</span></h1>
-        <p>Are you preparing for the 2027 UTME? Don't prepare alone. Join our structured three-month preparation programme designed to help candidates build consistency, improve their performance and prepare confidently for the examination.</p>
+  <main class="wrap landing-v2-main">
+    <section class="landing-v2-hero">
+      <img src="/logo.png" alt="Giant Strides Online School" class="landing-v2-logo" width="1774" height="887">
+      <div class="landing-v2-hero-copy">
+        <p class="eyebrow">GIANT STRIDES ONLINE SCHOOL</p>
+        <h1>Conquer your next UTME.<br><span>Enter your dream university.</span></h1>
+        <p class="landing-v2-kicker">UTME SUCCESS BOOTCAMP 2027</p>
+        <p class="landing-v2-description">A structured three-month preparation programme, in partnership with Exam Guide, to help students prepare consistently and approach the examination with confidence.</p>
+        <a class="btn landing-v2-cta" href="/register/form">Register your interest <svg class="link-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg></a>
       </div>
-      <div class="landing-grid">
-        <section class="info-panel">
-          <h2>What the programme offers</h2>
-          <ul class="offers">
-            <li>Daily CBT practice and score submission</li>
-            <li>Weekly online teaching sessions</li>
-            <li>Weekly mock examinations</li>
-            <li>Continuous monitoring of students' performance</li>
-            <li>Identification of subject weaknesses and learning gaps</li>
-            <li>Structured revision and examination preparation</li>
-            <li>Student accountability and progress tracking</li>
-          </ul>
-        </section>
-        <aside class="enrol-panel">
-          <div class="price-row"><span>Duration</span><strong>January – March 2027</strong></div>
-          <div class="price-row"><span>Paid monthly</span><strong>₦20,000 / month</strong></div>
-          <div class="price-row"><span>Paid once for all 3 months</span><strong>₦57,000 total</strong></div>
-          <p>Complete this form to register your interest. Our programme team will contact you with further information about payment and onboarding.</p>
-          <button type="button" class="btn btn-primary start-btn" id="start-registration">Start registration</button>
-        </aside>
+      <div class="landing-v2-hero-note">
+        <span class="landing-v2-note-dot"></span>
+        <span>January – March 2027</span>
       </div>
     </section>
 
-    <div id="form-view" hidden>
-      <div class="registration-layout">
-        <aside class="registration-sidebar">
-          <button type="button" class="back-to-intro" id="back-to-intro">← Back to programme details</button>
-          <div class="sidebar-heading">
-            <p class="eyebrow">REGISTRATION</p>
-            <h1>Register for the<br>2027 Bootcamp</h1>
-            <p>Complete each section to register your interest.</p>
-          </div>
-          <button type="button" class="progress-toggle" id="progress-toggle" aria-expanded="false">View registration progress</button>
-          <div class="sidebar-progress" aria-label="Registration progress">
-            <p class="sidebar-label">Registration progress</p>
-            <div class="progress-bar"><div id="progress-fill"></div></div>
-            <div class="progress-steps">
-              <span data-step="1" class="active"><b>1</b><em>Student information</em></span>
-              <span data-step="2"><b>2</b><em>Parent / guardian</em></span>
-              <span data-step="3"><b>3</b><em>UTME preparation</em></span>
-              <span data-step="4"><b>4</b><em>Programme & payment</em></span>
-              <span data-step="5"><b>5</b><em>Review & submit</em></span>
-            </div>
-          </div>
-          <div class="help-box"><strong>Need help?</strong><br><span>Our programme team will contact you after you submit this form.</span></div>
-        </aside>
-        <div class="form-content">
-          <div class="form-content-heading">
-            <p class="eyebrow">UTME SUCCESS BOOTCAMP 2027</p>
-            <h2 id="step-heading">Student information</h2>
-            <p id="step-description">Tell us about the student registering for the programme.</p>
-          </div>
-          <div class="mobile-progress" aria-label="Form progress">
-            <div class="progress-bar"><div id="mobile-progress-fill"></div></div>
-            <span id="mobile-progress-label">Step 1 of 5</span>
-          </div>
-          <form id="registration-form" novalidate>
-        <!-- 1. Student information -->
-        <section class="card form-section" data-section="1">
-          <h2>Student information</h2>
-          <div class="field"><label for="student_full_name">Full name <span class="req">*</span></label><input id="student_full_name" name="student_full_name" type="text" autocomplete="name" required maxlength="120"><p class="field-error" data-error-for="student_full_name"></p></div>
-          <div class="field"><label for="student_phone">Phone number <span class="req">*</span></label><input id="student_phone" name="student_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0803 123 4567" required><p class="hint">Nigerian number. We will normalise it to +234.</p><p class="field-error" data-error-for="student_phone"></p></div>
-          <div class="field"><label for="student_email">Email address <span class="req">*</span></label><input id="student_email" name="student_email" type="email" autocomplete="email" required maxlength="254"><p class="field-error" data-error-for="student_email"></p></div>
-          <div class="field"><label for="date_of_birth">Date of birth <span class="req">*</span></label><input id="date_of_birth" name="date_of_birth" type="date" required><p class="field-error" data-error-for="date_of_birth"></p></div>
-          <div class="field"><label for="gender">Gender (optional)</label><select id="gender" name="gender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
-          <div class="field"><label for="state_of_residence">State of residence <span class="req">*</span></label><select id="state_of_residence" name="state_of_residence" required><option value="">Select state</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>FCT Abuja</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option></select><p class="field-error" data-error-for="state_of_residence"></p></div>
-          <div class="field"><label for="secondary_school">Current or most recent secondary school <span class="req">*</span></label><input id="secondary_school" name="secondary_school" type="text" required maxlength="200"><p class="field-error" data-error-for="secondary_school"></p></div>
-          <div class="field"><label for="educational_status">Educational status <span class="req">*</span></label><select id="educational_status" name="educational_status" required><option value="">Select</option><option>SS3 Student</option><option>Recently Graduated</option><option>Awaiting Results</option><option>Other</option></select><p class="field-error" data-error-for="educational_status"></p></div>
-        </section>
+    <section class="landing-v2-highlights" aria-label="Programme highlights">
+      <div><strong>Live classes</strong><span>Every Saturday</span></div>
+      <div><strong>Daily CBT</strong><span>Practice and scores</span></div>
+      <div><strong>Weekly mocks</strong><span>Track your progress</span></div>
+    </section>
 
-        <!-- 2. Parent/guardian -->
-        <section class="card form-section" data-section="2" hidden>
-          <h2>Parent / guardian details</h2>
-          <div class="field"><label for="guardian_full_name">Full name <span class="req">*</span></label><input id="guardian_full_name" name="guardian_full_name" type="text" required maxlength="120"><p class="field-error" data-error-for="guardian_full_name"></p></div>
-          <div class="field"><label for="guardian_phone">Phone number <span class="req">*</span></label><input id="guardian_phone" name="guardian_phone" type="tel" inputmode="tel" placeholder="0803 123 4567" required><p class="field-error" data-error-for="guardian_phone"></p></div>
-          <div class="field"><label for="guardian_email">Email address (optional)</label><input id="guardian_email" name="guardian_email" type="email" maxlength="254"><p class="field-error" data-error-for="guardian_email"></p></div>
-          <div class="field"><label for="guardian_relationship">Relationship <span class="req">*</span></label><select id="guardian_relationship" name="guardian_relationship" required><option value="">Select</option><option>Father</option><option>Mother</option><option>Guardian</option><option>Other</option></select><p class="field-error" data-error-for="guardian_relationship"></p></div>
-        </section>
-
-        <!-- 3. UTME preparation -->
-        <section class="card form-section" data-section="3" hidden>
-          <h2>UTME preparation</h2>
-          <div class="field"><label for="first_time_utme">First time writing UTME? <span class="req">*</span></label><select id="first_time_utme" name="first_time_utme" required><option value="">Select</option><option>Yes</option><option>No</option></select><p class="field-error" data-error-for="first_time_utme"></p></div>
-          <div class="field"><label for="intended_course">Intended course <span class="req">*</span></label><input id="intended_course" name="intended_course" type="text" required maxlength="200"><p class="field-error" data-error-for="intended_course"></p></div>
-          <div class="field"><label for="preferred_institution">Preferred university or institution <span class="req">*</span></label><input id="preferred_institution" name="preferred_institution" type="text" required maxlength="200"><p class="field-error" data-error-for="preferred_institution"></p></div>
-          <fieldset class="field"><legend>Four UTME subjects <span class="req">*</span></legend><div class="subjects-grid">
-            <select name="utme_subject_1" required aria-label="UTME subject 1"><option value="">Select subject</option><option>English Language</option><option>Mathematics</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>Economics</option><option>Government</option><option>Literature</option><option>Further Mathematics</option><option>Accounting</option><option>Agricultural Science</option><option>Commerce</option><option>Computer Science</option><option>Christian Religious Studies</option><option>Islamic Religious Studies</option><option>Geography</option><option>History</option><option>Yoruba</option><option>Igbo</option><option>Hausa</option><option>French</option><option>Other</option></select>
-            <select name="utme_subject_2" required aria-label="UTME subject 2"><option value="">Select subject</option><option>English Language</option><option>Mathematics</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>Economics</option><option>Government</option><option>Literature</option><option>Further Mathematics</option><option>Accounting</option><option>Agricultural Science</option><option>Commerce</option><option>Computer Science</option><option>Christian Religious Studies</option><option>Islamic Religious Studies</option><option>Geography</option><option>History</option><option>Yoruba</option><option>Igbo</option><option>Hausa</option><option>French</option><option>Other</option></select>
-            <select name="utme_subject_3" required aria-label="UTME subject 3"><option value="">Select subject</option><option>English Language</option><option>Mathematics</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>Economics</option><option>Government</option><option>Literature</option><option>Further Mathematics</option><option>Accounting</option><option>Agricultural Science</option><option>Commerce</option><option>Computer Science</option><option>Christian Religious Studies</option><option>Islamic Religious Studies</option><option>Geography</option><option>History</option><option>Yoruba</option><option>Igbo</option><option>Hausa</option><option>French</option><option>Other</option></select>
-            <select name="utme_subject_4" required aria-label="UTME subject 4"><option value="">Select subject</option><option>English Language</option><option>Mathematics</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>Economics</option><option>Government</option><option>Literature</option><option>Further Mathematics</option><option>Accounting</option><option>Agricultural Science</option><option>Commerce</option><option>Computer Science</option><option>Christian Religious Studies</option><option>Islamic Religious Studies</option><option>Geography</option><option>History</option><option>Yoruba</option><option>Igbo</option><option>Hausa</option><option>French</option><option>Other</option></select>
-          </div><p class="field-error" data-error-for="utme_subjects"></p></fieldset>
-          <fieldset class="field"><legend>Most challenging subject(s) <span class="req">*</span></legend><div class="check-grid"><label><input type="checkbox" name="challenging_subjects" value="English Language"> English Language</label><label><input type="checkbox" name="challenging_subjects" value="Mathematics"> Mathematics</label><label><input type="checkbox" name="challenging_subjects" value="Biology"> Biology</label><label><input type="checkbox" name="challenging_subjects" value="Chemistry"> Chemistry</label><label><input type="checkbox" name="challenging_subjects" value="Physics"> Physics</label><label><input type="checkbox" name="challenging_subjects" value="Economics"> Economics</label><label><input type="checkbox" name="challenging_subjects" value="Government"> Government</label><label><input type="checkbox" name="challenging_subjects" value="Literature"> Literature</label><label><input type="checkbox" name="challenging_subjects" value="Other"> Other</label></div><p class="field-error" data-error-for="challenging_subjects"></p></fieldset>
-          <div class="field"><label for="target_score">Target UTME score (0 to 400) <span class="req">*</span></label><input id="target_score" name="target_score" type="number" inputmode="numeric" min="0" max="400" required><p class="field-error" data-error-for="target_score"></p></div>
-          <div class="field"><label for="biggest_challenge">Biggest challenge with UTME preparation <span class="req">*</span></label><textarea id="biggest_challenge" name="biggest_challenge" rows="4" maxlength="2000" required></textarea><p class="field-error" data-error-for="biggest_challenge"></p></div>
-          <div class="field"><label for="cbt_practice">Do you practise on a CBT platform? <span class="req">*</span></label><select id="cbt_practice" name="cbt_practice" required><option value="">Select</option><option>Yes regularly</option><option>Occasionally</option><option>No</option></select><p class="field-error" data-error-for="cbt_practice"></p></div>
-        </section>
-
-        <!-- 4. Programme and payment -->
-        <section class="card form-section" data-section="4" hidden>
-          <h2>Programme and payment</h2>
-          <div class="field"><label for="payment_option">Payment option <span class="req">*</span></label><select id="payment_option" name="payment_option" required><option value="">Select</option><option value="monthly">Monthly ₦20,000</option><option value="full">Full three months ₦57,000</option><option value="enquiry">I would like to make further enquiries</option></select><p class="field-error" data-error-for="payment_option"></p></div>
-          <div class="field"><label for="hear_about_us">How did you hear about us? <span class="req">*</span></label><select id="hear_about_us" name="hear_about_us" required><option value="">Select</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>LinkedIn</option><option>Referral</option><option>Other</option></select><p class="field-error" data-error-for="hear_about_us"></p></div>
-          <fieldset class="field"><legend>Devices you will use <span class="req">*</span></legend><div class="check-grid"><label><input type="checkbox" name="devices" value="Smartphone"> Smartphone</label><label><input type="checkbox" name="devices" value="Tablet"> Tablet</label><label><input type="checkbox" name="devices" value="Laptop"> Laptop</label><label><input type="checkbox" name="devices" value="Desktop Computer"> Desktop Computer</label><label><input type="checkbox" name="devices" value="More than one device"> More than one device</label></div><p class="field-error" data-error-for="devices"></p></fieldset>
-          <div class="field"><label for="reliable_internet">Reliable internet? <span class="req">*</span></label><select id="reliable_internet" name="reliable_internet" required><option value="">Select</option><option>Yes</option><option>Sometimes</option><option>No</option></select><p class="field-error" data-error-for="reliable_internet"></p></div>
-        </section>
-
-        <!-- 5. Consent -->
-        <section class="card form-section" data-section="5" hidden>
-          <h2>Review & submit</h2>
-          <p class="note">All four statements must be ticked. Read our <a href="/privacy">privacy notice (DRAFT)</a>.</p>
-          <div class="check-stack"><label><input type="checkbox" name="consent_programme"> I understand that this is a three-month UTME preparation programme.</label><label><input type="checkbox" name="consent_no_auto_enrolment"> I understand that completing this form does not automatically confirm my enrolment.</label><label><input type="checkbox" name="consent_updates"> I agree to receive programme updates and registration information through WhatsApp or email.</label><label><input type="checkbox" name="consent_minor"> If I am registering a minor, I confirm that I am the parent or authorised guardian.</label></div>
-          <p class="field-error" data-error-for="consent"></p><div class="field"><div id="turnstile-widget"></div><p class="field-error" data-error-for="turnstile" role="alert"></p><button type="button" class="btn btn-secondary turnstile-retry" id="turnstile-retry" hidden>Retry robot check</button></div><p class="form-error" id="form-error" role="alert" hidden></p>
-        </section>
-        <div class="nav-buttons"><button type="button" class="btn btn-secondary" id="back-btn" hidden>Back</button><button type="button" class="btn btn-primary" id="next-btn">Next step</button><button type="submit" class="btn btn-primary" id="submit-btn" hidden>Submit registration</button></div>
-      </form>
+    <section class="landing-v2-lower">
+        <section class="landing-v2-benefits">
+        <p class="eyebrow">THE BOOTCAMP EXPERIENCE</p>
+        <h2>Prepare with structure.<br>Improve with accountability.</h2>
+        <div class="benefit-rows">
+          <div class="benefit-row"><span class="benefit-mark">01</span><div><strong>Qualified subject tutors</strong><small>Clear teaching and regular feedback.</small></div></div>
+          <div class="benefit-row"><span class="benefit-mark">02</span><div><strong>Consistent CBT practice</strong><small>Build speed, confidence and exam readiness.</small></div></div>
+          <div class="benefit-row"><span class="benefit-mark">03</span><div><strong>Performance tracking</strong><small>Identify learning gaps and keep improving.</small></div></div>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <section class="card success" id="success-view" hidden>
-      <h1>Registration received</h1>
-      <p>Thank you for registering for the Giant Strides Online School UTME Success Bootcamp 2027! Your registration details have been received successfully. Our programme team will contact you with further information on payment, enrolment and onboarding.</p>
-      <p>To receive programme updates and interact with our enrolment team, kindly join our General Enquiries WhatsApp Group.</p>
-      <a class="btn btn-primary" id="whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">Join General Enquiries WhatsApp Group</a>
-      <p class="note">Access to the Registered Students WhatsApp Group and the Student Accountability Portal will be provided after payment verification.</p>
-    </section>
-    <section class="card reset-view" id="reset-view" hidden>
-      <p class="eyebrow">ADMIN ACCOUNT</p>
-      <h1>Set a new password</h1>
-      <p class="note">Choose a new password for your Giant Strides admin account.</p>
-      <form id="reset-form" novalidate>
-        <div class="field"><label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="10" required><p class="hint">Use at least 10 characters.</p></div>
-        <div class="field"><label for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="10" required></div>
-        <p class="form-error" id="reset-error" role="alert" hidden></p>
-        <p class="reset-success" id="reset-success" hidden>Password updated. You can now sign in to the admin panel.</p>
-        <button type="submit" class="btn btn-primary" id="reset-submit">Update password</button>
-      </form>
-      <p><a href="/admin">Go to admin sign in</a></p>
+      <aside class="landing-v2-fees">
+        <p class="eyebrow">PROGRAMME FEE</p>
+        <div class="fee-line"><span>Monthly payment</span><strong>₦15,000</strong></div>
+        <div class="fee-line"><span>Full programme</span><strong>₦40,000</strong></div>
+        <p class="fee-note">Complete the short form to receive programme updates, payment information and next steps through our WhatsApp Enquiries Group.</p>
+        <a class="landing-v2-text-link" href="/register/form">Start with the interest form <svg class="link-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6"/><path d="M7 6h7v7"/></svg></a>
+      </aside>
     </section>
   </main>
-  <footer class="wrap footer"><a href="/privacy">Privacy notice (DRAFT)</a></footer>
-  <script src="/form.js" defer></script>
+
+  <footer class="site-footer wrap">
+    <span>© 2027 Giant Strides Online School · In partnership with Exam Guide</span>
+    <a href="/privacy">Privacy notice</a>
+  </footer>
 </body>
 </html>

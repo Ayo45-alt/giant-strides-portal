@@ -272,16 +272,6 @@
     document.getElementById('form-view').hidden = true;
     const success = document.getElementById('success-view');
     success.hidden = false;
-    const btn = document.getElementById('whatsapp-btn');
-    if (config.whatsappLink) btn.href = config.whatsappLink;
-    else btn.hidden = true;
-    btn.addEventListener('click', () => {
-      if (!registrationId) return;
-      fetch(`/api/registrations/${registrationId}/whatsapp-click`, {
-        method: 'POST',
-        keepalive: true
-      }).catch(() => {});
-    }, { once: true });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -384,7 +374,7 @@
       formError.hidden = false;
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Submit registration';
+      submitBtn.textContent = 'Submit enrollment';
       if (turnstileWidget !== null && window.turnstile) {
         turnstileToken = '';
         window.turnstile.reset(turnstileWidget);

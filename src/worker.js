@@ -1,6 +1,7 @@
 import { validateRegistration, STATUSES } from './lib/validation.js';
+import { validateInterest } from './lib/interest-validation.js';
 import { supabaseRequest, verifyTurnstile, signInAdmin, getAdminSession, clearAuthCookies, authCookies, isAllowedAdmin } from './lib/supabase.js';
-import { toCsv } from './lib/csv.js';
+import { toCsv, toInterestCsv } from './lib/csv.js';
 
 const BASE_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -52,9 +53,27 @@ async function loadRegistrations(env, { q = '', status = '' } = {}) {
   return { rows };
 }
 
+async function loadInterestLeads(env, { q = '' } = {}) {
+  const result = await supabaseRequest(env, '/rest/v1/interest_leads?select=*&order=created_at.desc&limit=5000');
+  if (!result.ok) return { error: 'Could not load interest leads.', status: 502 };
+  let rows = Array.isArray(result.data) ? result.data : [];
+  const needle = String(q || '').trim().toLowerCase();
+  if (needle) {
+    rows = rows.filter(row => [
+      row.full_name, row.email, row.phone, row.location, row.last_school,
+      row.payment_option, row.ready_january, row.completed_by
+    ].some(value => String(value || '').toLowerCase().includes(needle)));
+  }
+  return { rows };
+}
+
 async function serveAsset(request, env, pathname) {
   const pageMap = {
-    '/': '/index.html',
+    '/': '/portal.html',
+    '/register': '/index.html',
+    '/register/form': '/register.html',
+    '/portal': '/portal.html',
+    '/enrollment': '/enrollment.html',
     '/admin': '/admin.html',
     '/admin/registration': '/admin-detail.html',
     '/admin-detail': '/admin-detail.html',
@@ -79,6 +98,12 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
     const method = request.method;
+
+    if (pathname === '/form' && (method === 'GET' || method === 'HEAD')) {
+      const target = new URL('/register/form', url);
+      target.search = url.search;
+      return Response.redirect(target.toString(), 302);
+    }
 
     if (pathname === '/api/config' && method === 'GET') {
       return json({
@@ -139,6 +164,40 @@ export default {
       return json({ error: 'We could not save your details right now. Please try again.' }, 502);
     }
 
+    if (pathname === '/api/interests' && method === 'POST') {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
+
+      const validation = validateInterest(body);
+      if (!validation.ok) {
+        return json({ error: 'Please check the highlighted fields.', errors: validation.errors }, 400);
+      }
+
+      const turnstileOk = await verifyTurnstile(env, body.turnstileToken, request.headers.get('CF-Connecting-IP'));
+      if (!turnstileOk) {
+        return json({ error: 'Robot check failed. Please refresh the page and try again.' }, 400);
+      }
+
+      const result = await supabaseRequest(env, '/rest/v1/interest_leads', {
+        method: 'POST',
+        body: validation.data,
+        extraHeaders: { Prefer: 'return=representation' }
+      });
+      if (result.ok) {
+        const lead = Array.isArray(result.data) ? result.data[0] : result.data;
+        return json({ ok: true, leadId: lead?.id || null }, 201);
+      }
+
+      const pgCode = result.data?.code;
+      if (result.status === 409 || pgCode === '23505') {
+        return json({
+          error: 'This phone number has already been registered for updates. Please use the WhatsApp group button if you still need to join.'
+        }, 409);
+      }
+      console.error('Interest insert failed:', result.status, pgCode || 'unknown error');
+      return json({ error: 'We could not save your details right now. Please try again.' }, 502);
+    }
+
     if (pathname === '/api/admin/login' && method === 'POST') {
       let body;
       try { body = await request.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
@@ -174,6 +233,49 @@ export default {
     if (pathname.startsWith('/api/admin/')) {
       const admin = await requireAdmin(request, env);
       if (admin.response) return withCookies(admin.response, admin.cookies);
+
+      if (pathname === '/api/admin/interests' && method === 'GET') {
+        const loaded = await loadInterestLeads(env, { q: url.searchParams.get('q') || '' });
+        if (loaded.error) return json({ error: loaded.error }, loaded.status);
+        return withCookies(json({ rows: loaded.rows, total: loaded.rows.length }), admin.cookies);
+      }
+
+      if (pathname === '/api/admin/interests.csv' && method === 'GET') {
+        const loaded = await loadInterestLeads(env, { q: url.searchParams.get('q') || '' });
+        if (loaded.error) return json({ error: loaded.error }, loaded.status);
+        return withCookies(new Response(toInterestCsv(loaded.rows), {
+          status: 200,
+          headers: {
+            ...BASE_HEADERS,
+            'Content-Type': 'text/csv; charset=utf-8',
+            'Content-Disposition': 'attachment; filename="interest-leads.csv"',
+            'Cache-Control': 'no-store'
+          }
+        }), admin.cookies);
+      }
+
+      const interestMatch = pathname.match(/^\/api\/admin\/interests\/([0-9a-f-]{36})$/i);
+      if (interestMatch && method === 'DELETE') {
+        const deleted = await supabaseRequest(env, `/rest/v1/interest_leads?id=eq.${interestMatch[1]}`, {
+          method: 'DELETE',
+          extraHeaders: { Prefer: 'return=representation' }
+        });
+        if (!deleted.ok) return json({ error: 'Could not delete interest lead.' }, 502);
+        const row = Array.isArray(deleted.data) ? deleted.data[0] : null;
+        if (!row) return json({ error: 'Interest lead not found.' }, 404);
+
+        await supabaseRequest(env, '/rest/v1/audit_log', {
+          method: 'POST',
+          body: {
+            actor_email: admin.email,
+            action: 'delete',
+            table_name: 'interest_leads',
+            record_id: interestMatch[1],
+            details: { full_name: row.full_name, phone: row.phone }
+          }
+        });
+        return withCookies(json({ ok: true }), admin.cookies);
+      }
 
       if (pathname === '/api/admin/registrations' && method === 'GET') {
         const loaded = await loadRegistrations(env, {
@@ -268,6 +370,17 @@ export default {
     const whatsappMatch = pathname.match(/^\/api\/registrations\/([0-9a-f-]{36})\/whatsapp-click$/i);
     if (whatsappMatch && method === 'POST') {
       const updated = await supabaseRequest(env, `/rest/v1/registrations?id=eq.${whatsappMatch[1]}`, {
+        method: 'PATCH',
+        body: { whatsapp_joined_at: new Date().toISOString() },
+        extraHeaders: { Prefer: 'return=minimal' }
+      });
+      if (!updated.ok) return json({ error: 'Could not record the click.' }, 502);
+      return json({ ok: true });
+    }
+
+    const interestWhatsappMatch = pathname.match(/^\/api\/interests\/([0-9a-f-]{36})\/whatsapp-click$/i);
+    if (interestWhatsappMatch && method === 'POST') {
+      const updated = await supabaseRequest(env, `/rest/v1/interest_leads?id=eq.${interestWhatsappMatch[1]}`, {
         method: 'PATCH',
         body: { whatsapp_joined_at: new Date().toISOString() },
         extraHeaders: { Prefer: 'return=minimal' }

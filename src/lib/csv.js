@@ -37,9 +37,27 @@ export const CSV_COLUMNS = [
   ['utm_campaign', 'UTM campaign']
 ];
 
+export const INTEREST_CSV_COLUMNS = [
+  ['id', 'ID'],
+  ['created_at', 'Submitted at'],
+  ['cohort', 'Cohort'],
+  ['full_name', 'Student full name'],
+  ['email', 'Email'],
+  ['phone', 'Phone / WhatsApp'],
+  ['location', 'Location'],
+  ['last_school', 'Last school attended'],
+  ['payment_option', 'Payment option'],
+  ['ready_january', 'Ready for January 2027'],
+  ['completed_by', 'Completed by'],
+  ['consent_updates', 'Updates consent'],
+  ['whatsapp_joined_at', 'WhatsApp group clicked at'],
+  ['utm_source', 'UTM source'],
+  ['utm_campaign', 'UTM campaign']
+];
+
 const PAYMENT_LABELS = {
-  monthly: 'Monthly ₦20,000',
-  full: 'Full three months ₦57,000',
+  monthly: 'Monthly ₦15,000',
+  full: 'Full three months ₦40,000',
   enquiry: 'I would like to make further enquiries'
 };
 
@@ -67,5 +85,21 @@ export function toCsv(rows) {
     }).join(','));
   }
   // BOM so Excel reads ₦ and other Unicode correctly.
+  return '\uFEFF' + lines.join('\r\n') + '\r\n';
+}
+
+export function toInterestCsv(rows) {
+  const labels = {
+    monthly_15000: '₦15,000 monthly for three months',
+    full_40000: '₦40,000 upfront for the full programme',
+    enquire: 'Further enquiries'
+  };
+  const lines = [INTEREST_CSV_COLUMNS.map(([, label]) => csvCell(label)).join(',')];
+  for (const row of rows) {
+    lines.push(INTEREST_CSV_COLUMNS.map(([key]) => {
+      const value = key === 'payment_option' && labels[row[key]] ? labels[row[key]] : row[key];
+      return csvCell(value);
+    }).join(','));
+  }
   return '\uFEFF' + lines.join('\r\n') + '\r\n';
 }

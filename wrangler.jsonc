@@ -4,7 +4,8 @@
   "compatibility_date": "2026-12-26",
   "assets": {
     "directory": "./public",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "html_handling": "none"
   },
   "dev": {
     "port": 8787

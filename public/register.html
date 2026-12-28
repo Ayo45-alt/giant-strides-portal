@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Interest Registration | UTME Success Bootcamp 2027 | Giant Strides Online School</title>
+  <meta name="description" content="Conquer next UTME and get into your dream university. Register your interest for the Giant Strides UTME Success Bootcamp 2027 and join our WhatsApp Enquiries Group.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/register" aria-label="Back to programme page"><img src="/logo.png" alt="Giant Strides Online School" class="logo" width="1774" height="887"></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card simple-form-card" id="interest-form-card">
+      <p class="eyebrow">GIANT STRIDES ONLINE SCHOOL</p>
+      <h1>UTME SUCCESS BOOTCAMP 2027 – INTEREST REGISTRATION</h1>
+      <p class="simple-form-intro">Complete this short form to indicate your interest and join our WhatsApp Enquiries Group for programme updates and further information.</p>
+      <form id="interest-form" novalidate>
+        <h3>1. About the student</h3>
+        <div class="field">
+          <label for="full_name">1. Student's Full Name <span class="req">*</span></label>
+          <input id="full_name" name="full_name" type="text" autocomplete="name" required maxlength="120">
+          <p class="field-error" data-error-for="full_name"></p>
+        </div>
+        <div class="field">
+          <label for="email">2. Email Address <span class="req">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+          <p class="field-error" data-error-for="email"></p>
+        </div>
+        <div class="field">
+          <label for="phone">3. Phone Number / WhatsApp Number <span class="req">*</span></label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+          <p class="field-error" data-error-for="phone"></p>
+        </div>
+        <div class="field">
+          <label for="location">4. Location (State and City) <span class="req">*</span></label>
+          <input id="location" name="location" type="text" autocomplete="address-level1" required maxlength="160">
+          <p class="field-error" data-error-for="location"></p>
+        </div>
+        <div class="field">
+          <label for="last_school">5. Name of Last School Attended <span class="req">*</span></label>
+          <input id="last_school" name="last_school" type="text" required maxlength="200">
+          <p class="field-error" data-error-for="last_school"></p>
+        </div>
+
+        <h3>2. Payment preference</h3>
+        <fieldset class="field">
+          <legend>6. Which payment option are you willing to choose? <span class="req">*</span></legend>
+          <label><input type="radio" name="payment_option" value="monthly_15000" required> ₦15,000 monthly for three months (January–March 2027).</label>
+          <label><input type="radio" name="payment_option" value="full_40000"> ₦40,000 upfront for the full three-month programme.</label>
+          <label><input type="radio" name="payment_option" value="enquire"> I would like to make further enquiries before deciding.</label>
+          <p class="field-error" data-error-for="payment_option"></p>
+        </fieldset>
+        <fieldset class="field">
+          <legend>7. Are you ready to begin the programme in January 2027? <span class="req">*</span></legend>
+          <label><input type="radio" name="ready_january" value="yes" required> Yes, I am ready.</label>
+          <label><input type="radio" name="ready_january" value="need_information"> I need more information.</label>
+          <label><input type="radio" name="ready_january" value="still_considering"> I am still considering.</label>
+          <p class="field-error" data-error-for="ready_january"></p>
+        </fieldset>
+
+        <h3>3. Final confirmation</h3>
+        <fieldset class="field">
+          <legend>8. Who is completing this form? <span class="req">*</span></legend>
+          <label><input type="radio" name="completed_by" value="Student" required> Student</label>
+          <label><input type="radio" name="completed_by" value="Parent"> Parent</label>
+          <label><input type="radio" name="completed_by" value="Guardian"> Guardian</label>
+          <p class="field-error" data-error-for="completed_by"></p>
+        </fieldset>
+        <div class="field">
+          <label for="consent_updates">9. Consent <span class="req">*</span></label>
+          <label class="consent-label"><input id="consent_updates" type="checkbox" name="consent_updates" required> I confirm that the information provided is correct and agree to receive programme information and updates through WhatsApp or email.</label>
+          <p class="field-error" data-error-for="consent_updates"></p>
+        </div>
+
+        <div class="field">
+          <div id="turnstile-widget"></div>
+          <p class="field-error" data-error-for="turnstile" role="alert"></p>
+          <button type="button" class="btn btn-secondary turnstile-retry" id="turnstile-retry" hidden>Retry robot check</button>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary" id="submit-interest">Submit interest registration</button>
+      </form>
+    </section>
+
+    <section id="interest-success" class="card success-card" hidden>
+      <p class="eyebrow">GIANT STRIDES ONLINE SCHOOL</p>
+      <h2>THANK YOU FOR YOUR INTEREST!</h2>
+      <p>Your interest registration has been received.</p>
+      <p>Join our WhatsApp Enquiries Group for programme updates and next steps.</p>
+      <a class="btn btn-primary whatsapp-join-btn" id="whatsapp-btn" href="https://chat.whatsapp.com/Dvo3mEBs5kG4Vj4wCKVywo?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.08 0C5.55 0 .23 5.31.23 11.84c0 2.09.55 4.13 1.6 5.93L.12 24l6.37-1.67a11.83 11.83 0 0 0 5.58 1.42h.01c6.52 0 11.83-5.31 11.83-11.84 0-3.17-1.23-6.15-3.41-8.41ZM12.08 21.6h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.78.99 1.01-3.68-.23-.38a9.8 9.8 0 1 1 8.36 4.65Zm5.38-7.34c-.29-.15-1.72-.85-1.99-.95-.27-.1-.46-.15-.66.15-.19.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.29-.15-1.23-.45-2.34-1.44-.87-.78-1.45-1.73-1.62-2.02-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.9-2.17-.24-.57-.48-.49-.66-.5h-.56c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49s1.06 2.89 1.21 3.09c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.09 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.54-.34Z"/></svg><span>Join WhatsApp Enquiries Group</span></a>
+      <p><strong>Giant Strides Online School</strong><br>In partnership with Exam Guide.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>© 2027 Giant Strides Online School · In partnership with Exam Guide</span>
+    <a href="/privacy">Privacy notice</a>
+  </footer>
+  <script src="/register.js" defer></script>
+</body>
+</html>

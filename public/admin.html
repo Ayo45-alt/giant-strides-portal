@@ -4,9 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Registrations admin | Giant Strides</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="admin-page">
   <header class="site-header">
     <div class="wrap header-inner">
       <img src="/logo.png" alt="Giant Strides Online School" class="logo" width="176" height="88">
@@ -28,10 +31,15 @@
     <section id="dashboard-view" hidden>
       <div class="card">
         <div class="header-inner" style="padding:0">
-          <h1 style="margin:0">Registrations</h1>
+          <h1 style="margin:0">Submissions</h1>
           <button class="btn btn-secondary" type="button" id="logout-btn">Sign out</button>
         </div>
         <p class="note" id="admin-email"></p>
+        <div class="admin-tabs" role="tablist" aria-label="Submission type">
+          <button class="admin-tab is-active" type="button" id="registrations-tab">Enrollments</button>
+          <button class="admin-tab" type="button" id="interests-tab">Interest leads</button>
+        </div>
+        <div id="registrations-controls">
         <div class="toolbar">
           <div class="field"><label for="search">Search</label><input id="search" type="search" placeholder="Name, phone, email, school"></div>
           <div class="field"><label for="status-filter">Status</label>
@@ -41,18 +49,35 @@
         </div>
         <p id="total-count"></p>
         <p class="form-error" id="admin-error" role="alert" hidden></p>
+        </div>
+        <div id="interests-controls" hidden>
+          <div class="toolbar">
+            <div class="field"><label for="interest-search">Search interest leads</label><input id="interest-search" type="search" placeholder="Name, phone, email, location"></div>
+            <span></span>
+            <a class="btn btn-secondary" id="interest-export-btn" href="/api/admin/interests.csv" download="interest-leads.csv">Export leads</a>
+          </div>
+          <p id="interest-total-count"></p>
+          <p class="form-error" id="interest-admin-error" role="alert" hidden></p>
+        </div>
       </div>
-      <div class="card table-wrap">
+      <div class="card table-wrap" id="registrations-table-view">
         <table>
           <thead><tr><th>Submitted (UTC)</th><th>Student</th><th>Phone</th><th>Status</th><th>WhatsApp</th><th>Update</th><th>Details</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
         <p class="note" id="empty-note" hidden>No registrations match this filter.</p>
       </div>
+      <div class="card table-wrap" id="interests-table-view" hidden>
+        <table>
+          <thead><tr><th>Submitted (UTC)</th><th>Name</th><th>Phone</th><th>Email</th><th>Location</th><th>Payment</th><th>January</th><th>Completed by</th><th>WhatsApp</th><th>Delete</th></tr></thead>
+          <tbody id="interest-rows"></tbody>
+        </table>
+        <p class="note" id="interest-empty-note" hidden>No interest leads match this search.</p>
+      </div>
     </section>
   </main>
 
   <footer class="wrap footer"><a href="/">Registration page</a></footer>
-  <script src="/admin.js?v=3" defer></script>
+  <script src="/admin.js?v=4" defer></script>
 </body>
 </html>

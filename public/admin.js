@@ -10,12 +10,34 @@
   const exportBtn = document.getElementById('export-btn');
   const totalEl = document.getElementById('total-count');
   const emptyNote = document.getElementById('empty-note');
+  const interestSearchEl = document.getElementById('interest-search');
+  const interestExportBtn = document.getElementById('interest-export-btn');
+  const interestTotalEl = document.getElementById('interest-total-count');
+  const interestEmptyNote = document.getElementById('interest-empty-note');
+  const interestRowsEl = document.getElementById('interest-rows');
+  const interestAdminError = document.getElementById('interest-admin-error');
+  const registrationsTab = document.getElementById('registrations-tab');
+  const interestsTab = document.getElementById('interests-tab');
+  const registrationsControls = document.getElementById('registrations-controls');
+  const interestsControls = document.getElementById('interests-controls');
+  const registrationsTableView = document.getElementById('registrations-table-view');
+  const interestsTableView = document.getElementById('interests-table-view');
 
   const STATUS_LABELS = { new: 'new', contacted: 'contacted', paid: 'paid' };
   const PAYMENT_LABELS = {
-    monthly: 'Monthly ₦20,000',
-    full: 'Full three months ₦57,000',
+    monthly: 'Monthly ₦15,000',
+    full: 'Full three months ₦40,000',
     enquiry: 'I would like to make further enquiries'
+  };
+  const INTEREST_PAYMENT_LABELS = {
+    monthly_15000: '₦15,000 monthly',
+    full_40000: '₦40,000 upfront',
+    enquire: 'Further enquiries'
+  };
+  const READY_LABELS = {
+    yes: 'Ready',
+    need_information: 'Needs information',
+    still_considering: 'Considering'
   };
   const DETAIL_FIELDS = [
     ['Email', 'student_email'], ['Date of birth', 'date_of_birth'], ['Gender', 'gender'],
@@ -130,6 +152,47 @@
     }
   }
 
+  function renderInterestLeads(rows) {
+    interestRowsEl.textContent = '';
+    interestTotalEl.textContent = `Total: ${rows.length}`;
+    interestEmptyNote.hidden = rows.length > 0;
+    for (const row of rows) {
+      const tr = el('tr');
+      tr.appendChild(el('td', '', row.created_at ? row.created_at.replace('T', ' ').slice(0, 19) : ''));
+      tr.appendChild(el('td', '', row.full_name));
+      tr.appendChild(el('td', '', row.phone));
+      tr.appendChild(el('td', '', row.email));
+      tr.appendChild(el('td', '', row.location));
+      tr.appendChild(el('td', '', INTEREST_PAYMENT_LABELS[row.payment_option] || row.payment_option));
+      tr.appendChild(el('td', '', READY_LABELS[row.ready_january] || row.ready_january));
+      tr.appendChild(el('td', '', row.completed_by));
+      tr.appendChild(el('td', '', row.whatsapp_joined_at ? 'Clicked link' : 'Not clicked'));
+
+      const deleteTd = el('td');
+      const deleteBtn = el('button', 'btn btn-danger', 'Delete');
+      deleteBtn.type = 'button';
+      deleteBtn.addEventListener('click', async () => {
+        const name = row.full_name || 'this interest lead';
+        if (!window.confirm(`Delete ${name}? This permanently removes the lead and cannot be undone.`)) return;
+        deleteBtn.disabled = true;
+        showError(interestAdminError, '');
+        try {
+          const response = await fetch(`/api/admin/interests/${encodeURIComponent(row.id)}`, { method: 'DELETE' });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Could not delete interest lead.');
+          await loadInterestLeads();
+        } catch (error) {
+          showError(interestAdminError, error.message);
+          deleteBtn.disabled = false;
+        }
+      });
+      deleteTd.appendChild(deleteBtn);
+      tr.appendChild(deleteTd);
+
+      interestRowsEl.appendChild(tr);
+    }
+  }
+
   async function load() {
     showError(adminError, '');
     try {
@@ -144,6 +207,35 @@
     } catch (error) {
       showError(adminError, error.message);
     }
+  }
+
+  async function loadInterestLeads() {
+    showError(interestAdminError, '');
+    try {
+      const query = interestSearchEl.value.trim()
+        ? `?q=${encodeURIComponent(interestSearchEl.value.trim())}` : '';
+      const response = await fetch(`/api/admin/interests${query}`);
+      const result = await response.json();
+      if (response.status === 401 || response.status === 403) {
+        showDashboard(false);
+        return;
+      }
+      if (!response.ok) throw new Error(result.error || 'Could not load interest leads.');
+      renderInterestLeads(result.rows || []);
+    } catch (error) {
+      showError(interestAdminError, error.message);
+    }
+  }
+
+  function switchView(view) {
+    const registrationsActive = view === 'registrations';
+    registrationsTab.classList.toggle('is-active', registrationsActive);
+    interestsTab.classList.toggle('is-active', !registrationsActive);
+    registrationsControls.hidden = !registrationsActive;
+    registrationsTableView.hidden = !registrationsActive;
+    interestsControls.hidden = registrationsActive;
+    interestsTableView.hidden = registrationsActive;
+    if (!registrationsActive) loadInterestLeads();
   }
 
   function showDashboard(signedIn, email) {
@@ -200,6 +292,17 @@
   });
   statusEl.addEventListener('change', load);
   exportBtn.addEventListener('click', () => { exportBtn.href = `/api/admin/registrations.csv?${queryString()}`; });
+  registrationsTab.addEventListener('click', () => switchView('registrations'));
+  interestsTab.addEventListener('click', () => switchView('interests'));
+  let interestDebounce;
+  interestSearchEl.addEventListener('input', () => {
+    clearTimeout(interestDebounce);
+    interestDebounce = setTimeout(loadInterestLeads, 250);
+  });
+  interestExportBtn.addEventListener('click', () => {
+    const query = interestSearchEl.value.trim() ? `?q=${encodeURIComponent(interestSearchEl.value.trim())}` : '';
+    interestExportBtn.href = `/api/admin/interests.csv${query}`;
+  });
 
   fetch('/api/admin/me').then(async response => {
     if (!response.ok) { showDashboard(false); return; }
