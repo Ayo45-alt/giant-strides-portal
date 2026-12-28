@@ -1,0 +1,332 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import {
+  LayoutDashboard,
+  PlusCircle,
+  TrendingUp,
+  History,
+  Calendar,
+  Award,
+  Bell,
+  CreditCard,
+  User,
+  Users,
+  CheckSquare,
+  FileBarChart2,
+  Settings,
+  ShieldCheck,
+  LogOut,
+  Menu,
+  X,
+  ClipboardList,
+  AlertTriangle,
+} from 'lucide-react';
+import { useAuth } from './AuthProvider';
+import { BrandLogo, SubscriptionBadge } from './BrandUI';
+
+interface NavItem {
+  label: string;
+  href: string;
+  icon: React.ReactNode;
+  highlight?: boolean;
+}
+
+export function PortalShell({ children }: { children: React.ReactNode }) {
+  const { profile, student, subscription, signOut, loading } = useAuth();
+  const pathname = usePathname();
+  const router = useRouter();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const role = profile?.role ?? 'student';
+
+  const studentNav: NavItem[] = [
+    { label: 'Dashboard', href: '/dashboard', icon: <LayoutDashboard className="h-5 w-5" /> },
+    { label: 'Submit Score', href: '/submit-score', icon: <PlusCircle className="h-5 w-5" />, highlight: true },
+    { label: 'My Performance', href: '/performance', icon: <TrendingUp className="h-5 w-5" /> },
+    { label: 'Score History', href: '/history', icon: <History className="h-5 w-5" /> },
+    { label: 'Timetable', href: '/timetable', icon: <Calendar className="h-5 w-5" /> },
+    { label: 'Mock Results', href: '/mocks', icon: <Award className="h-5 w-5" /> },
+    { label: 'Notifications', href: '/notifications', icon: <Bell className="h-5 w-5" /> },
+    { label: 'Subscription', href: '/subscription', icon: <CreditCard className="h-5 w-5" /> },
+    { label: 'Profile', href: '/profile', icon: <User className="h-5 w-5" /> },
+  ];
+
+  const managerNav: NavItem[] = [
+    { label: 'Overview', href: '/manager', icon: <LayoutDashboard className="h-5 w-5" /> },
+    { label: 'Students', href: '/manager/students', icon: <Users className="h-5 w-5" /> },
+    { label: 'Daily Monitor', href: '/manager/submissions', icon: <CheckSquare className="h-5 w-5" /> },
+    { label: 'Classes & Attendance', href: '/manager/classes', icon: <Calendar className="h-5 w-5" /> },
+    { label: 'Mock Exams', href: '/manager/assessments', icon: <Award className="h-5 w-5" /> },
+    { label: 'Subscriptions', href: '/manager/subscriptions', icon: <CreditCard className="h-5 w-5" /> },
+    { label: 'Reminders & Alerts', href: '/manager/notifications', icon: <Bell className="h-5 w-5" /> },
+    { label: 'Reports & Ranks', href: '/manager/reports', icon: <FileBarChart2 className="h-5 w-5" /> },
+  ];
+
+  const tutorNav: NavItem[] = [
+    { label: 'Tutor Home', href: '/tutor', icon: <LayoutDashboard className="h-5 w-5" /> },
+    { label: 'Classes & Attendance', href: '/tutor/classes', icon: <Calendar className="h-5 w-5" /> },
+    { label: 'My Students', href: '/tutor/students', icon: <Users className="h-5 w-5" /> },
+  ];
+
+  const adminNav: NavItem[] = [
+    { label: 'Founder Overview', href: '/admin', icon: <ShieldCheck className="h-5 w-5" /> },
+    ...managerNav,
+    { label: 'Users & Roles', href: '/admin/users', icon: <Users className="h-5 w-5" /> },
+    { label: 'Programme Settings', href: '/admin/settings', icon: <Settings className="h-5 w-5" /> },
+    { label: 'Audit Logs', href: '/admin/audit-logs', icon: <ClipboardList className="h-5 w-5" /> },
+  ];
+
+  const navItems =
+    role === 'super_admin'
+      ? adminNav
+      : role === 'programme_manager'
+        ? managerNav
+        : role === 'tutor'
+          ? tutorNav
+          : studentNav;
+
+  const mobileQuickTabs = navItems.slice(0, 4);
+
+  const isSuspendedStudent =
+    role === 'student' &&
+    subscription &&
+    (subscription.status === 'suspended' || subscription.status === 'pending_payment');
+
+  const handleSignOut = async () => {
+    await signOut();
+    router.push('/login');
+  };
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-700 border-t-yellow-400" />
+          <p className="text-sm font-medium text-slate-600">Loading Giant Strides Portal...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex min-h-screen bg-slate-50">
+      {/* Desktop Sidebar */}
+      <aside className="hidden w-64 shrink-0 flex-col bg-blue-950 text-white lg:flex">
+        <div className="flex h-16 items-center border-b border-blue-900 px-5">
+          <BrandLogo />
+        </div>
+
+        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+          {navItems.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                  item.highlight
+                    ? active
+                      ? 'bg-yellow-400 font-bold text-blue-950 shadow-sm'
+                      : 'bg-yellow-400/95 font-bold text-blue-950 hover:bg-yellow-300'
+                    : active
+                      ? 'bg-blue-800 text-white shadow-sm'
+                      : 'text-blue-100 hover:bg-blue-900/70 hover:text-white'
+                }`}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="border-t border-blue-900 p-4">
+          <div className="mb-3 rounded-xl bg-blue-900/60 p-3">
+            <div className="truncate text-sm font-semibold text-white">
+              {profile?.full_name || 'Portal User'}
+            </div>
+            <div className="mt-0.5 text-xs capitalize text-blue-200">
+              {role.replace('_', ' ')}
+              {student?.student_id_number ? ` • ${student.student_id_number}` : ''}
+            </div>
+          </div>
+          <button
+            onClick={handleSignOut}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-blue-800 px-3 py-2 text-xs font-semibold text-blue-100 transition hover:bg-blue-900 hover:text-white"
+          >
+            <LogOut className="h-4 w-4" />
+            Sign Out
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content Column */}
+      <div className="flex flex-1 flex-col min-w-0">
+        {/* Mobile & Tablet Top Header */}
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 lg:px-8">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+              aria-label="Open menu"
+            >
+              <Menu className="h-6 w-6" />
+            </button>
+            <div className="flex items-center gap-2 lg:hidden">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-900 text-yellow-400 font-extrabold text-sm">
+                GS
+              </div>
+              <span className="font-bold text-blue-950 text-sm">Giant Strides</span>
+            </div>
+            <div className="hidden lg:block">
+              <h1 className="text-base font-bold text-slate-900">
+                {navItems.find((i) => i.href === pathname)?.label || 'Giant Strides Portal'}
+              </h1>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {role === 'student' && subscription && (
+              <Link href="/subscription" className="hidden sm:inline-flex">
+                <SubscriptionBadge status={subscription.status} />
+              </Link>
+            )}
+            {role === 'student' && (
+              <Link
+                href="/submit-score"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-3.5 py-2 text-xs font-bold text-blue-950 shadow-sm hover:bg-yellow-300"
+              >
+                <PlusCircle className="h-4 w-4" />
+                <span className="hidden sm:inline">Submit Score</span>
+                <span className="sm:hidden">Score</span>
+              </Link>
+            )}
+            <Link
+              href={role === 'student' ? '/notifications' : '/manager/notifications'}
+              className="rounded-xl p-2 text-slate-600 hover:bg-slate-100"
+              aria-label="Notifications"
+            >
+              <Bell className="h-5 w-5" />
+            </Link>
+          </div>
+        </header>
+
+        {/* Subscription Restriction Banner */}
+        {isSuspendedStudent && pathname !== '/subscription' && (
+          <div className="border-b border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900 lg:px-8">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-medium">
+                <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
+                <span>
+                  {subscription.status === 'pending_payment'
+                    ? 'Complete your subscription payment (₦20,000/month) to activate full learning access.'
+                    : 'Your subscription is currently suspended. Renew now to restore daily submissions, classes & mocks.'}
+                </span>
+              </div>
+              <Link
+                href="/subscription"
+                className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-rose-700"
+              >
+                Pay / Renew Now
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {/* Page Content */}
+        <main className="flex-1 px-4 py-6 pb-24 lg:px-8 lg:pb-8">
+          <div className="mx-auto max-w-6xl">{children}</div>
+        </main>
+
+        {/* Mobile Bottom Navigation */}
+        <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-slate-200 bg-white py-2 shadow-lg lg:hidden">
+          {mobileQuickTabs.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex flex-col items-center gap-0.5 rounded-lg px-2 py-1 text-[11px] font-medium ${
+                  item.highlight
+                    ? 'text-blue-900 font-bold'
+                    : active
+                      ? 'text-blue-700 font-semibold'
+                      : 'text-slate-500'
+                }`}
+              >
+                <div
+                  className={`rounded-lg p-1 ${
+                    item.highlight
+                      ? 'bg-yellow-400 text-blue-950'
+                      : active
+                        ? 'bg-blue-50 text-blue-700'
+                        : ''
+                  }`}
+                >
+                  {item.icon}
+                </div>
+                <span className="truncate max-w-[64px]">{item.label.split(' ')[0]}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* Mobile Slide-Over Drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div
+            className="fixed inset-0 bg-slate-900/50"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <div className="relative flex w-72 max-w-[85vw] flex-col bg-blue-950 text-white shadow-xl">
+            <div className="flex h-16 items-center justify-between border-b border-blue-900 px-5">
+              <BrandLogo />
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg p-1.5 text-blue-200 hover:bg-blue-900"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+              {navItems.map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
+                      item.highlight
+                        ? 'bg-yellow-400 font-bold text-blue-950'
+                        : active
+                          ? 'bg-blue-800 text-white'
+                          : 'text-blue-100 hover:bg-blue-900/70'
+                    }`}
+                  >
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+            <div className="border-t border-blue-900 p-4">
+              <button
+                onClick={handleSignOut}
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-blue-800 px-3 py-2.5 text-xs font-semibold text-blue-100 hover:bg-blue-900"
+              >
+                <LogOut className="h-4 w-4" />
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

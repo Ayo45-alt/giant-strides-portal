@@ -1,0 +1,190 @@
+export type UserRole = 'super_admin' | 'programme_manager' | 'tutor' | 'student';
+export type ApprovalStatus = 'pending' | 'approved' | 'suspended' | 'inactive';
+export type SubscriptionPlan = 'monthly' | 'quarterly' | 'biannual';
+export type SubscriptionStatus = 'pending_payment' | 'active' | 'payment_due' | 'grace_period' | 'suspended';
+export type SubmissionStatus = 'submitted' | 'flagged' | 'corrected';
+export type AttendanceStatus = 'present' | 'absent' | 'late' | 'excused';
+export type PerformanceIndicator = 'green' | 'amber' | 'red';
+export type NotificationChannel = 'in_app' | 'email' | 'whatsapp';
+
+export interface Cohort {
+  id: string;
+  name: string;
+  programme_type: string;
+  description: string | null;
+  start_date: string;
+  end_date: string | null;
+  is_active: boolean;
+  daily_deadline_time: string;
+  morning_reminder_time: string;
+  afternoon_reminder_time: string;
+  evening_reminder_time: string;
+  grace_period_days: number;
+  monthly_fee_ngn: number;
+  leaderboard_enabled: boolean;
+  require_screenshot: boolean;
+  created_at: string;
+}
+
+export interface Profile {
+  id: string;
+  full_name: string;
+  email: string;
+  phone: string | null;
+  role: UserRole;
+  avatar_url: string | null;
+  is_active: boolean;
+  created_at: string;
+}
+
+export interface Subject {
+  id: string;
+  cohort_id: string | null;
+  name: string;
+  code: string | null;
+  is_active: boolean;
+}
+
+export interface StudentRecord {
+  id: string;
+  user_id: string;
+  cohort_id: string | null;
+  student_id_number: string;
+  parent_name: string;
+  parent_phone: string;
+  parent_email: string;
+  intended_course: string | null;
+  preferred_subjects: string[];
+  approval_status: ApprovalStatus;
+  performance_status: PerformanceIndicator;
+  current_streak: number;
+  longest_streak: number;
+  accountability_score: number;
+  registration_date: string;
+  created_at: string;
+  profile?: Profile;
+  cohort?: Cohort;
+  subscription?: Subscription;
+}
+
+export interface DailySubmission {
+  id: string;
+  student_id: string;
+  cohort_id: string | null;
+  subject_id: string;
+  practice_date: string;
+  score_obtained: number;
+  total_questions: number;
+  percentage: number;
+  time_spent_minutes: number | null;
+  practice_source: string | null;
+  screenshot_url: string | null;
+  status: SubmissionStatus;
+  flag_reason: string | null;
+  submitted_at: string;
+  subject?: Subject;
+  student?: StudentRecord;
+}
+
+export interface ClassSession {
+  id: string;
+  cohort_id: string;
+  subject_id: string | null;
+  tutor_id: string | null;
+  title: string;
+  description: string | null;
+  class_date: string;
+  start_time: string;
+  end_time: string;
+  meeting_platform: string | null;
+  meeting_link: string | null;
+  resources_url: string | null;
+  is_cancelled: boolean;
+  subject?: Subject;
+  tutor?: Profile;
+}
+
+export interface AttendanceRecord {
+  id: string;
+  class_id: string;
+  student_id: string;
+  status: AttendanceStatus;
+  notes: string | null;
+  recorded_at: string;
+}
+
+export interface Assessment {
+  id: string;
+  cohort_id: string;
+  title: string;
+  assessment_date: string;
+  platform_name: string | null;
+  platform_link: string | null;
+  max_score: number;
+  is_published: boolean;
+}
+
+export interface AssessmentResult {
+  id: string;
+  assessment_id: string;
+  student_id: string;
+  total_score: number;
+  max_score: number;
+  percentage: number;
+  subject_scores: Record<string, number>;
+  rank_in_cohort: number | null;
+  remarks: string | null;
+  recorded_at: string;
+  assessment?: Assessment;
+  student?: StudentRecord;
+}
+
+export interface Subscription {
+  id: string;
+  student_id: string;
+  plan_type: SubscriptionPlan;
+  amount_ngn: number;
+  status: SubscriptionStatus;
+  start_date: string | null;
+  expiry_date: string | null;
+  next_renewal_date: string | null;
+  grace_period_days: number;
+  auto_renew: boolean;
+  created_at: string;
+}
+
+export interface Payment {
+  id: string;
+  subscription_id: string | null;
+  student_id: string;
+  amount_ngn: number;
+  paystack_reference: string | null;
+  payment_channel: string | null;
+  status: string;
+  paid_at: string | null;
+  created_at: string;
+}
+
+export interface PortalNotification {
+  id: string;
+  recipient_user_id: string | null;
+  cohort_id: string | null;
+  title: string;
+  message: string;
+  notification_type: string;
+  channel: NotificationChannel;
+  delivery_status: string;
+  is_read: boolean;
+  created_at: string;
+}
+
+export interface AuditLog {
+  id: string;
+  actor_id: string | null;
+  action: string;
+  target_table: string;
+  target_id: string | null;
+  details: Record<string, unknown>;
+  created_at: string;
+  actor?: Profile;
+}
