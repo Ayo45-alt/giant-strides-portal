@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   const params = new URLSearchParams(location.search);
   const pathId = location.pathname.split('/').filter(Boolean).pop() || '';
   const id = (params.get('id') || pathId).trim();
@@ -28,7 +28,7 @@
 
   const paymentLabels = {
     monthly: 'Paid monthly — ₦20,000 per month',
-    full: 'Paid once for all 3 months — ₦55,000 total',
+    full: 'Paid once for all 3 months — ₦50,000 total',
     enquiry: 'Further enquiries requested'
   };
 

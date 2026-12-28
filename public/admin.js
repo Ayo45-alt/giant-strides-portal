@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   const loginView = document.getElementById('login-view');
   const dashboardView = document.getElementById('dashboard-view');
   const loginForm = document.getElementById('login-form');
@@ -22,16 +22,24 @@
   const interestsControls = document.getElementById('interests-controls');
   const registrationsTableView = document.getElementById('registrations-table-view');
   const interestsTableView = document.getElementById('interests-table-view');
+  const visitsTab = document.getElementById('visits-tab');
+  const visitsControls = document.getElementById('visits-controls');
+  const visitsTableView = document.getElementById('visits-table-view');
+  const visitsAdminError = document.getElementById('visits-admin-error');
+  const visitsByPageEl = document.getElementById('visits-by-page');
+  const visitsBySourceEl = document.getElementById('visits-by-source');
+  const visitsRowsEl = document.getElementById('visits-rows');
+  const visitsEmptyNote = document.getElementById('visits-empty-note');
 
   const STATUS_LABELS = { new: 'new', contacted: 'contacted', paid: 'paid' };
   const PAYMENT_LABELS = {
     monthly: 'Monthly ₦20,000',
-    full: 'Full three months ₦55,000',
+    full: 'Full three months ₦50,000',
     enquiry: 'I would like to make further enquiries'
   };
   const INTEREST_PAYMENT_LABELS = {
     monthly_15000: '₦20,000 monthly',
-    full_40000: '₦55,000 upfront',
+    full_40000: '₦50,000 upfront',
     enquire: 'Further enquiries'
   };
   const READY_LABELS = {
@@ -227,15 +235,71 @@
     }
   }
 
+  function renderVisitCounts(tbody, items) {
+    tbody.textContent = '';
+    for (const item of items || []) {
+      const tr = el('tr');
+      tr.appendChild(el('td', '', item.label));
+      tr.appendChild(el('td', '', String(item.count)));
+      tbody.appendChild(tr);
+    }
+  }
+
+  function renderVisits(data) {
+    document.getElementById('visits-today').textContent = data.today || 0;
+    document.getElementById('visits-7d').textContent = data.last7 || 0;
+    document.getElementById('visits-30d').textContent = data.total30 || 0;
+    renderVisitCounts(visitsByPageEl, data.byPath);
+    renderVisitCounts(visitsBySourceEl, data.bySource);
+    visitsRowsEl.textContent = '';
+    visitsEmptyNote.hidden = (data.total30 || 0) > 0;
+    for (const row of data.recent || []) {
+      let source = row.utm_source || '';
+      if (!source && row.referrer) {
+        try { source = new URL(row.referrer).hostname; } catch { source = ''; }
+      }
+      const tr = el('tr');
+      tr.appendChild(el('td', '', row.created_at ? row.created_at.replace('T', ' ').slice(0, 19) : ''));
+      tr.appendChild(el('td', '', row.path || ''));
+      tr.appendChild(el('td', '', source || 'Direct / unknown'));
+      tr.appendChild(el('td', '', row.utm_campaign || ''));
+      tr.appendChild(el('td', '', row.country || ''));
+      tr.appendChild(el('td', '', row.device_type || ''));
+      visitsRowsEl.appendChild(tr);
+    }
+  }
+
+  async function loadVisits() {
+    showError(visitsAdminError, '');
+    try {
+      const response = await fetch('/api/admin/page-views');
+      const result = await response.json();
+      if (response.status === 401 || response.status === 403) {
+        showDashboard(false);
+        return;
+      }
+      if (!response.ok) throw new Error(result.error || 'Could not load website visits.');
+      renderVisits(result);
+    } catch (error) {
+      showError(visitsAdminError, error.message);
+    }
+  }
+
   function switchView(view) {
     const registrationsActive = view === 'registrations';
+    const interestsActive = view === 'interests';
+    const visitsActive = view === 'visits';
     registrationsTab.classList.toggle('is-active', registrationsActive);
-    interestsTab.classList.toggle('is-active', !registrationsActive);
+    interestsTab.classList.toggle('is-active', interestsActive);
+    visitsTab.classList.toggle('is-active', visitsActive);
     registrationsControls.hidden = !registrationsActive;
     registrationsTableView.hidden = !registrationsActive;
-    interestsControls.hidden = registrationsActive;
-    interestsTableView.hidden = registrationsActive;
-    if (!registrationsActive) loadInterestLeads();
+    interestsControls.hidden = !interestsActive;
+    interestsTableView.hidden = !interestsActive;
+    visitsControls.hidden = !visitsActive;
+    visitsTableView.hidden = !visitsActive;
+    if (interestsActive) loadInterestLeads();
+    if (visitsActive) loadVisits();
   }
 
   function showDashboard(signedIn, email) {
@@ -294,6 +358,7 @@
   exportBtn.addEventListener('click', () => { exportBtn.href = `/api/admin/registrations.csv?${queryString()}`; });
   registrationsTab.addEventListener('click', () => switchView('registrations'));
   interestsTab.addEventListener('click', () => switchView('interests'));
+  visitsTab.addEventListener('click', () => switchView('visits'));
   let interestDebounce;
   interestSearchEl.addEventListener('input', () => {
     clearTimeout(interestDebounce);

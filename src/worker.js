@@ -105,6 +105,56 @@ export default {
       return Response.redirect(target.toString(), 302);
     }
 
+    if (pathname === '/api/page-view' && method === 'POST') {
+      const allowedPaths = ['/', '/register', '/register/form', '/form', '/portal', '/enrollment'];
+      let body;
+      try { body = await request.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
+
+      const path = typeof body.path === 'string' ? body.path : '';
+      const userAgent = request.headers.get('User-Agent') || '';
+      const isBot = /(bot|crawler|spider|headless|preview|monitor|pingdom|uptimerobot|facebookexternalhit|whatsapp)/i.test(userAgent);
+      if (!allowedPaths.includes(path) || isBot) return new Response(null, { status: 204 });
+
+      const cleanShort = (value, max = 200) => {
+        if (typeof value !== 'string') return null;
+        const trimmed = value.trim().slice(0, max);
+        return trimmed || null;
+      };
+
+      let referrer = null;
+      if (typeof body.referrer === 'string' && body.referrer.trim()) {
+        try {
+          const ref = new URL(body.referrer);
+          referrer = `${ref.origin}${ref.pathname}`.slice(0, 300);
+        } catch { referrer = null; }
+      }
+
+      const countryRaw = (request.headers.get('CF-IPCountry') || '').toUpperCase();
+      const country = /^[A-Z]{2}$/.test(countryRaw) ? countryRaw : null;
+      const device_type = /ipad|tablet/i.test(userAgent) ? 'tablet'
+        : /mobile|android.*mobile|iphone|ipod/i.test(userAgent) ? 'mobile'
+        : userAgent ? 'desktop' : 'unknown';
+
+      try {
+        const result = await supabaseRequest(env, '/rest/v1/page_views', {
+          method: 'POST',
+          body: {
+            path,
+            referrer,
+            utm_source: cleanShort(body.utm_source),
+            utm_campaign: cleanShort(body.utm_campaign),
+            country,
+            device_type
+          },
+          extraHeaders: { Prefer: 'return=minimal' }
+        });
+        if (!result.ok) console.error('Page view insert failed:', result.status, result.data?.code || 'unknown error');
+      } catch (error) {
+        console.error('Page view insert failed:', error.message);
+      }
+      return new Response(null, { status: 204 });
+    }
+
     if (pathname === '/api/config' && method === 'GET') {
       return json({
         turnstileSiteKey: env.TURNSTILE_SITE_KEY || '',
@@ -233,6 +283,39 @@ export default {
     if (pathname.startsWith('/api/admin/')) {
       const admin = await requireAdmin(request, env);
       if (admin.response) return withCookies(admin.response, admin.cookies);
+
+      if (pathname === '/api/admin/page-views' && method === 'GET') {
+        const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+        const result = await supabaseRequest(env, `/rest/v1/page_views?select=*&created_at=gte.${encodeURIComponent(since)}&order=created_at.desc&limit=10000`);
+        if (!result.ok) return json({ error: 'Could not load website visits.' }, 502);
+        const rows = Array.isArray(result.data) ? result.data : [];
+        const todayUtc = new Date().toISOString().slice(0, 10);
+        const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+        const byPath = {};
+        const bySource = {};
+        let today = 0;
+        let last7 = 0;
+        for (const row of rows) {
+          if (row.created_at?.startsWith(todayUtc)) today += 1;
+          if (new Date(row.created_at).getTime() >= weekAgo) last7 += 1;
+          byPath[row.path || '(unknown)'] = (byPath[row.path || '(unknown)'] || 0) + 1;
+          let source = row.utm_source || '';
+          if (!source && row.referrer) {
+            try { source = new URL(row.referrer).hostname; } catch { source = ''; }
+          }
+          const key = source || 'Direct / WhatsApp / unknown';
+          bySource[key] = (bySource[key] || 0) + 1;
+        }
+        const sorted = (obj) => Object.entries(obj).map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count);
+        return withCookies(json({
+          total30: rows.length,
+          today,
+          last7,
+          byPath: sorted(byPath),
+          bySource: sorted(bySource),
+          recent: rows.slice(0, 100)
+        }), admin.cookies);
+      }
 
       if (pathname === '/api/admin/interests' && method === 'GET') {
         const loaded = await loadInterestLeads(env, { q: url.searchParams.get('q') || '' });

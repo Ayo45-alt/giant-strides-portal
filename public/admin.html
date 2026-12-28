@@ -38,6 +38,7 @@
         <div class="admin-tabs" role="tablist" aria-label="Submission type">
           <button class="admin-tab is-active" type="button" id="registrations-tab">Enrollments</button>
           <button class="admin-tab" type="button" id="interests-tab">Interest leads</button>
+          <button class="admin-tab" type="button" id="visits-tab">Website visits</button>
         </div>
         <div id="registrations-controls">
         <div class="toolbar">
@@ -59,6 +60,15 @@
           <p id="interest-total-count"></p>
           <p class="form-error" id="interest-admin-error" role="alert" hidden></p>
         </div>
+        <div id="visits-controls" hidden>
+          <div class="visit-stats">
+            <div><strong id="visits-today">0</strong><span>Today (UTC)</span></div>
+            <div><strong id="visits-7d">0</strong><span>Last 7 days</span></div>
+            <div><strong id="visits-30d">0</strong><span>Last 30 days</span></div>
+          </div>
+          <p class="note">Counts public page views only. Bots are filtered out; no IP addresses are stored.</p>
+          <p class="form-error" id="visits-admin-error" role="alert" hidden></p>
+        </div>
       </div>
       <div class="card table-wrap" id="registrations-table-view">
         <table>
@@ -74,10 +84,19 @@
         </table>
         <p class="note" id="interest-empty-note" hidden>No interest leads match this search.</p>
       </div>
+      <div class="card table-wrap" id="visits-table-view" hidden>
+        <h2>Visits by page</h2>
+        <table><thead><tr><th>Page</th><th>Visits (30 days)</th></tr></thead><tbody id="visits-by-page"></tbody></table>
+        <h2 style="margin-top:22px">Visits by source</h2>
+        <table><thead><tr><th>Source</th><th>Visits (30 days)</th></tr></thead><tbody id="visits-by-source"></tbody></table>
+        <h2 style="margin-top:22px">Recent visits</h2>
+        <table><thead><tr><th>Time (UTC)</th><th>Page</th><th>Source</th><th>Campaign</th><th>Country</th><th>Device</th></tr></thead><tbody id="visits-rows"></tbody></table>
+        <p class="note" id="visits-empty-note" hidden>No website visits recorded in the last 30 days yet.</p>
+      </div>
     </section>
   </main>
 
   <footer class="wrap footer"><a href="/">Registration page</a></footer>
-  <script src="/admin.js?v=4" defer></script>
+  <script src="/admin.js?v=5" defer></script>
 </body>
 </html>

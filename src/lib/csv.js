@@ -1,4 +1,4 @@
-// Excel-safe CSV output.
+﻿// Excel-safe CSV output.
 
 export const CSV_COLUMNS = [
   ['id', 'ID'],
@@ -57,7 +57,7 @@ export const INTEREST_CSV_COLUMNS = [
 
 const PAYMENT_LABELS = {
   monthly: 'Monthly ₦20,000',
-  full: 'Full three months ₦55,000',
+  full: 'Full three months ₦50,000',
   enquiry: 'I would like to make further enquiries'
 };
 
@@ -91,7 +91,7 @@ export function toCsv(rows) {
 export function toInterestCsv(rows) {
   const labels = {
     monthly_15000: '₦20,000 monthly for three months',
-    full_40000: '₦55,000 upfront for the full programme',
+    full_40000: '₦50,000 upfront for the full programme',
     enquire: 'Further enquiries'
   };
   const lines = [INTEREST_CSV_COLUMNS.map(([, label]) => csvCell(label)).join(',')];

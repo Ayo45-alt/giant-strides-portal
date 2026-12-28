@@ -1,4 +1,4 @@
-// Server-side validation for Stage 1 registrations.
+﻿// Server-side validation for Stage 1 registrations.
 // Client-side checks in public/form.js mirror these rules for speed only;
 // the Worker always re-validates every field before writing to Supabase.
 
@@ -31,7 +31,7 @@ export const DEVICES = [
 
 export const PAYMENT_OPTIONS = {
   monthly: 'Monthly ₦20,000',
-  full: 'Full three months ₦55,000',
+  full: 'Full three months ₦50,000',
   enquiry: 'I would like to make further enquiries'
 };
 
