@@ -74,14 +74,16 @@ async function serveAsset(request, env, pathname) {
     '/register/form': '/register.html',
     '/portal': '/portal.html',
     '/enrollment': '/enrollment.html',
+    '/register/admin': '/admin.html',
+    '/register/admin/registration': '/admin-detail.html',
     '/admin': '/admin.html',
     '/admin/registration': '/admin-detail.html',
     '/admin-detail': '/admin-detail.html',
     '/privacy': '/privacy.html'
   };
-  const registrationPageMatch = pathname.match(/^\/admin\/registration\/([0-9a-f-]{36})$/i);
+  const registrationPageMatch = pathname.match(/^\/(?:register\/)?admin\/registration\/([0-9a-f-]{36})$/i);
   const target = registrationPageMatch
-    ? `/admin-detail?id=${encodeURIComponent(registrationPageMatch[1])}`
+    ? `/admin-detail.html?id=${encodeURIComponent(registrationPageMatch[1])}`
     : (pageMap[pathname] || pathname);
   const assetRequest = target === pathname
     ? request
@@ -98,6 +100,12 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
     const method = request.method;
+
+    if ((pathname === '/admin' || pathname.startsWith('/admin/registration')) && (method === 'GET' || method === 'HEAD')) {
+      const target = new URL(`/register${pathname}`, url);
+      target.search = url.search;
+      return Response.redirect(target.toString(), 302);
+    }
 
     if (pathname === '/form' && (method === 'GET' || method === 'HEAD')) {
       const target = new URL('/register/form', url);

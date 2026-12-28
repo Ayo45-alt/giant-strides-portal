@@ -65,7 +65,7 @@
       const response = await fetch(`/api/admin/registrations/${encodeURIComponent(id)}`, { method: 'DELETE' });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Could not delete registration.');
-      window.location.href = '/admin';
+      window.location.href = '/register/admin';
     } catch (err) {
       error.textContent = err.message;
       error.hidden = false;

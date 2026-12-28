@@ -150,7 +150,7 @@
 
       const detailsTd = el('td');
       const view = el('a', 'btn btn-secondary', 'View');
-      view.href = `/admin/registration/${encodeURIComponent(row.id)}`;
+      view.href = `/register/admin/registration/${encodeURIComponent(row.id)}`;
       view.style.minHeight = '36px';
       view.style.padding = '6px 10px';
       detailsTd.appendChild(view);
