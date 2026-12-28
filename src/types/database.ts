@@ -188,3 +188,24 @@ export interface AuditLog {
   created_at: string;
   actor?: Profile;
 }
+
+export interface ExternalRegistration {
+  id: string;
+  cohort: string | null;
+  status: string | null;
+  student_full_name: string;
+  student_phone: string | null;
+  student_email: string;
+  intended_course: string | null;
+  preferred_institution: string | null;
+  guardian_full_name: string | null;
+  guardian_phone: string | null;
+  guardian_email: string | null;
+  utme_subject_1: string | null;
+  utme_subject_2: string | null;
+  utme_subject_3: string | null;
+  utme_subject_4: string | null;
+  payment_option: string | null;
+  created_at: string;
+  provisioned?: boolean;
+}
