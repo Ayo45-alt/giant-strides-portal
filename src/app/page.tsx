@@ -341,7 +341,7 @@ export default function HomePage() {
       <footer className="border-t border-white/10 bg-[#060D1F] py-10 text-slate-400">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-xs sm:flex-row sm:px-8">
           <div className="font-medium text-slate-300">
-            © {new Date().getFullYear()} Giant Strides Online School. All rights reserved.
+            © 2026 Giant Strides Online School. All rights reserved.
           </div>
           <div className="flex items-center gap-6">
             <Link href="/login" className="hover:text-white">
