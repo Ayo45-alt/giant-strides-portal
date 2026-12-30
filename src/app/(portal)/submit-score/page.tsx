@@ -23,8 +23,9 @@ export default function SubmitScorePage() {
   const [subjectId, setSubjectId] = useState('');
   const [scoreObtained, setScoreObtained] = useState('');
   const [totalQuestions, setTotalQuestions] = useState('40');
-  const [timeSpent, setTimeSpent] = useState('');
-  const [practiceSource, setPracticeSource] = useState('JAMB CBT Practice');
+  const [timeSpent, setTimeSpent] = useState('60');
+  const [todayMinutes, setTodayMinutes] = useState(0);
+  const [practiceSource, setPracticeSource] = useState('Exam Guide');
   const [screenshotFile, setScreenshotFile] = useState<File | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,11 +56,16 @@ export default function SubmitScorePage() {
 
     supabase
       .from('daily_submissions')
-      .select('subject_id')
+      .select('subject_id, time_spent_minutes')
       .eq('student_id', student.id)
       .eq('practice_date', todayDate)
       .then(({ data }) => {
-        if (data) setTodayExistingSubjects(data.map((d) => d.subject_id));
+        if (data) {
+          setTodayExistingSubjects(data.map((d) => d.subject_id));
+          setTodayMinutes(
+            data.reduce((sum, d) => sum + Number(d.time_spent_minutes || 0), 0)
+          );
+        }
       });
   }, [student, todayDate]);
 
@@ -145,8 +151,9 @@ export default function SubmitScorePage() {
         percentage: livePercentage ?? 0,
       });
       setTodayExistingSubjects((prev) => [...prev, subjectId]);
+      setTodayMinutes((prev) => prev + Number(timeSpent || 0));
       setScoreObtained('');
-      setTimeSpent('');
+      setTimeSpent('60');
       setScreenshotFile(null);
     } catch (err) {
       setError(
@@ -211,6 +218,19 @@ export default function SubmitScorePage() {
         </div>
         <div className="hidden items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800 sm:flex">
           <Clock className="h-3.5 w-3.5" /> &lt; 60 sec
+        </div>
+      </div>
+
+      <div className="mb-4 rounded-2xl border border-blue-200 bg-blue-50 p-4">
+        <div className="flex items-center justify-between text-xs font-bold text-blue-950">
+          <span>Daily Exam Guide Target: 4 Hours (240 mins)</span>
+          <span>{todayMinutes} / 240 mins today</span>
+        </div>
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-blue-200">
+          <div
+            className="h-full rounded-full bg-blue-900 transition-all"
+            style={{ width: `${Math.min(100, Math.round((todayMinutes / 240) * 100))}%` }}
+          />
         </div>
       </div>
 
@@ -294,16 +314,17 @@ export default function SubmitScorePage() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-600">
-                Time Spent (minutes, optional)
+              <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                Time Spent on Exam Guide (minutes) *
               </label>
               <input
                 type="number"
+                required
                 min={1}
                 value={timeSpent}
                 onChange={(e) => setTimeSpent(e.target.value)}
-                placeholder="e.g. 35"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-700 focus:outline-none"
+                placeholder="e.g. 60"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-blue-700 focus:outline-none"
               />
             </div>
             <div>

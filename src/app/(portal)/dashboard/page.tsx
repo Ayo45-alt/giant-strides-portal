@@ -104,6 +104,10 @@ export default function StudentDashboardPage() {
   const todayStr = new Date().toISOString().split('T')[0];
   const todaySubmissions = submissions.filter((s) => s.practice_date === todayStr);
   const submittedToday = todaySubmissions.length > 0;
+  const todayMinutes = todaySubmissions.reduce(
+    (sum, s) => sum + Number(s.time_spent_minutes || 0),
+    0
+  );
 
   const avgScore =
     submissions.length > 0
@@ -178,12 +182,12 @@ export default function StudentDashboardPage() {
             )}
           </div>
           <div className="mt-2 text-2xl font-extrabold text-slate-900">
-            {submittedToday ? 'Submitted' : 'Pending'}
+            {todayMinutes >= 240 ? '4h Goal Met!' : `${todayMinutes} / 240m`}
           </div>
           <p className="mt-1 text-xs text-slate-500">
             {submittedToday
-              ? `${todaySubmissions.length} subject(s) logged today`
-              : 'Submit before daily deadline'}
+              ? `${todaySubmissions.length} subject(s) logged • Target: 4 hrs Exam Guide`
+              : 'Log 4 hours (240m) of Exam Guide daily'}
           </p>
         </div>
 

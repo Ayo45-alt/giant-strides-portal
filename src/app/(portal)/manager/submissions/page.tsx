@@ -8,7 +8,8 @@ import { logAuditAction } from '@/lib/integrations';
 import type { DailySubmission } from '@/types/database';
 
 export default function ManagerSubmissionsPage() {
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  const isOpsAdmin = profile?.role === 'admin';
   const [submissions, setSubmissions] = useState<DailySubmission[]>([]);
   const [dateFilter, setDateFilter] = useState(new Date().toISOString().split('T')[0]);
   const [loading, setLoading] = useState(true);
@@ -82,8 +83,9 @@ export default function ManagerSubmissionsPage() {
                   <th className="px-4 py-3">Subject</th>
                   <th className="px-4 py-3">Score</th>
                   <th className="px-4 py-3">%</th>
+                  <th className="px-4 py-3">Time (4h Goal)</th>
                   <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Action</th>
+                  {!isOpsAdmin && <th className="px-4 py-3">Action</th>}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -104,6 +106,9 @@ export default function ManagerSubmissionsPage() {
                       {sub.score_obtained}/{sub.total_questions}
                     </td>
                     <td className="px-4 py-3 font-extrabold">{sub.percentage}%</td>
+                    <td className="px-4 py-3 text-xs font-semibold text-slate-700">
+                      {sub.time_spent_minutes ? `${sub.time_spent_minutes} mins` : '—'}
+                    </td>
                     <td className="px-4 py-3">
                       {sub.status === 'flagged' ? (
                         <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-700">
@@ -115,14 +120,16 @@ export default function ManagerSubmissionsPage() {
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3">
-                      <button
-                        onClick={() => flagSubmission(sub.id)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                      >
-                        <Flag className="h-3.5 w-3.5 text-rose-600" /> Flag
-                      </button>
-                    </td>
+                    {!isOpsAdmin && (
+                      <td className="px-4 py-3">
+                        <button
+                          onClick={() => flagSubmission(sub.id)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                        >
+                          <Flag className="h-3.5 w-3.5 text-rose-600" /> Flag
+                        </button>
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>

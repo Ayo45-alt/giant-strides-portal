@@ -73,6 +73,15 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     { label: 'Reports & Analytics', href: '/manager/reports', icon: <FileBarChart2 className="h-5 w-5" /> },
   ];
 
+  const adminOpsNav: NavItem[] = [
+    { label: 'Tutors & Operations', href: '/manager/tutors', icon: <Users className="h-5 w-5" /> },
+    { label: 'Approved Students', href: '/manager/students', icon: <User className="h-5 w-5" /> },
+    { label: '4hr Daily Monitor', href: '/manager/submissions', icon: <CheckSquare className="h-5 w-5" /> },
+    { label: 'Classes & Attendance', href: '/manager/classes', icon: <Calendar className="h-5 w-5" /> },
+    { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
+    { label: 'Analytics & Reports', href: '/manager/reports', icon: <FileBarChart2 className="h-5 w-5" /> },
+  ];
+
   const tutorNav: NavItem[] = [
     { label: 'Tutor Home', href: '/tutor', icon: <LayoutDashboard className="h-5 w-5" /> },
     { label: 'Classes & Attendance', href: '/tutor/classes', icon: <Calendar className="h-5 w-5" /> },
@@ -93,9 +102,11 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
       ? adminNav
       : role === 'programme_manager'
         ? managerNav
-        : role === 'tutor'
-          ? tutorNav
-          : studentNav;
+        : role === 'admin'
+          ? adminOpsNav
+          : role === 'tutor'
+            ? tutorNav
+            : studentNav;
 
   const mobileQuickTabs = navItems.slice(0, 4);
 

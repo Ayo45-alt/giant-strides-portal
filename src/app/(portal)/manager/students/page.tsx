@@ -26,7 +26,8 @@ import type {
 } from '@/types/database';
 
 export default function ManagerStudentsPage() {
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  const isOpsAdmin = profile?.role === 'admin';
   const [tab, setTab] = useState<'portal' | 'enrollments'>('portal');
   const [students, setStudents] = useState<StudentRecord[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
@@ -48,11 +49,17 @@ export default function ManagerStudentsPage() {
 
   const loadStudents = async () => {
     const supabase = createClient();
+    let stQuery = supabase
+      .from('students')
+      .select('*, profile:profiles(full_name, email, phone)')
+      .order('created_at', { ascending: false });
+
+    if (isOpsAdmin) {
+      stQuery = stQuery.eq('approval_status', 'approved');
+    }
+
     const [studRes, subjRes] = await Promise.all([
-      supabase
-        .from('students')
-        .select('*, profile:profiles(full_name, email, phone)')
-        .order('created_at', { ascending: false }),
+      stQuery,
       supabase.from('subjects').select('*').eq('is_active', true).order('name'),
     ]);
     setStudents((studRes.data as unknown as StudentRecord[]) ?? []);
@@ -61,6 +68,7 @@ export default function ManagerStudentsPage() {
   };
 
   const loadEnrollments = async () => {
+    if (isOpsAdmin) return;
     try {
       const res = await fetch('/api/manager/enrollments');
       if (res.ok) {
@@ -75,7 +83,7 @@ export default function ManagerStudentsPage() {
   useEffect(() => {
     loadStudents();
     loadEnrollments();
-  }, []);
+  }, [isOpsAdmin]);
 
   const updateApproval = async (studentId: string, status: ApprovalStatus) => {
     const supabase = createClient();
@@ -213,24 +221,26 @@ export default function ManagerStudentsPage() {
               : 'bg-white text-slate-600 hover:bg-slate-100'
           }`}
         >
-          Portal Students ({students.length})
+          {isOpsAdmin ? `Approved Students (${students.length})` : `Portal Students (${students.length})`}
         </button>
-        <button
-          onClick={() => setTab('enrollments')}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
-            tab === 'enrollments'
-              ? 'bg-blue-900 text-white'
-              : 'bg-white text-slate-600 hover:bg-slate-100'
-          }`}
-        >
-          <Globe className="h-3.5 w-3.5" />
-          Website Enrollments
-          {pendingEnrollmentsCount > 0 && (
-            <span className="rounded-full bg-yellow-400 px-2 py-0.5 text-[10px] font-extrabold text-blue-950">
-              {pendingEnrollmentsCount} new
-            </span>
-          )}
-        </button>
+        {!isOpsAdmin && (
+          <button
+            onClick={() => setTab('enrollments')}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              tab === 'enrollments'
+                ? 'bg-blue-900 text-white'
+                : 'bg-white text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            <Globe className="h-3.5 w-3.5" />
+            Website Enrollments
+            {pendingEnrollmentsCount > 0 && (
+              <span className="rounded-full bg-yellow-400 px-2 py-0.5 text-[10px] font-extrabold text-blue-950">
+                {pendingEnrollmentsCount} new
+              </span>
+            )}
+          </button>
+        )}
       </div>
 
       {provisionedResult && (
@@ -301,18 +311,20 @@ export default function ManagerStudentsPage() {
                         <ApprovalBadge status={s.approval_status} />
                       </td>
                       <td className="px-4 py-3">
-                        <select
-                          value={s.performance_status}
-                          onChange={(e) =>
-                            updateIndicator(s.id, e.target.value as PerformanceIndicator)
-                          }
-                          className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold"
-                        >
-                          <option value="green">GREEN - On Track</option>
-                          <option value="amber">AMBER - Attention</option>
-                          <option value="red">RED - Intervention</option>
-                        </select>
-                        <div className="mt-1">
+                        {!isOpsAdmin && (
+                          <select
+                            value={s.performance_status}
+                            onChange={(e) =>
+                              updateIndicator(s.id, e.target.value as PerformanceIndicator)
+                            }
+                            className="mb-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold"
+                          >
+                            <option value="green">GREEN - On Track</option>
+                            <option value="amber">AMBER - Attention</option>
+                            <option value="red">RED - Intervention</option>
+                          </select>
+                        )}
+                        <div>
                           <PerformanceBadge status={s.performance_status} />
                         </div>
                       </td>
@@ -324,27 +336,31 @@ export default function ManagerStudentsPage() {
                           >
                             <Eye className="h-3.5 w-3.5" /> Profile
                           </Link>
-                          <button
-                            onClick={() => openCourseEditor(s)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
-                          >
-                            <BookOpen className="h-3.5 w-3.5 text-blue-700" /> Courses
-                          </button>
-                          {s.approval_status !== 'approved' && (
-                            <button
-                              onClick={() => updateApproval(s.id, 'approved')}
-                              className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
-                            >
-                              <Check className="h-3.5 w-3.5" /> Approve
-                            </button>
-                          )}
-                          {s.approval_status !== 'suspended' && (
-                            <button
-                              onClick={() => updateApproval(s.id, 'suspended')}
-                              className="inline-flex items-center gap-1 rounded-lg bg-rose-100 px-2.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-200"
-                            >
-                              <Ban className="h-3.5 w-3.5" /> Suspend
-                            </button>
+                          {!isOpsAdmin && (
+                            <>
+                              <button
+                                onClick={() => openCourseEditor(s)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                              >
+                                <BookOpen className="h-3.5 w-3.5 text-blue-700" /> Courses
+                              </button>
+                              {s.approval_status !== 'approved' && (
+                                <button
+                                  onClick={() => updateApproval(s.id, 'approved')}
+                                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+                                >
+                                  <Check className="h-3.5 w-3.5" /> Approve
+                                </button>
+                              )}
+                              {s.approval_status !== 'suspended' && (
+                                <button
+                                  onClick={() => updateApproval(s.id, 'suspended')}
+                                  className="inline-flex items-center gap-1 rounded-lg bg-rose-100 px-2.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-200"
+                                >
+                                  <Ban className="h-3.5 w-3.5" /> Suspend
+                                </button>
+                              )}
+                            </>
                           )}
                         </div>
                       </td>

@@ -1,4 +1,4 @@
-export type UserRole = 'super_admin' | 'programme_manager' | 'tutor' | 'student';
+export type UserRole = 'super_admin' | 'programme_manager' | 'admin' | 'tutor' | 'student';
 export type ApprovalStatus = 'pending' | 'approved' | 'suspended' | 'inactive';
 export type SubscriptionPlan = 'monthly' | 'quarterly' | 'biannual';
 export type SubscriptionStatus = 'pending_payment' | 'active' | 'payment_due' | 'grace_period' | 'suspended';
@@ -16,6 +16,7 @@ export interface Cohort {
   end_date: string | null;
   is_active: boolean;
   daily_deadline_time: string;
+  daily_target_minutes?: number;
   morning_reminder_time: string;
   afternoon_reminder_time: string;
   evening_reminder_time: string;

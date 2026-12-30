@@ -69,6 +69,7 @@ export default function AdminUsersPage() {
                     >
                       <option value="student">Student</option>
                       <option value="tutor">Tutor</option>
+                      <option value="admin">Admin (Read-Only Students, Full Tutors)</option>
                       <option value="programme_manager">Programme Manager</option>
                       <option value="super_admin">Super Administrator</option>
                     </select>

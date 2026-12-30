@@ -15,6 +15,7 @@ import {
 import { ArrowLeft, Download, Award, Flame, Calendar, BookOpen } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { ApprovalBadge, PerformanceBadge, SubscriptionBadge } from '@/components/BrandUI';
+import { useAuth } from '@/components/AuthProvider';
 import { calculateAccountabilityScore, computeStreak } from '@/lib/accountability';
 import { exportToPDF } from '@/lib/exports';
 import type {
@@ -26,6 +27,8 @@ import type {
 } from '@/types/database';
 
 export default function ManagerStudentDetailPage() {
+  const { profile } = useAuth();
+  const isOpsAdmin = profile?.role === 'admin';
   const params = useParams<{ id: string }>();
   const studentId = params?.id;
 
@@ -184,7 +187,7 @@ export default function ManagerStudentDetailPage() {
                 {student.student_id_number}
               </span>
               <ApprovalBadge status={student.approval_status} />
-              <SubscriptionBadge status={subscription?.status} />
+              {!isOpsAdmin && <SubscriptionBadge status={subscription?.status} />}
               <PerformanceBadge status={student.performance_status} />
             </div>
             <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">
