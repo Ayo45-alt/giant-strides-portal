@@ -60,6 +60,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   const managerNav: NavItem[] = [
     { label: 'Overview', href: '/manager', icon: <LayoutDashboard className="h-5 w-5" /> },
     { label: 'Students', href: '/manager/students', icon: <Users className="h-5 w-5" /> },
+    { label: 'Tutors', href: '/manager/tutors', icon: <User className="h-5 w-5" /> },
     { label: 'Courses & Bank', href: '/manager/subjects', icon: <BookOpen className="h-5 w-5" /> },
     { label: 'Daily Monitor', href: '/manager/submissions', icon: <CheckSquare className="h-5 w-5" /> },
     { label: 'Classes & Attendance', href: '/manager/classes', icon: <Calendar className="h-5 w-5" /> },

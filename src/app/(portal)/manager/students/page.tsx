@@ -1,7 +1,18 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Check, Ban, Search, UserPlus, CheckCircle2, Globe } from 'lucide-react';
+import Link from 'next/link';
+import {
+  Check,
+  Ban,
+  Search,
+  UserPlus,
+  CheckCircle2,
+  Globe,
+  BookOpen,
+  Eye,
+  X,
+} from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { ApprovalBadge, PerformanceBadge } from '@/components/BrandUI';
 import { logAuditAction, triggerNotificationWebhook } from '@/lib/integrations';
@@ -11,12 +22,14 @@ import type {
   ExternalRegistration,
   PerformanceIndicator,
   StudentRecord,
+  Subject,
 } from '@/types/database';
 
 export default function ManagerStudentsPage() {
   const { user } = useAuth();
   const [tab, setTab] = useState<'portal' | 'enrollments'>('portal');
   const [students, setStudents] = useState<StudentRecord[]>([]);
+  const [subjects, setSubjects] = useState<Subject[]>([]);
   const [enrollments, setEnrollments] = useState<ExternalRegistration[]>([]);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -28,13 +41,22 @@ export default function ManagerStudentsPage() {
     fullName: string;
   } | null>(null);
 
+  // Course editor modal state
+  const [editingStudent, setEditingStudent] = useState<StudentRecord | null>(null);
+  const [selectedCourses, setSelectedCourses] = useState<string[]>([]);
+  const [savingCourses, setSavingCourses] = useState(false);
+
   const loadStudents = async () => {
     const supabase = createClient();
-    const { data } = await supabase
-      .from('students')
-      .select('*, profile:profiles(full_name, email, phone)')
-      .order('created_at', { ascending: false });
-    setStudents((data as unknown as StudentRecord[]) ?? []);
+    const [studRes, subjRes] = await Promise.all([
+      supabase
+        .from('students')
+        .select('*, profile:profiles(full_name, email, phone)')
+        .order('created_at', { ascending: false }),
+      supabase.from('subjects').select('*').eq('is_active', true).order('name'),
+    ]);
+    setStudents((studRes.data as unknown as StudentRecord[]) ?? []);
+    setSubjects(subjRes.data ?? []);
     setLoading(false);
   };
 
@@ -72,6 +94,43 @@ export default function ManagerStudentsPage() {
   const updateIndicator = async (studentId: string, indicator: PerformanceIndicator) => {
     const supabase = createClient();
     await supabase.from('students').update({ performance_status: indicator }).eq('id', studentId);
+    loadStudents();
+  };
+
+  const openCourseEditor = (st: StudentRecord) => {
+    setEditingStudent(st);
+    setSelectedCourses(st.preferred_subjects ?? []);
+  };
+
+  const toggleCourse = (name: string) => {
+    setSelectedCourses((prev) =>
+      prev.includes(name) ? prev.filter((c) => c !== name) : [...prev, name]
+    );
+  };
+
+  const saveStudentCourses = async () => {
+    if (!editingStudent) return;
+    setSavingCourses(true);
+    const supabase = createClient();
+    await supabase
+      .from('students')
+      .update({ preferred_subjects: selectedCourses })
+      .eq('id', editingStudent.id);
+
+    if (user) {
+      await logAuditAction({
+        actorId: user.id,
+        action: 'update_student_courses',
+        targetTable: 'students',
+        targetId: editingStudent.id,
+        details: {
+          old_courses: editingStudent.preferred_subjects,
+          new_courses: selectedCourses,
+        },
+      });
+    }
+    setSavingCourses(false);
+    setEditingStudent(null);
     loadStudents();
   };
 
@@ -122,6 +181,7 @@ export default function ManagerStudentsPage() {
   });
 
   const pendingEnrollmentsCount = enrollments.filter((e) => !e.provisioned).length;
+  const uniqueSubjectNames = Array.from(new Set(subjects.map((s) => s.name)));
 
   return (
     <div className="space-y-5">
@@ -129,7 +189,7 @@ export default function ManagerStudentsPage() {
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900">Student Management</h1>
           <p className="text-sm text-slate-500">
-            Approve registrations, provision website enrollments, and monitor status.
+            Approve registrations, manage enrolled courses, and inspect full student portfolios.
           </p>
         </div>
         <div className="relative w-full sm:w-72">
@@ -199,7 +259,7 @@ export default function ManagerStudentsPage() {
                 <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-500">
                   <tr>
                     <th className="px-4 py-3">Student</th>
-                    <th className="px-4 py-3">ID</th>
+                    <th className="px-4 py-3">ID &amp; Courses</th>
                     <th className="px-4 py-3">Parent Contact</th>
                     <th className="px-4 py-3">Approval</th>
                     <th className="px-4 py-3">Indicator</th>
@@ -210,11 +270,28 @@ export default function ManagerStudentsPage() {
                   {filtered.map((s) => (
                     <tr key={s.id} className="hover:bg-slate-50/70">
                       <td className="px-4 py-3">
-                        <div className="font-bold text-slate-900">{s.profile?.full_name}</div>
+                        <Link
+                          href={`/manager/students/${s.id}`}
+                          className="font-bold text-blue-900 hover:underline"
+                        >
+                          {s.profile?.full_name || 'Student'}
+                        </Link>
                         <div className="text-xs text-slate-500">{s.profile?.email}</div>
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs font-semibold text-blue-900">
-                        {s.student_id_number}
+                      <td className="px-4 py-3">
+                        <div className="font-mono text-xs font-semibold text-blue-900">
+                          {s.student_id_number}
+                        </div>
+                        <div className="mt-1 flex flex-wrap gap-1">
+                          {(s.preferred_subjects ?? []).slice(0, 4).map((subj) => (
+                            <span
+                              key={subj}
+                              className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700"
+                            >
+                              {subj}
+                            </span>
+                          ))}
+                        </div>
                       </td>
                       <td className="px-4 py-3 text-xs text-slate-600">
                         <div className="font-semibold text-slate-800">{s.parent_name}</div>
@@ -240,7 +317,19 @@ export default function ManagerStudentsPage() {
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <div className="flex gap-1.5">
+                        <div className="flex flex-wrap gap-1.5">
+                          <Link
+                            href={`/manager/students/${s.id}`}
+                            className="inline-flex items-center gap-1 rounded-lg bg-blue-900 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-blue-800"
+                          >
+                            <Eye className="h-3.5 w-3.5" /> Profile
+                          </Link>
+                          <button
+                            onClick={() => openCourseEditor(s)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                          >
+                            <BookOpen className="h-3.5 w-3.5 text-blue-700" /> Courses
+                          </button>
                           {s.approval_status !== 'approved' && (
                             <button
                               onClick={() => updateApproval(s.id, 'approved')}
@@ -343,6 +432,72 @@ export default function ManagerStudentsPage() {
               </table>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Edit Student Courses Modal */}
+      {editingStudent && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-xl">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  Manage Student Courses
+                </h2>
+                <p className="text-xs text-slate-500">
+                  {editingStudent.profile?.full_name} ({editingStudent.student_id_number})
+                </p>
+              </div>
+              <button
+                onClick={() => setEditingStudent(null)}
+                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-4">
+              <p className="mb-3 text-xs font-semibold text-slate-600">
+                Select or deselect courses for this student:
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {uniqueSubjectNames.map((name) => {
+                  const active = selectedCourses.includes(name);
+                  return (
+                    <button
+                      key={name}
+                      type="button"
+                      onClick={() => toggleCourse(name)}
+                      className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${
+                        active
+                          ? 'border-blue-900 bg-blue-900 text-yellow-300'
+                          : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      {active ? '✓ ' : '+ '}
+                      {name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-6 flex justify-end gap-2">
+              <button
+                onClick={() => setEditingStudent(null)}
+                className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={saveStudentCourses}
+                disabled={savingCourses}
+                className="rounded-xl bg-yellow-400 px-5 py-2 text-xs font-extrabold text-blue-950 hover:bg-yellow-300 disabled:opacity-60"
+              >
+                {savingCourses ? 'Saving...' : 'Save Courses'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
