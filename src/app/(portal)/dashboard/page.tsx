@@ -134,20 +134,23 @@ export default function StudentDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Hero Greeting + Prominent Submit Daily Score CTA */}
-      <div className="rounded-3xl bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 p-6 text-white shadow-md sm:p-8">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-lg bg-blue-800/80 px-2.5 py-1 text-xs font-bold tracking-wide text-yellow-300">
+            <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
+              Student Dashboard
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold tracking-wide text-blue-800">
                 {student?.student_id_number || 'GS-STUDENT'}
               </span>
               {student && <ApprovalBadge status={student.approval_status} />}
               <SubscriptionBadge status={subscription?.status} />
             </div>
-            <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">
-              Hello, {profile?.full_name?.split(' ')[0] || 'Scholar'}!
+            <h1 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              Good day, {profile?.full_name?.split(' ')[0] || 'Scholar'} 👋
             </h1>
-            <p className="mt-1 text-sm text-blue-100">
+            <p className="mt-1 text-sm text-slate-500">
               {submittedToday
                 ? `Great job! You've logged ${todaySubmissions.length} practice session${todaySubmissions.length > 1 ? 's' : ''} today.`
                 : 'Complete your daily practice check-in in under 1 minute.'}

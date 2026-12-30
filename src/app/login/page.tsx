@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Mail, Lock, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 
 export default function LoginPage() {
@@ -79,18 +79,12 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col justify-center bg-slate-50 px-4 py-12 sm:px-6">
       <div className="mx-auto w-full max-w-md">
-        <Link href="/" className="mb-8 flex items-center justify-center gap-3">
-          <span className="inline-flex items-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Giant Strides Online School" className="h-10 w-auto" />
-          </span>
-          <div>
-            <div className="text-lg font-extrabold text-blue-950">GIANT STRIDES</div>
-            <div className="text-xs font-medium text-slate-500">Online School Portal</div>
-          </div>
-        </Link>
-
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="rounded-[18px] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <Link href="/" className="mb-5 inline-block text-sm font-bold text-slate-500 hover:text-blue-900">
+            ← Back
+          </Link>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="Giant Strides Online School" className="mb-4 h-11 w-auto" />
           <h1 className="text-2xl font-extrabold text-slate-900">
             {resetMode ? 'Reset Password' : 'Welcome Back'}
           </h1>
@@ -144,17 +138,14 @@ export default function LoginPage() {
               <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                 Email Address
               </label>
-              <div className="relative">
-                <Mail className="absolute left-3.5 top-3.5 h-5 w-5 text-slate-400" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="student@example.com"
-                  className="w-full rounded-xl border border-slate-300 py-3 pl-11 pr-4 text-sm focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20"
-                />
-              </div>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full rounded-xl border border-slate-300 py-3 px-4 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20"
+              />
             </div>
 
             {!resetMode && (
@@ -169,24 +160,21 @@ export default function LoginPage() {
                     Forgot password?
                   </button>
                 </div>
-                <div className="relative">
-                  <Lock className="absolute left-3.5 top-3.5 h-5 w-5 text-slate-400" />
-                  <input
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
-                    className="w-full rounded-xl border border-slate-300 py-3 pl-11 pr-4 text-sm focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20"
-                  />
-                </div>
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className="w-full rounded-xl border border-slate-300 py-3 px-4 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20"
+                />
               </div>
             )}
 
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-900 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#002CFF] py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#0033E0] disabled:opacity-60"
             >
               {loading
                 ? 'Please wait...'
@@ -194,7 +182,7 @@ export default function LoginPage() {
                   ? 'Send Reset Link'
                   : roleTab === 'staff'
                     ? 'Sign in to staff portal'
-                    : 'Sign In to Portal'}
+                    : 'Log in'}
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>

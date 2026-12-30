@@ -3,18 +3,7 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import {
-  CheckCircle2,
-  Clock,
-  TrendingUp,
-  ShieldCheck,
-  ArrowRight,
-  Calendar,
-  Award,
-  BarChart3,
-  Bell,
-  ChevronRight,
-} from 'lucide-react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 import { useAuth } from '@/components/AuthProvider';
 
 export default function HomePage() {
@@ -110,123 +99,71 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Architectural Light Section: Bento Feature Grid */}
-      <section id="system" className="bg-slate-50 py-20 text-slate-900 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="max-w-2xl">
-            <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
-              Built for Discipline &amp; Clarity
-            </div>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              Every detail engineered to eliminate manual chasing.
+      {/* Progress preview (Variant C card) */}
+      <section className="bg-[#EEF3FF] py-20 text-slate-900 sm:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Your Progress</div>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+              Accountability you can see.
             </h2>
-            <p className="mt-3 text-base text-slate-600">
-              Designed mobile-first so secondary school scholars check in effortlessly, while
-              programme managers and parents see real progress without spreadsheets.
-            </p>
+            <ul className="mt-6 space-y-3 text-[15px] text-slate-700">
+              <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Daily score submission and streaks</li>
+              <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Weekly mock examinations</li>
+              <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Performance tracking by subject</li>
+              <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Weak-topic feedback from your results</li>
+              <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Weekly progress updates for parents</li>
+            </ul>
           </div>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs transition hover:border-slate-300">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-yellow-400">
-                <Clock className="h-5 w-5" />
+          <div className="relative rounded-3xl bg-gradient-to-br from-blue-100/70 to-yellow-100/50 p-5 sm:p-7" aria-hidden="true">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#002CFF] text-sm font-extrabold text-white">AO</span>
+                  <span>
+                    <span className="block font-bold text-slate-900">Today&apos;s practice</span>
+                    <span className="block text-xs font-semibold text-slate-500">Test Student</span>
+                  </span>
+                </div>
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Submitted</span>
               </div>
-              <h3 className="mt-5 text-lg font-semibold text-slate-950">
-                60-Second Daily Check-In
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Select subject, enter score and total questions, and let the portal auto-calculate
-                percentages, detect duplicates, and lock immutable history.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs transition hover:border-slate-300">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-yellow-400">
-                <Bell className="h-5 w-5" />
+              <div className="mt-6 space-y-4">
+                <div><div className="mb-1.5 text-sm font-bold text-slate-800">Biology — 81%</div><div className="h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '81%' }} /></div></div>
+                <div><div className="mb-1.5 text-sm font-bold text-slate-800">Use of English — 74%</div><div className="h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '74%' }} /></div></div>
+                <div><div className="mb-1.5 text-sm font-bold text-slate-800">Mathematics — 66%</div><div className="h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '66%' }} /></div></div>
+                <div><div className="mb-1.5 text-sm font-bold text-slate-800">Physics — 49% · needs practice</div><div className="h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-yellow-500" style={{ width: '49%' }} /></div></div>
               </div>
-              <h3 className="mt-5 text-lg font-semibold text-slate-950">
-                Automated Escalation Engine
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Scheduled daily nudges, class reminders, and automatic manager alerts when a
-                student misses two consecutive practice days.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs transition hover:border-slate-300">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-yellow-400">
-                <BarChart3 className="h-5 w-5" />
+              <div className="mt-6 flex items-end justify-between border-t border-slate-100 pt-4">
+                <span className="text-sm font-semibold text-slate-600">🔥 6-day streak</span>
+                <span className="text-right"><span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly mock</span><span className="text-xl font-extrabold text-[#002CFF]">251 / 400</span></span>
               </div>
-              <h3 className="mt-5 text-lg font-semibold text-slate-950">
-                PDF &amp; Excel Reporting
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Export weekly and monthly performance reports, mock rankings, and attendance logs
-                for parents and school leadership in one click.
-              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Accountability & Role Section */}
-      <section id="accountability" className="border-t border-slate-200 bg-white py-20 text-slate-900">
-        <div id="roles" className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
-                Four Role-Based Workspaces
-              </div>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">
-                Strict privacy. Effortless oversight.
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                Enforced at the database level with PostgreSQL Row Level Security—students only
-                see their own academic records, tutors see assigned cohorts, and leadership retains
-                complete visibility.
-              </p>
-              <Link
-                href="/register"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-slate-950 underline decoration-yellow-400 decoration-2 underline-offset-4 hover:text-blue-900"
-              >
-                Register a student now <ArrowRight className="h-4 w-4" />
-              </Link>
+      {/* How the portal works */}
+      <section className="bg-white py-20 text-slate-900 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">How It Works</div>
+          <h2 className="mt-2 max-w-2xl text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+            Simple steps, every day.
+          </h2>
+          <div className="mt-12 grid gap-10 md:grid-cols-3">
+            <div className="border-t-2 border-slate-200 pt-6">
+              <div className="text-4xl font-extrabold text-[#002CFF]/20">01</div>
+              <h3 className="mt-4 text-lg font-bold text-slate-950">Register your interest</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">Complete the short form and our team will contact you with next steps.</p>
             </div>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              {[
-                {
-                  icon: <TrendingUp className="h-5 w-5 text-slate-950" />,
-                  title: 'Students',
-                  desc: 'Submit daily scores, track streaks, join live classes, and view mock rankings.',
-                },
-                {
-                  icon: <Calendar className="h-5 w-5 text-slate-950" />,
-                  title: 'Programme Managers',
-                  desc: 'Monitor daily submissions, approve enrollments, schedule mocks, and spot Red/Amber flags.',
-                },
-                {
-                  icon: <Award className="h-5 w-5 text-slate-950" />,
-                  title: 'Tutors',
-                  desc: 'Record live attendance, share lesson resources, and support struggling learners.',
-                },
-                {
-                  icon: <ShieldCheck className="h-5 w-5 text-slate-950" />,
-                  title: 'Founder / Admin',
-                  desc: 'Full control over cohorts, deadlines, staff permissions, revenue, and audit logs.',
-                },
-              ].map((role) => (
-                <div
-                  key={role.title}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5"
-                >
-                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-yellow-300/80">
-                    {role.icon}
-                  </div>
-                  <div className="font-semibold text-slate-950">{role.title}</div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{role.desc}</p>
-                </div>
-              ))}
+            <div className="border-t-2 border-slate-200 pt-6">
+              <div className="text-4xl font-extrabold text-[#002CFF]/20">02</div>
+              <h3 className="mt-4 text-lg font-bold text-slate-950">Practise in ExamGuide</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">Daily CBT practice in the ExamGuide app, our partner for UTME preparation.</p>
+            </div>
+            <div className="border-t-2 border-slate-200 pt-6">
+              <div className="text-4xl font-extrabold text-[#002CFF]/20">03</div>
+              <h3 className="mt-4 text-lg font-bold text-slate-950">Submit here daily</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">Send your score with a screenshot or result link. It takes under a minute.</p>
             </div>
           </div>
         </div>
@@ -236,7 +173,7 @@ export default function HomePage() {
       <footer className="border-t border-white/10 bg-[#001BB4] py-10 text-slate-400">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-xs sm:flex-row sm:px-8">
           <div className="font-medium text-slate-300">
-            © 2026 Giant Strides Online School. All rights reserved.
+            © 2027 Giant Strides Online School · In partnership with Exam Guide
           </div>
           <div className="flex items-center gap-6">
             <Link href="/login" className="hover:text-white">
