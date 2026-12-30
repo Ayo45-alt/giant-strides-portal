@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useAuth } from '@/components/AuthProvider';
 
 export default function HomePage() {
@@ -24,65 +24,57 @@ export default function HomePage() {
       {/* Subtle Ambient Radial Glow */}
       <div className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[560px] bg-[radial-gradient(ellipse_at_top,_rgba(37,99,235,0.22),_transparent_65%)]" />
 
-      {/* Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#002CFF]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="inline-flex items-center rounded-lg bg-white p-1.5 shadow-sm">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="Giant Strides Online School" className="h-9 w-auto" />
-            </span>
-          </Link>
-
-          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
+      {/* Hero — Variant A exact copy: nav inside hero, compact height, waves */}
+      <section className="relative z-10 overflow-hidden px-5 pb-20 pt-6 text-center sm:px-8 lg:pb-24">
+        <div className="hero-waves-layer" aria-hidden="true" />
+        <div className="relative mx-auto flex max-w-[1040px] flex-wrap items-center justify-between gap-4">
+          <span className="inline-flex items-center rounded-xl bg-white p-1.5 shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Giant Strides Online School" className="h-9 w-auto" />
+          </span>
+          <nav className="hidden items-center gap-6 text-sm font-semibold text-white/80 md:flex" aria-label="Portal">
             <a href="https://www.gsutmebootcamp.com/register" className="transition hover:text-white">
               Programme details
             </a>
+            <Link href="/register" className="transition hover:text-white">
+              Create account
+            </Link>
             <Link href="/login" className="transition hover:text-white">
               Staff portal
             </Link>
-          </nav>
-
-          <div className="flex items-center gap-3">
             <Link
               href="/login"
               className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-yellow-300"
             >
               Log in
-              <ChevronRight className="h-4 w-4" />
             </Link>
-          </div>
+          </nav>
         </div>
-      </header>
-
-      {/* Hero Section */}
-      <section className="relative z-10 overflow-hidden px-5 pb-40 pt-16 text-center sm:px-8 lg:pb-44 lg:pt-24">
-        <div className="hero-waves-layer" aria-hidden="true" />
-        <div className="relative mx-auto max-w-3xl">
+        <div className="relative mx-auto mt-14 max-w-3xl lg:mt-16">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-yellow-300">
             Giant Strides Online School
           </p>
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
             Know your UTME{' '}
             <span className="underline decoration-yellow-400 decoration-[6px] underline-offset-8">score</span>
             <br />
             before exam day.
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-200">
             Practise in ExamGuide every day, submit your score here, and watch your
             progress by subject.
           </p>
-          <div className="mt-9 flex flex-col justify-center gap-3.5 sm:flex-row">
+          <div className="mt-7 flex flex-col justify-center gap-3.5 sm:flex-row">
             <Link
               href="/login"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-yellow-300 to-yellow-400 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-yellow-500/20 transition hover:brightness-105"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-yellow-300 to-yellow-400 px-6 py-[13px] text-sm font-semibold text-slate-950 shadow-lg shadow-yellow-500/20 transition hover:brightness-105"
             >
               Log in as a student
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/register"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-6 py-[13px] text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10"
             >
               Create student account
             </Link>
