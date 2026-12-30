@@ -138,7 +138,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-slate-50">
       {/* Desktop Sidebar */}
-      <aside className="sidebar-waves hidden w-64 shrink-0 flex-col bg-gradient-to-b from-[#0033E0] via-[#002CFF] to-[#001BB4] text-white lg:flex">
+      <aside className="sidebar-waves hidden w-64 shrink-0 flex-col bg-gradient-to-b from-[#0033E0] via-[#002CFF] to-[#001BB4] text-white lg:sticky lg:top-0 lg:flex lg:h-screen">
         <div className="flex items-center gap-3 border-b border-white/15 px-5 py-4">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-yellow-400 text-sm font-extrabold text-blue-950">
             {initials}

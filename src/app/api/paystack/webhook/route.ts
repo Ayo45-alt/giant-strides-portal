@@ -37,7 +37,7 @@ export async function POST(req: Request) {
     const adminClient = createClient(supabaseUrl, serviceKey);
 
     if (studentId) {
-      const months = planType === 'biannual' ? 6 : planType === 'quarterly' ? 3 : 1;
+      const months = planType === 'full' ? 3 : 1;
       const start = new Date();
       const expiry = new Date(start);
       expiry.setMonth(expiry.getMonth() + months);

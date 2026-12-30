@@ -148,7 +148,7 @@ export default function StudentDashboardPage() {
               <SubscriptionBadge status={subscription?.status} />
             </div>
             <h1 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              Good day, {profile?.full_name?.split(' ')[0] || 'Scholar'} 👋
+              Good day, {profile?.full_name?.split(' ')[0] || 'Scholar'}
             </h1>
             <p className="mt-1 text-sm text-slate-500">
               {submittedToday

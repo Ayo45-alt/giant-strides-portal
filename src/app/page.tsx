@@ -130,7 +130,7 @@ export default function HomePage() {
               <span className="text-base font-extrabold text-[#002CFF]">92.4%</span>
             </div>
             <div className="mt-4 flex items-end justify-between border-t border-slate-100 pt-4">
-              <span className="text-sm font-semibold text-slate-600">🔥 6-day streak</span>
+              <span className="text-sm font-semibold text-slate-600">6-day streak</span>
               <span className="text-right"><span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly mock</span><span className="text-xl font-extrabold text-[#002CFF]">251 / 400</span></span>
             </div>
           </div>
