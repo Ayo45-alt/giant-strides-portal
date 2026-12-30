@@ -234,3 +234,21 @@ export interface StudentGoal {
   badges: string[];
   updated_at: string;
 }
+
+export interface TopicQuestion {
+  id: string;
+  student_id: string;
+  cohort_id: string | null;
+  subject_id: string;
+  domain: string;
+  topic_title: string;
+  description: string;
+  status: 'open' | 'scheduled_for_class' | 'resolved';
+  tutor_reply: string | null;
+  answered_by: string | null;
+  upvotes: number;
+  created_at: string;
+  subject?: Subject;
+  student?: StudentRecord;
+  answered_by_profile?: Profile;
+}

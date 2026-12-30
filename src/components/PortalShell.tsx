@@ -25,6 +25,7 @@ import {
   AlertTriangle,
   BookOpen,
   Sparkles,
+  MessageSquare,
 } from 'lucide-react';
 import { useAuth } from './AuthProvider';
 import { BrandLogo, SubscriptionBadge } from './BrandUI';
@@ -48,6 +49,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     { label: 'Dashboard', href: '/dashboard', icon: <LayoutDashboard className="h-5 w-5" /> },
     { label: 'Submit Score', href: '/submit-score', icon: <PlusCircle className="h-5 w-5" />, highlight: true },
     { label: 'Practice & Goals', href: '/practice', icon: <Sparkles className="h-5 w-5" /> },
+    { label: 'Question Forum', href: '/forum', icon: <MessageSquare className="h-5 w-5" /> },
     { label: 'My Performance', href: '/performance', icon: <TrendingUp className="h-5 w-5" /> },
     { label: 'Score History', href: '/history', icon: <History className="h-5 w-5" /> },
     { label: 'Timetable', href: '/timetable', icon: <Calendar className="h-5 w-5" /> },
@@ -64,6 +66,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     { label: 'Courses & Bank', href: '/manager/subjects', icon: <BookOpen className="h-5 w-5" /> },
     { label: 'Daily Monitor', href: '/manager/submissions', icon: <CheckSquare className="h-5 w-5" /> },
     { label: 'Classes & Attendance', href: '/manager/classes', icon: <Calendar className="h-5 w-5" /> },
+    { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
     { label: 'Mock Exams', href: '/manager/assessments', icon: <Award className="h-5 w-5" /> },
     { label: 'Subscriptions', href: '/manager/subscriptions', icon: <CreditCard className="h-5 w-5" /> },
     { label: 'Reminders & Alerts', href: '/manager/notifications', icon: <Bell className="h-5 w-5" /> },
@@ -74,6 +77,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     { label: 'Tutor Home', href: '/tutor', icon: <LayoutDashboard className="h-5 w-5" /> },
     { label: 'Classes & Attendance', href: '/tutor/classes', icon: <Calendar className="h-5 w-5" /> },
     { label: 'My Students', href: '/tutor/students', icon: <Users className="h-5 w-5" /> },
+    { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
   ];
 
   const adminNav: NavItem[] = [
