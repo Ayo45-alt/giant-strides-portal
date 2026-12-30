@@ -35,29 +35,20 @@ export default function HomePage() {
           </Link>
 
           <nav className="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
-            <a href="#system" className="transition hover:text-white">
-              The System
+            <a href="https://www.gsutmebootcamp.com/register" className="transition hover:text-white">
+              Programme details
             </a>
-            <a href="#accountability" className="transition hover:text-white">
-              Accountability
-            </a>
-            <a href="#roles" className="transition hover:text-white">
-              For Schools &amp; Parents
-            </a>
+            <Link href="/login" className="transition hover:text-white">
+              Staff portal
+            </Link>
           </nav>
 
           <div className="flex items-center gap-3">
             <Link
               href="/login"
-              className="rounded-xl px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/5 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-yellow-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-yellow-300"
             >
-              Sign In
-            </Link>
-            <Link
-              href="/register"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-yellow-300"
-            >
-              Enroll
+              Log in
               <ChevronRight className="h-4 w-4" />
             </Link>
           </div>
@@ -113,6 +104,7 @@ export default function HomePage() {
               <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Performance tracking by subject</li>
               <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Weak-topic feedback from your results</li>
               <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Weekly progress updates for parents</li>
+              <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Automatic reminders when a day is missed</li>
             </ul>
           </div>
           <div className="relative rounded-3xl bg-gradient-to-br from-blue-100/70 to-yellow-100/50 p-5 sm:p-7" aria-hidden="true">
@@ -133,7 +125,11 @@ export default function HomePage() {
                 <div><div className="mb-1.5 text-sm font-bold text-slate-800">Mathematics — 66%</div><div className="h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '66%' }} /></div></div>
                 <div><div className="mb-1.5 text-sm font-bold text-slate-800">Physics — 49% · needs practice</div><div className="h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-yellow-500" style={{ width: '49%' }} /></div></div>
               </div>
-              <div className="mt-6 flex items-end justify-between border-t border-slate-100 pt-4">
+              <div className="mt-5 flex items-center justify-between rounded-xl bg-blue-50 px-4 py-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Accountability Index</span>
+                <span className="text-base font-extrabold text-[#002CFF]">92.4%</span>
+              </div>
+              <div className="mt-4 flex items-end justify-between border-t border-slate-100 pt-4">
                 <span className="text-sm font-semibold text-slate-600">🔥 6-day streak</span>
                 <span className="text-right"><span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly mock</span><span className="text-xl font-extrabold text-[#002CFF]">251 / 400</span></span>
               </div>
@@ -163,7 +159,7 @@ export default function HomePage() {
             <div className="border-t-2 border-slate-200 pt-6">
               <div className="text-4xl font-extrabold text-[#002CFF]/20">03</div>
               <h3 className="mt-4 text-lg font-bold text-slate-950">Submit here daily</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">Send your score with a screenshot or result link. It takes under a minute.</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">Send your score with a screenshot or result link. It takes under a minute — and staff are alerted automatically if two days are missed.</p>
             </div>
           </div>
         </div>
@@ -176,6 +172,9 @@ export default function HomePage() {
             © 2027 Giant Strides Online School · In partnership with Exam Guide
           </div>
           <div className="flex items-center gap-6">
+            <a href="https://www.gsutmebootcamp.com/register" className="hover:text-white">
+              Programme details
+            </a>
             <Link href="/login" className="hover:text-white">
               Portal Login
             </Link>
