@@ -85,53 +85,49 @@ export default function HomePage() {
 
       {/* Progress preview (Variant C card) */}
       <section className="border-t border-slate-200 bg-white py-20 text-slate-900 sm:py-24">
-        <div className="mx-auto max-w-3xl px-5 sm:px-8">
-          <div className="text-center">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="max-w-2xl">
             <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Your Progress</div>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
               Accountability you can see.
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-slate-600">
-              Every daily check-in builds your streak, mock trend, and subject progress — visible to you, our team, and your parents.
+            <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
+              One daily check-in feeds your streak, subject progress, and weekly mock trend — visible to you, our team, and your parents.
             </p>
           </div>
 
-          <div className="mx-auto mt-10 max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_18px_40px_rgba(23,59,114,0.08)]" aria-hidden="true">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#002CFF] text-sm font-extrabold text-white">AO</span>
-                <span>
-                  <span className="block font-bold text-slate-900">Today&apos;s practice</span>
-                  <span className="block text-xs font-semibold text-slate-500">Test Student</span>
-                </span>
+          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 shadow-[0_18px_40px_rgba(23,59,114,0.08)] md:grid-cols-3" aria-hidden="true">
+            <div className="bg-white p-6">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Today&apos;s check-in</span>
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">Submitted</span>
               </div>
-              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Submitted</span>
+              <div className="mt-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#002CFF] text-sm font-extrabold text-white">AO</div>
+              <div className="mt-3 font-bold text-slate-900">Adaeze · Test Student</div>
+              <div className="mt-1 text-sm text-slate-500">Physics · 42/60 questions</div>
+              <div className="mt-3 inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#002CFF]">Screenshot received ✓</div>
             </div>
-            <div className="mt-6 space-y-4">
-              <div>
-                <div className="mb-1.5 flex items-baseline justify-between text-sm"><span className="font-semibold text-slate-600">Biology</span><span className="font-extrabold text-slate-900">81%</span></div>
-                <div className="h-1.5 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '81%' }} /></div>
+            <div className="bg-white p-6">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">Streak &amp; Consistency</div>
+              <div className="mt-4 flex items-center gap-2">
+                <span className="text-3xl font-extrabold text-slate-900">6 days</span>
+                <span className="text-sm font-semibold text-slate-500">in a row</span>
               </div>
-              <div>
-                <div className="mb-1.5 flex items-baseline justify-between text-sm"><span className="font-semibold text-slate-600">Use of English</span><span className="font-extrabold text-slate-900">74%</span></div>
-                <div className="h-1.5 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '74%' }} /></div>
-              </div>
-              <div>
-                <div className="mb-1.5 flex items-baseline justify-between text-sm"><span className="font-semibold text-slate-600">Mathematics</span><span className="font-extrabold text-slate-900">66%</span></div>
-                <div className="h-1.5 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '66%' }} /></div>
-              </div>
-              <div>
-                <div className="mb-1.5 flex items-baseline justify-between text-sm"><span className="font-semibold text-slate-600">Physics <span className="font-medium text-slate-400">· needs practice</span></span><span className="font-extrabold text-slate-900">49%</span></div>
-                <div className="h-1.5 rounded-full bg-slate-200"><div className="h-full rounded-full bg-yellow-500" style={{ width: '49%' }} /></div>
+              <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full w-[86%] rounded-full bg-[#002CFF]" /></div>
+              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Accountability Index</span>
+                <span className="font-extrabold text-[#002CFF]">92.4%</span>
               </div>
             </div>
-            <div className="mt-6 flex items-center justify-between rounded-xl bg-blue-50 px-4 py-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Accountability Index</span>
-              <span className="text-base font-extrabold text-[#002CFF]">92.4%</span>
-            </div>
-            <div className="mt-4 flex items-end justify-between border-t border-slate-100 pt-4">
-              <span className="text-sm font-semibold text-slate-600">6-day streak</span>
-              <span className="text-right"><span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly mock</span><span className="text-xl font-extrabold text-[#002CFF]">251 / 400</span></span>
+            <div className="bg-white p-6">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">Weekly Mock Trend</div>
+              <div className="mt-4 flex h-16 items-end gap-2">
+                <span className="w-8 rounded-t-md bg-slate-300" style={{ height: '52%' }} />
+                <span className="w-8 rounded-t-md bg-slate-400" style={{ height: '68%' }} />
+                <span className="w-8 rounded-t-md bg-[#002CFF]" style={{ height: '84%' }} />
+                <span className="ml-2 text-sm font-semibold text-slate-500">210 → 232 → <span className="font-extrabold text-[#002CFF]">251</span></span>
+              </div>
+              <div className="mt-2 text-sm text-slate-500">Latest mock <span className="font-bold text-slate-900">251 / 400</span> · up 14 points</div>
             </div>
           </div>
         </div>
@@ -147,18 +143,18 @@ export default function HomePage() {
           <div className="mt-12 grid gap-10 md:grid-cols-3">
             <div className="border-t-2 border-slate-200 pt-6">
               <div className="text-4xl font-extrabold text-[#002CFF]/20">01</div>
-              <h3 className="mt-4 text-lg font-bold text-slate-950">Register your interest</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">Complete the short form and our team will contact you with next steps.</p>
+              <h3 className="mt-4 text-lg font-bold text-slate-950">Log in to your portal</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">Sign in with your student account — your dashboard, streak, and subjects are waiting.</p>
             </div>
             <div className="border-t-2 border-slate-200 pt-6">
               <div className="text-4xl font-extrabold text-[#002CFF]/20">02</div>
-              <h3 className="mt-4 text-lg font-bold text-slate-950">Practise in ExamGuide</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">Daily CBT practice in the ExamGuide app, our partner for UTME preparation.</p>
+              <h3 className="mt-4 text-lg font-bold text-slate-950">Practise, then submit your score</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">Do your daily ExamGuide session, then log the score here with a screenshot or result link — under a minute.</p>
             </div>
             <div className="border-t-2 border-slate-200 pt-6">
               <div className="text-4xl font-extrabold text-[#002CFF]/20">03</div>
-              <h3 className="mt-4 text-lg font-bold text-slate-950">Submit here daily</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">Send your score with a screenshot or result link. It takes under a minute — and staff are alerted automatically if two days are missed.</p>
+              <h3 className="mt-4 text-lg font-bold text-slate-950">Watch your progress grow</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">Streaks, subject averages, weekly mock results, and weak topics flagged for extra practice — with a weekly update for parents.</p>
             </div>
           </div>
         </div>
