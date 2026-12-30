@@ -27,6 +27,7 @@ export default function HomePage() {
       {/* Hero — Variant A exact copy: nav inside hero, compact height, waves */}
       <section className="relative z-10 overflow-hidden px-5 pb-20 pt-6 text-center sm:px-8 lg:pb-24">
         <div className="hero-waves-layer" aria-hidden="true" />
+        <div className="hero-scrim" aria-hidden="true" />
         <div className="relative mx-auto flex max-w-[1040px] flex-wrap items-center justify-between gap-4">
           <span className="inline-flex items-center rounded-xl bg-white p-1.5 shadow-sm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -36,9 +37,9 @@ export default function HomePage() {
             <a href="https://www.gsutmebootcamp.com/register" className="transition hover:text-white">
               Programme details
             </a>
-            <Link href="/register" className="transition hover:text-white">
-              Create account
-            </Link>
+            <a href="#how-it-works" className="transition hover:text-white">
+              How it works
+            </a>
             <Link href="/login" className="transition hover:text-white">
               Staff portal
             </Link>
@@ -131,7 +132,7 @@ export default function HomePage() {
       </section>
 
       {/* How the portal works */}
-      <section className="bg-white py-20 text-slate-900 sm:py-24">
+      <section id="how-it-works" className="bg-white py-20 text-slate-900 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">How It Works</div>
           <h2 className="mt-2 max-w-2xl text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">

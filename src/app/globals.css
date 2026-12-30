@@ -66,3 +66,9 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .sidebar-waves::after { animation: none; }
 }
+
+/* Muted blue hero: deep-navy scrim over the unchanged brand blue (hue stays #002CFF) */
+.hero-scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 16, 80, 0.12) 0%, rgba(0, 16, 80, 0.20) 100%);
+}
