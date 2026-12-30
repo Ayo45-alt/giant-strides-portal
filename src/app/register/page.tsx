@@ -140,7 +140,7 @@ export default function RegisterPage() {
           <p className="mt-2 text-sm text-slate-600">
             Your Giant Strides Student Identification Number is:
           </p>
-          <div className="my-4 rounded-2xl bg-blue-950 py-3 text-xl font-extrabold tracking-wider text-yellow-400">
+          <div className="my-4 rounded-2xl border border-blue-100 bg-blue-50 py-3 text-xl font-extrabold tracking-wider text-[#002CFF]">
             {successId}
           </div>
           <p className="text-sm text-slate-600">

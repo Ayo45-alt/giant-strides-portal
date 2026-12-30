@@ -225,33 +225,33 @@ export default function PracticeTestPage() {
   return (
     <div className="space-y-6">
       {/* UTME 320+ Path & Gamified Level Banner */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#060D1F] via-blue-950 to-blue-900 p-6 text-white shadow-md">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
-              <Trophy className="h-4 w-4" /> Level {levelInfo.level} • {levelInfo.title}
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <Trophy className="h-4 w-4 text-yellow-500" /> Level {levelInfo.level} • {levelInfo.title}
             </div>
-            <h1 className="mt-1 text-2xl font-extrabold">UTME Mastery Arena</h1>
-            <p className="mt-1 text-xs text-slate-300">
+            <h1 className="mt-1 text-2xl font-extrabold text-slate-900">UTME Mastery Arena</h1>
+            <p className="mt-1 max-w-md text-sm text-slate-500">
               Adaptive difficulty levels up with you—master easy rounds, unlock 320+ boss questions, and clear mistakes for bonus XP.
             </p>
           </div>
           <div className="flex gap-3">
-            <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-right">
-              <div className="flex items-center justify-end gap-1 text-[11px] text-slate-300">
-                <Target className="h-3.5 w-3.5 text-emerald-400" /> Projected UTME
+            <div className="rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-right">
+              <div className="flex items-center justify-end gap-1 text-[11px] text-slate-500">
+                <Target className="h-3.5 w-3.5 text-emerald-600" /> Projected UTME
               </div>
-              <div className="text-xl font-extrabold text-white">
-                {projectedUtme} <span className="text-xs font-normal text-slate-300">/ 400</span>
+              <div className="text-xl font-extrabold text-slate-900">
+                {projectedUtme} <span className="text-xs font-normal text-slate-400">/ 400</span>
               </div>
-              <div className="text-[10px] text-amber-300">
+              <div className="text-[10px] font-semibold text-amber-600">
                 {utmeGap === 0 ? '320+ Target Reached!' : `${utmeGap} pts to 320 target`}
               </div>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-right">
-              <div className="text-[11px] text-slate-300">Total XP</div>
-              <div className="text-xl font-extrabold text-amber-300">{rewards.xp} XP</div>
-              <div className="text-[10px] text-slate-300">{mistakeIds.length} in Mistake Vault</div>
+            <div className="rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-right">
+              <div className="text-[11px] text-slate-500">Total XP</div>
+              <div className="text-xl font-extrabold text-[#002CFF]">{rewards.xp} XP</div>
+              <div className="text-[10px] text-slate-500">{mistakeIds.length} in Mistake Vault</div>
             </div>
           </div>
         </div>
@@ -265,8 +265,8 @@ export default function PracticeTestPage() {
                 title={b.description}
                 className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold ${
                   unlocked
-                    ? 'bg-amber-400 text-slate-950'
-                    : 'border border-white/15 bg-white/5 text-slate-400'
+                    ? 'bg-yellow-400 text-slate-950'
+                    : 'border border-slate-200 bg-slate-50 text-slate-400'
                 }`}
               >
                 <Sparkles className="h-3 w-3" /> {b.label}
@@ -316,7 +316,7 @@ export default function PracticeTestPage() {
 
           <button
             onClick={() => startPractice()}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-900 px-6 py-4 text-sm font-bold text-white hover:bg-blue-800 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#002CFF] px-6 py-4 text-sm font-bold text-white hover:bg-[#0033E0] sm:w-auto"
           >
             <Play className="h-4 w-4" /> Launch Practice Arena
           </button>
@@ -330,7 +330,7 @@ export default function PracticeTestPage() {
           </p>
           <button
             onClick={() => setStarted(false)}
-            className="mt-4 rounded-xl bg-blue-900 px-4 py-2 text-xs font-bold text-white"
+            className="mt-4 rounded-xl bg-[#002CFF] px-4 py-2 text-xs font-bold text-white"
           >
             Back to Arena Setup
           </button>
@@ -446,7 +446,7 @@ export default function PracticeTestPage() {
           ) : (
             <button
               onClick={() => setStarted(false)}
-              className="w-full rounded-2xl bg-blue-900 py-3.5 text-sm font-bold text-white hover:bg-blue-800"
+              className="w-full rounded-2xl bg-[#002CFF] py-3.5 text-sm font-bold text-white hover:bg-[#0033E0]"
             >
               Back to Arena Setup
             </button>

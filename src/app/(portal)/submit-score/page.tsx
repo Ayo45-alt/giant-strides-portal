@@ -170,14 +170,14 @@ export default function SubmitScorePage() {
           {submittedRecord.subjectName} • {todayDate}
         </p>
 
-        <div className="my-6 rounded-2xl bg-blue-950 p-5 text-white">
-          <div className="text-xs font-semibold uppercase tracking-wider text-blue-200">
+        <div className="my-6 rounded-2xl border border-blue-100 bg-blue-50 p-5">
+          <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Calculated Percentage
           </div>
-          <div className="mt-1 text-4xl font-extrabold text-yellow-400">
+          <div className="mt-1 text-4xl font-extrabold text-[#002CFF]">
             {submittedRecord.percentage}%
           </div>
-          <div className="mt-1 text-sm text-blue-100">
+          <div className="mt-1 text-sm text-slate-600">
             {submittedRecord.score} out of {submittedRecord.total} questions
           </div>
         </div>

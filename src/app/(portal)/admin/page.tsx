@@ -37,14 +37,14 @@ export default function AdminOverviewPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl bg-gradient-to-r from-blue-950 to-blue-900 p-6 text-white sm:p-8">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-yellow-400">
-          <ShieldCheck className="h-4 w-4" /> Founder / Super Administrator
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <ShieldCheck className="h-4 w-4 text-[#002CFF]" /> Founder / Super Administrator
         </div>
-        <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">
+        <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
           Giant Strides Executive Control
         </h1>
-        <p className="mt-1 text-sm text-blue-100">
+        <p className="mt-1 text-sm text-slate-500">
           Full oversight of cohorts, staff permissions, programme rules, revenue, and audit logs.
         </p>
       </div>
