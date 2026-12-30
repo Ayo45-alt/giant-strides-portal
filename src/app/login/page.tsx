@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { GraduationCap, Mail, Lock, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Mail, Lock, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 
 export default function LoginPage() {
@@ -11,6 +11,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [resetMode, setResetMode] = useState(false);
+  const [roleTab, setRoleTab] = useState<'student' | 'staff'>('student');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -79,9 +80,10 @@ export default function LoginPage() {
     <div className="flex min-h-screen flex-col justify-center bg-slate-50 px-4 py-12 sm:px-6">
       <div className="mx-auto w-full max-w-md">
         <Link href="/" className="mb-8 flex items-center justify-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-900 text-yellow-400 shadow-md">
-            <GraduationCap className="h-7 w-7" />
-          </div>
+          <span className="inline-flex items-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Giant Strides Online School" className="h-10 w-auto" />
+          </span>
           <div>
             <div className="text-lg font-extrabold text-blue-950">GIANT STRIDES</div>
             <div className="text-xs font-medium text-slate-500">Online School Portal</div>
@@ -95,8 +97,33 @@ export default function LoginPage() {
           <p className="mt-1 text-sm text-slate-500">
             {resetMode
               ? 'Enter your registered email to receive a reset link.'
-              : 'Sign in to access your Giant Strides dashboard.'}
+              : roleTab === 'staff'
+                ? 'Programme managers and tutors — sign in with your staff account.'
+                : 'Sign in to submit today’s score and check your progress.'}
           </p>
+
+          {!resetMode && (
+            <div className="mt-5 grid grid-cols-2 gap-1 rounded-full bg-blue-50 p-1" role="tablist" aria-label="Account type">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={roleTab === 'student'}
+                onClick={() => setRoleTab('student')}
+                className={`rounded-full py-2 text-sm font-bold transition ${roleTab === 'student' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-500 hover:text-blue-900'}`}
+              >
+                Student
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={roleTab === 'staff'}
+                onClick={() => setRoleTab('staff')}
+                className={`rounded-full py-2 text-sm font-bold transition ${roleTab === 'staff' ? 'bg-white text-blue-800 shadow-sm' : 'text-slate-500 hover:text-blue-900'}`}
+              >
+                Staff
+              </button>
+            </div>
+          )}
 
           {error && (
             <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
@@ -165,7 +192,9 @@ export default function LoginPage() {
                 ? 'Please wait...'
                 : resetMode
                   ? 'Send Reset Link'
-                  : 'Sign In to Portal'}
+                  : roleTab === 'staff'
+                    ? 'Sign in to staff portal'
+                    : 'Sign In to Portal'}
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
@@ -179,12 +208,18 @@ export default function LoginPage() {
               Back to Sign In
             </button>
           ) : (
-            <p className="mt-6 text-center text-sm text-slate-600">
-              New to Giant Strides?{' '}
-              <Link href="/register" className="font-bold text-blue-800 hover:underline">
-                Register as a Student
-              </Link>
-            </p>
+            roleTab === 'student' ? (
+              <p className="mt-6 text-center text-sm text-slate-600">
+                New to Giant Strides?{' '}
+                <Link href="/register" className="font-bold text-blue-800 hover:underline">
+                  Register as a Student
+                </Link>
+              </p>
+            ) : (
+              <p className="mt-6 text-center text-sm text-slate-500">
+                Staff accounts are created by Giant Strides — use your staff email.
+              </p>
+            )
           )}
         </div>
       </div>

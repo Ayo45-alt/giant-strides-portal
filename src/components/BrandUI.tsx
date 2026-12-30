@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { GraduationCap } from 'lucide-react';
 import type {
   ApprovalStatus,
   PerformanceIndicator,
@@ -11,9 +10,10 @@ import type {
 export function BrandLogo({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-yellow-400 text-blue-950 shadow-sm">
-        <GraduationCap className="h-6 w-6 stroke-[2.2]" />
-      </div>
+      <span className="inline-flex shrink-0 items-center rounded-lg bg-white p-1.5 shadow-sm">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.png" alt="Giant Strides Online School" className="h-8 w-auto" />
+      </span>
       {!compact && (
         <div className="leading-tight">
           <div className="text-sm font-extrabold tracking-tight text-white">

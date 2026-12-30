@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { GraduationCap, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
+import { CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { triggerNotificationWebhook } from '@/lib/integrations';
 import type { Cohort, Subject } from '@/types/database';
@@ -170,9 +170,10 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-2xl">
         <Link href="/" className="mb-6 flex items-center justify-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-900 text-yellow-400">
-            <GraduationCap className="h-6 w-6" />
-          </div>
+          <span className="inline-flex items-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Giant Strides Online School" className="h-9 w-auto" />
+          </span>
           <div>
             <div className="text-base font-extrabold text-blue-950">GIANT STRIDES</div>
             <div className="text-xs text-slate-500">Student Registration</div>

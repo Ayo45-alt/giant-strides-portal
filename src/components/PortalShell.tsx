@@ -123,7 +123,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-slate-50">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col bg-blue-950 text-white lg:flex">
+      <aside className="sidebar-waves hidden w-64 shrink-0 flex-col bg-gradient-to-b from-[#0033E0] via-[#002CFF] to-[#001BB4] text-white lg:flex">
         <div className="flex h-16 items-center border-b border-blue-900 px-5">
           <BrandLogo />
         </div>
@@ -186,9 +186,8 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
               <Menu className="h-6 w-6" />
             </button>
             <div className="flex items-center gap-2 lg:hidden">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-900 text-yellow-400 font-extrabold text-sm">
-                GS
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="Giant Strides Online School" className="h-8 w-auto" />
               <span className="font-bold text-blue-950 text-sm">Giant Strides</span>
             </div>
             <div className="hidden lg:block">
@@ -292,7 +291,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
             className="fixed inset-0 bg-slate-900/50"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative flex w-72 max-w-[85vw] flex-col bg-blue-950 text-white shadow-xl">
+          <div className="sidebar-waves relative flex w-72 max-w-[85vw] flex-col bg-gradient-to-b from-[#0033E0] via-[#002CFF] to-[#001BB4] text-white shadow-xl">
             <div className="flex h-16 items-center justify-between border-b border-blue-900 px-5">
               <BrandLogo />
               <button
