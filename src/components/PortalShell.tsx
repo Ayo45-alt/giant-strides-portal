@@ -28,7 +28,7 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { useAuth } from './AuthProvider';
-import { BrandLogo, SubscriptionBadge } from './BrandUI';
+import { SubscriptionBadge } from './BrandUI';
 
 interface NavItem {
   label: string;
@@ -44,6 +44,21 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const role = profile?.role ?? 'student';
+  const displayName = profile?.full_name || (role === 'student' ? 'Scholar' : 'Portal User');
+  const initials = displayName
+    .split(/\s+/)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+  const roleLabel =
+    role === 'super_admin'
+      ? 'Super Admin'
+      : role === 'programme_manager'
+        ? 'Programme Manager'
+        : role === 'tutor'
+          ? 'Tutor'
+          : 'Student';
 
   const studentNav: NavItem[] = [
     { label: 'Dashboard', href: '/dashboard', icon: <LayoutDashboard className="h-5 w-5" /> },
@@ -124,8 +139,18 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen bg-slate-50">
       {/* Desktop Sidebar */}
       <aside className="sidebar-waves hidden w-64 shrink-0 flex-col bg-gradient-to-b from-[#0033E0] via-[#002CFF] to-[#001BB4] text-white lg:flex">
-        <div className="flex h-16 items-center border-b border-blue-900 px-5">
-          <BrandLogo />
+        <div className="flex items-center gap-3 border-b border-white/15 px-5 py-4">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-yellow-400 text-sm font-extrabold text-blue-950">
+            {initials}
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs font-medium text-blue-100">Welcome back,</div>
+            <div className="truncate font-bold text-white">{displayName}</div>
+            <div className="text-[11px] text-blue-100/80">
+              {roleLabel}
+              {student?.student_id_number ? ` • ${student.student_id_number}` : ''}
+            </div>
+          </div>
         </div>
 
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
@@ -152,19 +177,10 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="border-t border-blue-900 p-4">
-          <div className="mb-3 rounded-xl bg-blue-900/60 p-3">
-            <div className="truncate text-sm font-semibold text-white">
-              {profile?.full_name || 'Portal User'}
-            </div>
-            <div className="mt-0.5 text-xs capitalize text-blue-200">
-              {role.replace('_', ' ')}
-              {student?.student_id_number ? ` • ${student.student_id_number}` : ''}
-            </div>
-          </div>
+        <div className="border-t border-white/15 p-4">
           <button
             onClick={handleSignOut}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-blue-800 px-3 py-2 text-xs font-semibold text-blue-100 transition hover:bg-blue-900 hover:text-white"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 px-3 py-2 text-xs font-semibold text-blue-100 transition hover:bg-white/10 hover:text-white"
           >
             <LogOut className="h-4 w-4" />
             Sign Out
@@ -292,8 +308,16 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
             onClick={() => setMobileMenuOpen(false)}
           />
           <div className="sidebar-waves relative flex w-72 max-w-[85vw] flex-col bg-gradient-to-b from-[#0033E0] via-[#002CFF] to-[#001BB4] text-white shadow-xl">
-            <div className="flex h-16 items-center justify-between border-b border-blue-900 px-5">
-              <BrandLogo />
+            <div className="flex items-center justify-between border-b border-white/15 px-5 py-4">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow-400 text-sm font-extrabold text-blue-950">
+                  {initials}
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-medium text-blue-100">Welcome back,</div>
+                  <div className="truncate text-sm font-bold text-white">{displayName}</div>
+                </div>
+              </div>
               <button
                 onClick={() => setMobileMenuOpen(false)}
                 className="rounded-lg p-1.5 text-blue-200 hover:bg-blue-900"
