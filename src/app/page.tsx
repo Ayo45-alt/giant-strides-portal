@@ -84,48 +84,54 @@ export default function HomePage() {
       </section>
 
       {/* Progress preview (Variant C card) */}
-      <section className="bg-[#EEF3FF] py-20 text-slate-900 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
-          <div>
+      <section className="border-t border-slate-200 bg-white py-20 text-slate-900 sm:py-24">
+        <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          <div className="text-center">
             <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Your Progress</div>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
               Accountability you can see.
             </h2>
-            <ul className="mt-6 space-y-3 text-[15px] text-slate-700">
-              <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Daily score submission and streaks</li>
-              <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Weekly mock examinations</li>
-              <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Performance tracking by subject</li>
-              <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Weak-topic feedback from your results</li>
-              <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Weekly progress updates for parents</li>
-              <li><span className="mr-2 font-extrabold text-[#002CFF]">✓</span>Automatic reminders when a day is missed</li>
-            </ul>
+            <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-slate-600">
+              Every daily check-in builds your streak, mock trend, and subject progress — visible to you, our team, and your parents.
+            </p>
           </div>
-          <div className="relative rounded-3xl bg-gradient-to-br from-blue-100/70 to-yellow-100/50 p-5 sm:p-7" aria-hidden="true">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#002CFF] text-sm font-extrabold text-white">AO</span>
-                  <span>
-                    <span className="block font-bold text-slate-900">Today&apos;s practice</span>
-                    <span className="block text-xs font-semibold text-slate-500">Test Student</span>
-                  </span>
-                </div>
-                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Submitted</span>
+
+          <div className="mx-auto mt-10 max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_18px_40px_rgba(23,59,114,0.08)]" aria-hidden="true">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#002CFF] text-sm font-extrabold text-white">AO</span>
+                <span>
+                  <span className="block font-bold text-slate-900">Today&apos;s practice</span>
+                  <span className="block text-xs font-semibold text-slate-500">Test Student</span>
+                </span>
               </div>
-              <div className="mt-6 space-y-4">
-                <div><div className="mb-1.5 text-sm font-bold text-slate-800">Biology — 81%</div><div className="h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '81%' }} /></div></div>
-                <div><div className="mb-1.5 text-sm font-bold text-slate-800">Use of English — 74%</div><div className="h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '74%' }} /></div></div>
-                <div><div className="mb-1.5 text-sm font-bold text-slate-800">Mathematics — 66%</div><div className="h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '66%' }} /></div></div>
-                <div><div className="mb-1.5 text-sm font-bold text-slate-800">Physics — 49% · needs practice</div><div className="h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-yellow-500" style={{ width: '49%' }} /></div></div>
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Submitted</span>
+            </div>
+            <div className="mt-6 space-y-4">
+              <div>
+                <div className="mb-1.5 flex items-baseline justify-between text-sm"><span className="font-semibold text-slate-600">Biology</span><span className="font-extrabold text-slate-900">81%</span></div>
+                <div className="h-1.5 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '81%' }} /></div>
               </div>
-              <div className="mt-5 flex items-center justify-between rounded-xl bg-blue-50 px-4 py-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Accountability Index</span>
-                <span className="text-base font-extrabold text-[#002CFF]">92.4%</span>
+              <div>
+                <div className="mb-1.5 flex items-baseline justify-between text-sm"><span className="font-semibold text-slate-600">Use of English</span><span className="font-extrabold text-slate-900">74%</span></div>
+                <div className="h-1.5 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '74%' }} /></div>
               </div>
-              <div className="mt-4 flex items-end justify-between border-t border-slate-100 pt-4">
-                <span className="text-sm font-semibold text-slate-600">🔥 6-day streak</span>
-                <span className="text-right"><span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly mock</span><span className="text-xl font-extrabold text-[#002CFF]">251 / 400</span></span>
+              <div>
+                <div className="mb-1.5 flex items-baseline justify-between text-sm"><span className="font-semibold text-slate-600">Mathematics</span><span className="font-extrabold text-slate-900">66%</span></div>
+                <div className="h-1.5 rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#002CFF]" style={{ width: '66%' }} /></div>
               </div>
+              <div>
+                <div className="mb-1.5 flex items-baseline justify-between text-sm"><span className="font-semibold text-slate-600">Physics <span className="font-medium text-slate-400">· needs practice</span></span><span className="font-extrabold text-slate-900">49%</span></div>
+                <div className="h-1.5 rounded-full bg-slate-200"><div className="h-full rounded-full bg-yellow-500" style={{ width: '49%' }} /></div>
+              </div>
+            </div>
+            <div className="mt-6 flex items-center justify-between rounded-xl bg-blue-50 px-4 py-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Accountability Index</span>
+              <span className="text-base font-extrabold text-[#002CFF]">92.4%</span>
+            </div>
+            <div className="mt-4 flex items-end justify-between border-t border-slate-100 pt-4">
+              <span className="text-sm font-semibold text-slate-600">🔥 6-day streak</span>
+              <span className="text-right"><span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly mock</span><span className="text-xl font-extrabold text-[#002CFF]">251 / 400</span></span>
             </div>
           </div>
         </div>
