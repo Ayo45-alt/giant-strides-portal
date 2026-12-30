@@ -1,6 +1,6 @@
 export type UserRole = 'super_admin' | 'programme_manager' | 'admin' | 'tutor' | 'student';
 export type ApprovalStatus = 'pending' | 'approved' | 'suspended' | 'inactive';
-export type SubscriptionPlan = 'monthly' | 'quarterly' | 'biannual';
+export type SubscriptionPlan = 'monthly' | 'full';
 export type SubscriptionStatus = 'pending_payment' | 'active' | 'payment_due' | 'grace_period' | 'suspended';
 export type SubmissionStatus = 'submitted' | 'flagged' | 'corrected';
 export type AttendanceStatus = 'present' | 'absent' | 'late' | 'excused';

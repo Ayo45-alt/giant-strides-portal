@@ -32,11 +32,12 @@ export default function TutorHomePage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl bg-blue-950 p-6 text-white sm:p-8">
-        <h1 className="text-2xl font-extrabold">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7">
+        <div className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Tutor Dashboard</div>
+        <h1 className="mt-2 text-2xl font-extrabold text-slate-900">
           Welcome, {profile?.full_name || 'Tutor'}
         </h1>
-        <p className="mt-1 text-sm text-blue-200">
+        <p className="mt-1 text-sm text-slate-500">
           View your assigned classes, record attendance, and monitor assigned students.
         </p>
       </div>

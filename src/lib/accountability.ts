@@ -161,22 +161,16 @@ export const SUBSCRIPTION_PLANS: Record<
   { label: string; months: number; amountNgn: number; description: string }
 > = {
   monthly: {
-    label: 'Monthly Plan',
+    label: 'Monthly',
     months: 1,
     amountNgn: 20000,
-    description: 'Standard 30-day full portal, classes & mock access',
+    description: '₦20,000 per month · January–March 2027 programme',
   },
-  quarterly: {
-    label: 'Quarterly Plan (3 Months)',
+  full: {
+    label: 'Full Programme',
     months: 3,
-    amountNgn: 60000,
-    description: '3 consecutive months of uninterrupted accountability & mocks',
-  },
-  biannual: {
-    label: '6-Month Programme Plan',
-    months: 6,
-    amountNgn: 120000,
-    description: 'Full 6-month UTME preparation cycle coverage',
+    amountNgn: 50000,
+    description: '₦50,000 once for the full three-month programme (Jan–Mar 2027)',
   },
 };
 

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { GraduationCap, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
+import { CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { triggerNotificationWebhook } from '@/lib/integrations';
 import type { Cohort, Subject } from '@/types/database';
@@ -60,6 +60,13 @@ export default function RegisterPage() {
         ? prev.preferredSubjects.filter((s) => s !== name)
         : [...prev.preferredSubjects, name],
     }));
+  };
+
+  const syncSubjects = () => {
+    const values = Array.from(document.querySelectorAll<HTMLSelectElement>('select[name^="utme_subject_"]'))
+      .map((el) => el.value)
+      .filter(Boolean);
+    setForm((prev) => ({ ...prev, preferredSubjects: values }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -133,7 +140,7 @@ export default function RegisterPage() {
           <p className="mt-2 text-sm text-slate-600">
             Your Giant Strides Student Identification Number is:
           </p>
-          <div className="my-4 rounded-2xl bg-blue-950 py-3 text-xl font-extrabold tracking-wider text-yellow-400">
+          <div className="my-4 rounded-2xl border border-blue-100 bg-blue-50 py-3 text-xl font-extrabold tracking-wider text-[#002CFF]">
             {successId}
           </div>
           <p className="text-sm text-slate-600">
@@ -170,9 +177,10 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-2xl">
         <Link href="/" className="mb-6 flex items-center justify-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-900 text-yellow-400">
-            <GraduationCap className="h-6 w-6" />
-          </div>
+          <span className="inline-flex items-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Giant Strides Online School" className="h-9 w-auto" />
+          </span>
           <div>
             <div className="text-base font-extrabold text-blue-950">GIANT STRIDES</div>
             <div className="text-xs text-slate-500">Student Registration</div>
@@ -192,188 +200,310 @@ export default function RegisterPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-6">
-            {/* Student Details */}
-            <div>
-              <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-blue-800">
-                1. Student Information
-              </h2>
+          <form onSubmit={handleSubmit} className="mt-6 space-y-8">
+            {/* 1. Student information (copied from /enrollment) */}
+            <section>
+              <h2 className="mb-4 text-lg font-extrabold text-slate-900">Student information</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-sm font-semibold text-slate-700">
-                    Student Full Name *
-                  </label>
-                  <input
-                    required
-                    value={form.fullName}
-                    onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                    placeholder="e.g. Chinedu Okafor"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-700 focus:outline-none"
-                  />
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Full name *</label>
+                  <input required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} placeholder="e.g. Chinedu Okafor" className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-sm font-semibold text-slate-700">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="student@email.com"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-700 focus:outline-none"
-                  />
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Phone number *</label>
+                  <input type="tel" required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="0803 123 4567" className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                  <p className="mt-1 text-xs text-slate-400">Nigerian number. We will normalise it to +234.</p>
                 </div>
                 <div>
-                  <label className="mb-1 block text-sm font-semibold text-slate-700">
-                    WhatsApp / Phone Number *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="08012345678"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-700 focus:outline-none"
-                  />
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Email address *</label>
+                  <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="student@email.com" className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-sm font-semibold text-slate-700">
-                    Create Password *
-                  </label>
-                  <input
-                    type="password"
-                    required
-                    minLength={6}
-                    value={form.password}
-                    onChange={(e) => setForm({ ...form, password: e.target.value })}
-                    placeholder="Min. 6 characters"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-700 focus:outline-none"
-                  />
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Create password *</label>
+                  <input type="password" required minLength={6} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Min. 6 characters" className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-sm font-semibold text-slate-700">
-                    Intended Course of Study *
-                  </label>
-                  <input
-                    required
-                    value={form.intendedCourse}
-                    onChange={(e) => setForm({ ...form, intendedCourse: e.target.value })}
-                    placeholder="e.g. Medicine, Engineering, Law"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-700 focus:outline-none"
-                  />
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Date of birth *</label>
+                  <input type="date" className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
                 </div>
-                {cohorts.length > 0 && (
-                  <div className="sm:col-span-2">
-                    <label className="mb-1 block text-sm font-semibold text-slate-700">
-                      Programme Cohort
-                    </label>
-                    <select
-                      value={form.cohortId}
-                      onChange={(e) => setForm({ ...form, cohortId: e.target.value })}
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-700 focus:outline-none"
-                    >
-                      {cohorts.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.name} ({c.programme_type})
-                        </option>
-                      ))}
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Gender (optional)</label>
+                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Male</option><option>Female</option></select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">State of residence *</label>
+                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none">
+                    <option value="">Select state</option>
+                      <option>Abia</option>
+                      <option>Adamawa</option>
+                      <option>Akwa Ibom</option>
+                      <option>Anambra</option>
+                      <option>Bauchi</option>
+                      <option>Bayelsa</option>
+                      <option>Benue</option>
+                      <option>Borno</option>
+                      <option>Cross River</option>
+                      <option>Delta</option>
+                      <option>Ebonyi</option>
+                      <option>Edo</option>
+                      <option>Ekiti</option>
+                      <option>Enugu</option>
+                      <option>FCT Abuja</option>
+                      <option>Gombe</option>
+                      <option>Imo</option>
+                      <option>Jigawa</option>
+                      <option>Kaduna</option>
+                      <option>Kano</option>
+                      <option>Katsina</option>
+                      <option>Kebbi</option>
+                      <option>Kogi</option>
+                      <option>Kwara</option>
+                      <option>Lagos</option>
+                      <option>Nasarawa</option>
+                      <option>Niger</option>
+                      <option>Ogun</option>
+                      <option>Ondo</option>
+                      <option>Osun</option>
+                      <option>Oyo</option>
+                      <option>Plateau</option>
+                      <option>Rivers</option>
+                      <option>Sokoto</option>
+                      <option>Taraba</option>
+                      <option>Yobe</option>
+                      <option>Zamfara</option>
+                  </select>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Current or most recent secondary school *</label>
+                  <input className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Educational status *</label>
+                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>SS3 Student</option><option>Recently Graduated</option><option>Awaiting Results</option><option>Other</option></select>
+                </div>
+              </div>
+            </section>
+
+            {/* 2. Parent / guardian */}
+            <section>
+              <h2 className="mb-4 text-lg font-extrabold text-slate-900">Parent / guardian details</h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Full name *</label>
+                  <input required value={form.parentName} onChange={(e) => setForm({ ...form, parentName: e.target.value })} placeholder="e.g. Mrs. Ngozi Okafor" className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Phone number *</label>
+                  <input type="tel" required value={form.parentPhone} onChange={(e) => setForm({ ...form, parentPhone: e.target.value })} placeholder="0803 123 4567" className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Email address (optional)</label>
+                  <input type="email" value={form.parentEmail} onChange={(e) => setForm({ ...form, parentEmail: e.target.value })} placeholder="parent@email.com" className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Relationship *</label>
+                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Father</option><option>Mother</option><option>Guardian</option><option>Other</option></select>
+                </div>
+              </div>
+            </section>
+
+            {/* 3. UTME preparation */}
+            <section>
+              <h2 className="mb-4 text-lg font-extrabold text-slate-900">UTME preparation</h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">First time writing UTME? *</label>
+                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Yes</option><option>No</option></select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Intended course *</label>
+                  <input required value={form.intendedCourse} onChange={(e) => setForm({ ...form, intendedCourse: e.target.value })} placeholder="e.g. Medicine, Engineering, Law" className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Preferred university or institution *</label>
+                  <input className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                </div>
+                <div className="sm:col-span-2">
+                  <span className="mb-1 block text-sm font-semibold text-slate-900">Four UTME subjects *</span>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                <select name="utme_subject_1" aria-label="UTME subject 1" onChange={syncSubjects} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none">
+                      <option value="">Select subject</option>
+                      <option>English Language</option>
+                      <option>Mathematics</option>
+                      <option>Biology</option>
+                      <option>Chemistry</option>
+                      <option>Physics</option>
+                      <option>Economics</option>
+                      <option>Government</option>
+                      <option>Literature</option>
+                      <option>Further Mathematics</option>
+                      <option>Accounting</option>
+                      <option>Agricultural Science</option>
+                      <option>Commerce</option>
+                      <option>Computer Science</option>
+                      <option>Christian Religious Studies</option>
+                      <option>Islamic Religious Studies</option>
+                      <option>Geography</option>
+                      <option>History</option>
+                      <option>Yoruba</option>
+                      <option>Igbo</option>
+                      <option>Hausa</option>
+                      <option>French</option>
+                      <option>Other</option>
+                    </select>
+                <select name="utme_subject_2" aria-label="UTME subject 2" onChange={syncSubjects} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none">
+                      <option value="">Select subject</option>
+                      <option>English Language</option>
+                      <option>Mathematics</option>
+                      <option>Biology</option>
+                      <option>Chemistry</option>
+                      <option>Physics</option>
+                      <option>Economics</option>
+                      <option>Government</option>
+                      <option>Literature</option>
+                      <option>Further Mathematics</option>
+                      <option>Accounting</option>
+                      <option>Agricultural Science</option>
+                      <option>Commerce</option>
+                      <option>Computer Science</option>
+                      <option>Christian Religious Studies</option>
+                      <option>Islamic Religious Studies</option>
+                      <option>Geography</option>
+                      <option>History</option>
+                      <option>Yoruba</option>
+                      <option>Igbo</option>
+                      <option>Hausa</option>
+                      <option>French</option>
+                      <option>Other</option>
+                    </select>
+                <select name="utme_subject_3" aria-label="UTME subject 3" onChange={syncSubjects} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none">
+                      <option value="">Select subject</option>
+                      <option>English Language</option>
+                      <option>Mathematics</option>
+                      <option>Biology</option>
+                      <option>Chemistry</option>
+                      <option>Physics</option>
+                      <option>Economics</option>
+                      <option>Government</option>
+                      <option>Literature</option>
+                      <option>Further Mathematics</option>
+                      <option>Accounting</option>
+                      <option>Agricultural Science</option>
+                      <option>Commerce</option>
+                      <option>Computer Science</option>
+                      <option>Christian Religious Studies</option>
+                      <option>Islamic Religious Studies</option>
+                      <option>Geography</option>
+                      <option>History</option>
+                      <option>Yoruba</option>
+                      <option>Igbo</option>
+                      <option>Hausa</option>
+                      <option>French</option>
+                      <option>Other</option>
+                    </select>
+                <select name="utme_subject_4" aria-label="UTME subject 4" onChange={syncSubjects} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none">
+                      <option value="">Select subject</option>
+                      <option>English Language</option>
+                      <option>Mathematics</option>
+                      <option>Biology</option>
+                      <option>Chemistry</option>
+                      <option>Physics</option>
+                      <option>Economics</option>
+                      <option>Government</option>
+                      <option>Literature</option>
+                      <option>Further Mathematics</option>
+                      <option>Accounting</option>
+                      <option>Agricultural Science</option>
+                      <option>Commerce</option>
+                      <option>Computer Science</option>
+                      <option>Christian Religious Studies</option>
+                      <option>Islamic Religious Studies</option>
+                      <option>Geography</option>
+                      <option>History</option>
+                      <option>Yoruba</option>
+                      <option>Igbo</option>
+                      <option>Hausa</option>
+                      <option>French</option>
+                      <option>Other</option>
                     </select>
                   </div>
-                )}
-              </div>
-            </div>
-
-            {/* Preferred Subjects */}
-            <div>
-              <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-blue-800">
-                2. Preferred Examination Subjects *
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                {defaultSubjectChoices.map((subj) => {
-                  const selected = form.preferredSubjects.includes(subj);
-                  return (
-                    <button
-                      type="button"
-                      key={subj}
-                      onClick={() => toggleSubject(subj)}
-                      className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
-                        selected
-                          ? 'border-blue-800 bg-blue-900 text-yellow-300'
-                          : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-                      }`}
-                    >
-                      {subj}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Parent / Guardian Details */}
-            <div>
-              <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-blue-800">
-                3. Parent / Guardian Contact
-              </h2>
-              <div className="grid gap-4 sm:grid-cols-2">
+                </div>
+                <fieldset className="sm:col-span-2">
+                  <legend className="mb-2 text-sm font-semibold text-slate-900">Most challenging subject(s) *</legend>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="challenging_subjects" value="English Language" className="h-4 w-4 rounded border-slate-300" /> English Language</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="challenging_subjects" value="Mathematics" className="h-4 w-4 rounded border-slate-300" /> Mathematics</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="challenging_subjects" value="Biology" className="h-4 w-4 rounded border-slate-300" /> Biology</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="challenging_subjects" value="Chemistry" className="h-4 w-4 rounded border-slate-300" /> Chemistry</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="challenging_subjects" value="Physics" className="h-4 w-4 rounded border-slate-300" /> Physics</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="challenging_subjects" value="Economics" className="h-4 w-4 rounded border-slate-300" /> Economics</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="challenging_subjects" value="Government" className="h-4 w-4 rounded border-slate-300" /> Government</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="challenging_subjects" value="Literature" className="h-4 w-4 rounded border-slate-300" /> Literature</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="challenging_subjects" value="Other" className="h-4 w-4 rounded border-slate-300" /> Other</label>
+                  </div>
+                </fieldset>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Target UTME score (0 to 400) *</label>
+                  <input type="number" min={0} max={400} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Do you practise on a CBT platform? *</label>
+                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Yes regularly</option><option>Occasionally</option><option>No</option></select>
+                </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-sm font-semibold text-slate-700">
-                    Parent / Guardian Full Name *
-                  </label>
-                  <input
-                    required
-                    value={form.parentName}
-                    onChange={(e) => setForm({ ...form, parentName: e.target.value })}
-                    placeholder="e.g. Mrs. Ngozi Okafor"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-700 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-sm font-semibold text-slate-700">
-                    Parent Phone (WhatsApp) *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={form.parentPhone}
-                    onChange={(e) => setForm({ ...form, parentPhone: e.target.value })}
-                    placeholder="08098765432"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-700 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-sm font-semibold text-slate-700">
-                    Parent Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={form.parentEmail}
-                    onChange={(e) => setForm({ ...form, parentEmail: e.target.value })}
-                    placeholder="parent@email.com"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-700 focus:outline-none"
-                  />
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Biggest challenge with UTME preparation *</label>
+                  <textarea rows={4} maxLength={2000} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
                 </div>
               </div>
-            </div>
+            </section>
 
-            <label className="flex items-start gap-2.5 rounded-xl bg-blue-50 p-3.5 text-xs text-slate-700">
-              <input
-                type="checkbox"
-                checked={form.parentalConsent}
-                onChange={(e) => setForm({ ...form, parentalConsent: e.target.checked })}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-900"
-              />
-              <span>
-                I confirm that my parent/guardian has consented to my registration on Giant
-                Strides Online School and to receiving weekly progress and attendance updates.
-              </span>
-            </label>
+            {/* 4. Programme and payment */}
+            <section>
+              <h2 className="mb-4 text-lg font-extrabold text-slate-900">Programme and payment</h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Payment option *</label>
+                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option value="monthly">Monthly ₦20,000</option><option value="full">Full three months ₦50,000</option><option value="enquiry">I would like to make further enquiries</option></select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">How did you hear about us? *</label>
+                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>LinkedIn</option><option>Referral</option><option>Other</option></select>
+                </div>
+                <fieldset className="sm:col-span-2">
+                  <legend className="mb-2 text-sm font-semibold text-slate-900">Devices you will use *</legend>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="devices" value="Smartphone" className="h-4 w-4 rounded border-slate-300" /> Smartphone</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="devices" value="Tablet" className="h-4 w-4 rounded border-slate-300" /> Tablet</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="devices" value="Laptop" className="h-4 w-4 rounded border-slate-300" /> Laptop</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="devices" value="Desktop Computer" className="h-4 w-4 rounded border-slate-300" /> Desktop Computer</label>
+                  <label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" name="devices" value="More than one device" className="h-4 w-4 rounded border-slate-300" /> More than one device</label>
+                  </div>
+                </fieldset>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Reliable internet? *</label>
+                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Yes</option><option>Sometimes</option><option>No</option></select>
+                </div>
+              </div>
+            </section>
+
+            {/* 5. Review & submit */}
+            <section>
+              <h2 className="mb-4 text-lg font-extrabold text-slate-900">Review &amp; submit</h2>
+              <div className="grid gap-2.5 rounded-xl bg-slate-50 p-4">
+                <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700"><input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300" /> I understand that this is a three-month UTME preparation programme.</label>
+                <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700"><input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300" /> I understand that completing this form does not automatically confirm my enrolment.</label>
+                <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700">
+                  <input type="checkbox" checked={form.parentalConsent} onChange={(e) => setForm({ ...form, parentalConsent: e.target.checked })} className="mt-0.5 h-4 w-4 rounded border-slate-300" />
+                  <span>I agree to receive programme updates and registration information through WhatsApp or email, and my parent/guardian consents to my registration.</span>
+                </label>
+                <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700"><input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300" /> If I am registering a minor, I confirm that I am the parent or authorised guardian.</label>
+              </div>
+            </section>
 
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-yellow-400 py-3.5 text-sm font-extrabold text-blue-950 shadow-sm transition hover:bg-yellow-300 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#002CFF] py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#0033E0] disabled:opacity-60"
             >
               {loading ? 'Creating Account...' : 'Complete Student Registration'}
               <ArrowRight className="h-4 w-4" />

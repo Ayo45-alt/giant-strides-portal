@@ -17,13 +17,18 @@ export const metadata: Metadata = {
   title: "Giant Strides Online School | Accountability & Programme Portal",
   description:
     "Mobile-first Student Accountability and Programme Management Portal for Giant Strides Online School.",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.png",
+    apple: "/logo.png",
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  themeColor: "#1E3A8A",
+  themeColor: "#002CFF",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

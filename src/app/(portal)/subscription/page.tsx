@@ -152,7 +152,7 @@ export default function SubscriptionPage() {
           })}
         </div>
 
-        <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl bg-blue-950 p-5 text-white sm:flex-row sm:items-center">
+        <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0033E0] to-[#001BB4] p-5 text-white sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
             <ShieldCheck className="h-7 w-7 text-yellow-400 shrink-0" />
             <div>
