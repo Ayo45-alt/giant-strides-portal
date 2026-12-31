@@ -169,14 +169,14 @@
   }
 
   function openForm() {
-    landingView.hidden = true;
+    if (landingView) landingView.hidden = true;
     formView.hidden = false;
     showStep(step);
   }
 
   function closeForm() {
     formView.hidden = true;
-    landingView.hidden = false;
+    if (landingView) landingView.hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -281,7 +281,7 @@
   }
 
   function showPasswordReset() {
-    landingView.hidden = true;
+    if (landingView) landingView.hidden = true;
     formView.hidden = true;
     document.getElementById('success-view').hidden = true;
     resetView.hidden = false;
