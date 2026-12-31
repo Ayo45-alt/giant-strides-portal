@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
+import { CheckCircle2, AlertCircle, ArrowRight, ArrowLeft } from 'lucide-react';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { triggerNotificationWebhook } from '@/lib/integrations';
 import type { Cohort, Subject } from '@/types/database';
@@ -13,6 +13,8 @@ export default function RegisterPage() {
   const [cohorts, setCohorts] = useState<Cohort[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [loading, setLoading] = useState(false);
+  const [step, setStep] = useState(1);
+  const formRef = useRef<HTMLFormElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [successId, setSuccessId] = useState<string | null>(null);
 
@@ -239,8 +241,36 @@ export default function RegisterPage() {
         <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <h1 className="text-2xl font-extrabold text-slate-900">Create Student Account</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Fill in your details below. A unique Student ID will be generated automatically.
+            Step {step} of 5 • Complete each short section below.
           </p>
+
+          {/* 5-Step Progress Indicator */}
+          <div className="mt-5 grid grid-cols-5 gap-2">
+            {[
+              { n: 1, label: 'Student' },
+              { n: 2, label: 'Guardian' },
+              { n: 3, label: 'UTME' },
+              { n: 4, label: 'Plan' },
+              { n: 5, label: 'Submit' },
+            ].map((s) => (
+              <button
+                key={s.n}
+                type="button"
+                onClick={() => {
+                  if (s.n < step) setStep(s.n);
+                }}
+                className={`rounded-xl px-2 py-2 text-center text-[11px] font-bold transition ${
+                  step === s.n
+                    ? 'bg-blue-900 text-white shadow-xs'
+                    : step > s.n
+                      ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                      : 'bg-slate-100 text-slate-400'
+                }`}
+              >
+                {s.n}. {s.label}
+              </button>
+            ))}
+          </div>
 
           {error && (
             <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
@@ -249,9 +279,9 @@ export default function RegisterPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-8">
+          <form ref={formRef} onSubmit={handleSubmit} className="mt-6 space-y-6">
             {/* 1. Student information (copied from /enrollment) */}
-            <section>
+            {step === 1 && <section>
               <h2 className="mb-4 text-lg font-extrabold text-slate-900">Student information</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
@@ -331,10 +361,10 @@ export default function RegisterPage() {
                   <select required value={form.educationalStatus} onChange={(e) => setForm({ ...form, educationalStatus: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>SS3 Student</option><option>Recently Graduated</option><option>Awaiting Results</option><option>Other</option></select>
                 </div>
               </div>
-            </section>
+            </section>}
 
             {/* 2. Parent / guardian */}
-            <section>
+            {step === 2 && <section>
               <h2 className="mb-4 text-lg font-extrabold text-slate-900">Parent / guardian details</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
@@ -354,10 +384,10 @@ export default function RegisterPage() {
                   <select required value={form.guardianRelationship} onChange={(e) => setForm({ ...form, guardianRelationship: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Father</option><option>Mother</option><option>Guardian</option><option>Other</option></select>
                 </div>
               </div>
-            </section>
+            </section>}
 
             {/* 3. UTME preparation */}
-            <section>
+            {step === 3 && <section>
               <h2 className="mb-4 text-lg font-extrabold text-slate-900">UTME preparation</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -504,10 +534,10 @@ export default function RegisterPage() {
                   <textarea required rows={4} maxLength={2000} value={form.biggestChallenge} onChange={(e) => setForm({ ...form, biggestChallenge: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
                 </div>
               </div>
-            </section>
+            </section>}
 
             {/* 4. Programme and payment */}
-            <section>
+            {step === 4 && <section>
               <h2 className="mb-4 text-lg font-extrabold text-slate-900">Programme and payment</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -542,11 +572,17 @@ export default function RegisterPage() {
                   />
                 </div>
               </div>
-            </section>
+            </section>}
 
             {/* 5. Review & submit */}
-            <section>
+            {step === 5 && <section>
               <h2 className="mb-4 text-lg font-extrabold text-slate-900">Review &amp; submit</h2>
+              <div className="mb-4 rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-700 space-y-1">
+                <div><strong>Student:</strong> {form.fullName} ({form.email})</div>
+                <div><strong>Guardian:</strong> {form.parentName} ({form.parentPhone})</div>
+                <div><strong>Course &amp; Target:</strong> {form.intendedCourse} • Target {form.targetScore || '—'}/400</div>
+                <div><strong>UTME Subjects:</strong> {form.preferredSubjects.join(', ') || 'None selected'}</div>
+              </div>
               <div className="grid gap-2.5 rounded-xl bg-slate-50 p-4">
                 <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700"><input type="checkbox" required checked={form.consentProgramme} onChange={(e) => setForm({ ...form, consentProgramme: e.target.checked })} className="mt-0.5 h-4 w-4 rounded border-slate-300" /> I understand that this is a three-month UTME preparation programme.</label>
                 <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700"><input type="checkbox" required checked={form.consentNoAuto} onChange={(e) => setForm({ ...form, consentNoAuto: e.target.checked })} className="mt-0.5 h-4 w-4 rounded border-slate-300" /> I understand that completing this form does not automatically confirm my enrolment.</label>
@@ -556,16 +592,50 @@ export default function RegisterPage() {
                 </label>
                 <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700"><input type="checkbox" checked={form.consentMinor} onChange={(e) => setForm({ ...form, consentMinor: e.target.checked })} className="mt-0.5 h-4 w-4 rounded border-slate-300" /> If I am registering a minor, I confirm that I am the parent or authorised guardian.</label>
               </div>
-            </section>
+            </section>}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#002CFF] py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#0033E0] disabled:opacity-60"
-            >
-              {loading ? 'Creating Account...' : 'Complete Student Registration'}
-              <ArrowRight className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-3 pt-2">
+              {step > 1 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError(null);
+                    setStep((s) => s - 1);
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-bold text-slate-700 hover:bg-slate-50"
+                >
+                  <ArrowLeft className="h-4 w-4" /> Back
+                </button>
+              )}
+
+              {step < 5 ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError(null);
+                    if (formRef.current && !formRef.current.reportValidity()) return;
+                    if (step === 3 && form.preferredSubjects.length === 0) {
+                      setError('Please select at least one UTME subject.');
+                      return;
+                    }
+                    setStep((s) => s + 1);
+                  }}
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#002CFF] py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#0033E0]"
+                >
+                  Continue to Step {step + 1}
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#002CFF] py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#0033E0] disabled:opacity-60"
+                >
+                  {loading ? 'Creating Account...' : 'Complete Student Registration'}
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              )}
+            </div>
           </form>
 
           <p className="mt-5 text-center text-sm text-slate-600">
