@@ -27,10 +27,17 @@ export default function RegisterPage() {
     intendedCourse: '',
     cohortId: '',
     preferredSubjects: [] as string[],
+    referralCode: '',
     parentalConsent: false,
   });
 
   useEffect(() => {
+    try {
+      const ref = new URLSearchParams(window.location.search).get('ref');
+      if (ref) setForm((prev) => ({ ...prev, referralCode: ref.toUpperCase() }));
+    } catch {
+      // ignore
+    }
     if (!isSupabaseConfigured()) return;
     const supabase = createClient();
     supabase
@@ -102,6 +109,7 @@ export default function RegisterPage() {
           intendedCourse: form.intendedCourse,
           cohortId: form.cohortId,
           preferredSubjects: form.preferredSubjects,
+          referralCode: form.referralCode,
         }),
       });
 
@@ -482,6 +490,15 @@ export default function RegisterPage() {
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Reliable internet? *</label>
                   <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Yes</option><option>Sometimes</option><option>No</option></select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-semibold text-slate-900">Referral Code (Optional)</label>
+                  <input
+                    value={form.referralCode}
+                    onChange={(e) => setForm({ ...form, referralCode: e.target.value.toUpperCase() })}
+                    placeholder="e.g. GS-AB12CD"
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm uppercase text-slate-900 focus:border-blue-700 focus:outline-none"
+                  />
                 </div>
               </div>
             </section>

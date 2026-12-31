@@ -15,6 +15,7 @@ export async function POST(req: Request) {
       intendedCourse,
       cohortId,
       preferredSubjects,
+      referralCode,
     } = body;
 
     if (!fullName || !email || !password || !parentName || !parentPhone || !parentEmail) {
@@ -98,6 +99,25 @@ export async function POST(req: Request) {
       status: 'pending_payment',
       grace_period_days: 3,
     });
+
+    // 4. Link referral if a valid referralCode was supplied
+    if (referralCode && String(referralCode).trim()) {
+      const normalizedCode = String(referralCode).trim().toUpperCase();
+      const { data: referrer } = await adminClient
+        .from('profiles')
+        .select('id')
+        .eq('referral_code', normalizedCode)
+        .maybeSingle();
+
+      if (referrer && referrer.id !== userData.user.id) {
+        await adminClient.from('referrals').insert({
+          referrer_user_id: referrer.id,
+          referred_student_id: studData.id,
+          referral_code_used: normalizedCode,
+          status: 'pending_payment',
+        });
+      }
+    }
 
     return NextResponse.json({
       studentIdNumber: studData.student_id_number,

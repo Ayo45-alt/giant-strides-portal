@@ -45,6 +45,7 @@ export default function LoginPage() {
       if (role === 'super_admin') router.push('/admin');
       else if (role === 'programme_manager') router.push('/manager');
       else if (role === 'admin') router.push('/manager/tutors');
+      else if (role === 'referral_partner') router.push('/referrals');
       else if (role === 'tutor') router.push('/tutor');
       else router.push('/dashboard');
     } catch (err) {

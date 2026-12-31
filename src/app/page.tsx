@@ -15,6 +15,7 @@ export default function HomePage() {
       if (profile.role === 'super_admin') router.replace('/admin');
       else if (profile.role === 'programme_manager') router.replace('/manager');
       else if (profile.role === 'admin') router.replace('/manager/tutors');
+      else if (profile.role === 'referral_partner') router.replace('/referrals');
       else if (profile.role === 'tutor') router.replace('/tutor');
       else router.replace('/dashboard');
     }

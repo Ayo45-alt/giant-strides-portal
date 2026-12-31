@@ -70,6 +70,27 @@ export async function POST(req: Request) {
         .from('students')
         .update({ approval_status: 'approved' })
         .eq('id', studentId);
+
+      // Award 10% referral commission if this student was referred
+      const { data: pendingRef } = await adminClient
+        .from('referrals')
+        .select('id, status')
+        .eq('referred_student_id', studentId)
+        .eq('status', 'pending_payment')
+        .maybeSingle();
+
+      if (pendingRef) {
+        const rewardNgn = Math.round(amountNgn * 0.1 * 100) / 100;
+        await adminClient
+          .from('referrals')
+          .update({
+            status: 'paid',
+            payment_amount_ngn: amountNgn,
+            reward_amount_ngn: rewardNgn,
+            paid_at: new Date().toISOString(),
+          })
+          .eq('id', pendingRef.id);
+      }
     }
 
     return NextResponse.json({ received: true });

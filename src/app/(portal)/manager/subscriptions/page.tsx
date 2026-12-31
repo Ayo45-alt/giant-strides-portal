@@ -51,6 +51,32 @@ export default function ManagerSubscriptionsPage() {
       })
       .eq('id', id);
 
+    // If manually activated, award 10% referral commission if applicable
+    if (status === 'active') {
+      const subRow = subs.find((s) => s.id === id);
+      if (subRow) {
+        const { data: pendingRef } = await supabase
+          .from('referrals')
+          .select('id')
+          .eq('referred_student_id', subRow.student_id)
+          .eq('status', 'pending_payment')
+          .maybeSingle();
+
+        if (pendingRef) {
+          const rewardNgn = Math.round(Number(subRow.amount_ngn || 20000) * 0.1 * 100) / 100;
+          await supabase
+            .from('referrals')
+            .update({
+              status: 'paid',
+              payment_amount_ngn: subRow.amount_ngn || 20000,
+              reward_amount_ngn: rewardNgn,
+              paid_at: new Date().toISOString(),
+            })
+            .eq('id', pendingRef.id);
+        }
+      }
+    }
+
     load();
   };
 

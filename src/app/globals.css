@@ -37,6 +37,32 @@ textarea {
   touch-action: manipulation;
 }
 
+@keyframes medalShine {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  50%, 100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes rankPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 24px 6px rgba(250, 204, 21, 0.45);
+  }
+}
+
+.animate-medal-shine {
+  animation: medalShine 3.2s ease-in-out infinite;
+}
+
+.animate-rank-pulse {
+  animation: rankPulse 2.4s ease-in-out infinite;
+}
+
 /* Variant A hero waves (locked waves texture, slow drift) */
 .hero-waves-layer {
   position: absolute; left: -10%; width: 120%; bottom: 0; height: 280px; pointer-events: none;

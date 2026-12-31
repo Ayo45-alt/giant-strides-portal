@@ -68,6 +68,7 @@ export default function AdminUsersPage() {
                       className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold"
                     >
                       <option value="student">Student</option>
+                      <option value="referral_partner">Referral Partner</option>
                       <option value="tutor">Tutor</option>
                       <option value="admin">Admin (Read-Only Students, Full Tutors)</option>
                       <option value="programme_manager">Programme Manager</option>

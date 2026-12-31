@@ -1,4 +1,10 @@
-export type UserRole = 'super_admin' | 'programme_manager' | 'admin' | 'tutor' | 'student';
+export type UserRole =
+  | 'super_admin'
+  | 'programme_manager'
+  | 'admin'
+  | 'tutor'
+  | 'referral_partner'
+  | 'student';
 export type ApprovalStatus = 'pending' | 'approved' | 'suspended' | 'inactive';
 export type SubscriptionPlan = 'monthly' | 'full';
 export type SubscriptionStatus = 'pending_payment' | 'active' | 'payment_due' | 'grace_period' | 'suspended';
@@ -33,6 +39,7 @@ export interface Profile {
   email: string;
   phone: string | null;
   role: UserRole;
+  referral_code?: string | null;
   avatar_url: string | null;
   is_active: boolean;
   created_at: string;
@@ -252,4 +259,19 @@ export interface TopicQuestion {
   subject?: Subject;
   student?: StudentRecord;
   answered_by_profile?: Profile;
+}
+
+export interface ReferralRecord {
+  id: string;
+  referrer_user_id: string;
+  referred_student_id: string;
+  referral_code_used: string;
+  status: 'pending_payment' | 'paid' | 'settled';
+  payment_amount_ngn: number;
+  reward_amount_ngn: number;
+  paid_at: string | null;
+  settled_at: string | null;
+  created_at: string;
+  referrer?: Profile;
+  referred_student?: StudentRecord;
 }

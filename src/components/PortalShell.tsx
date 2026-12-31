@@ -56,9 +56,13 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
       ? 'Super Admin'
       : role === 'programme_manager'
         ? 'Programme Manager'
-        : role === 'tutor'
-          ? 'Tutor'
-          : 'Student';
+        : role === 'admin'
+          ? 'Operations Admin'
+          : role === 'referral_partner'
+            ? 'Referral Partner'
+            : role === 'tutor'
+              ? 'Tutor'
+              : 'Student';
 
   const studentNav: NavItem[] = [
     { label: 'Dashboard', href: '/dashboard', icon: <LayoutDashboard className="h-5 w-5" /> },
@@ -69,6 +73,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     { label: 'Score History', href: '/history', icon: <History className="h-5 w-5" /> },
     { label: 'Timetable', href: '/timetable', icon: <Calendar className="h-5 w-5" /> },
     { label: 'Mock Results', href: '/mocks', icon: <Award className="h-5 w-5" /> },
+    { label: 'Referrals & Rewards', href: '/referrals', icon: <Award className="h-5 w-5" /> },
     { label: 'Notifications', href: '/notifications', icon: <Bell className="h-5 w-5" /> },
     { label: 'Subscription', href: '/subscription', icon: <CreditCard className="h-5 w-5" /> },
     { label: 'Profile', href: '/profile', icon: <User className="h-5 w-5" /> },
@@ -84,6 +89,8 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
     { label: 'Mock Exams', href: '/manager/assessments', icon: <Award className="h-5 w-5" /> },
     { label: 'Subscriptions', href: '/manager/subscriptions', icon: <CreditCard className="h-5 w-5" /> },
+    { label: 'Referral Growth', href: '/manager/referrals', icon: <TrendingUp className="h-5 w-5" /> },
+    { label: 'My Referrals', href: '/referrals', icon: <Sparkles className="h-5 w-5" /> },
     { label: 'Reminders & Alerts', href: '/manager/notifications', icon: <Bell className="h-5 w-5" /> },
     { label: 'Reports & Analytics', href: '/manager/reports', icon: <FileBarChart2 className="h-5 w-5" /> },
   ];
@@ -94,6 +101,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     { label: '4hr Daily Monitor', href: '/manager/submissions', icon: <CheckSquare className="h-5 w-5" /> },
     { label: 'Classes & Attendance', href: '/manager/classes', icon: <Calendar className="h-5 w-5" /> },
     { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
+    { label: 'Referrals & Rewards', href: '/referrals', icon: <Award className="h-5 w-5" /> },
     { label: 'Analytics & Reports', href: '/manager/reports', icon: <FileBarChart2 className="h-5 w-5" /> },
   ];
 
@@ -102,6 +110,11 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     { label: 'Classes & Attendance', href: '/tutor/classes', icon: <Calendar className="h-5 w-5" /> },
     { label: 'My Students', href: '/tutor/students', icon: <Users className="h-5 w-5" /> },
     { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
+    { label: 'Referrals & Rewards', href: '/referrals', icon: <Award className="h-5 w-5" /> },
+  ];
+
+  const referralPartnerNav: NavItem[] = [
+    { label: 'Referrals & Rewards', href: '/referrals', icon: <Award className="h-5 w-5" />, highlight: true },
   ];
 
   const adminNav: NavItem[] = [
@@ -119,9 +132,11 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
         ? managerNav
         : role === 'admin'
           ? adminOpsNav
-          : role === 'tutor'
-            ? tutorNav
-            : studentNav;
+          : role === 'referral_partner'
+            ? referralPartnerNav
+            : role === 'tutor'
+              ? tutorNav
+              : studentNav;
 
   const mobileQuickTabs = navItems.slice(0, 4);
 
