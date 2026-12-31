@@ -88,6 +88,15 @@ export default function ManagerStudentsPage() {
   const updateApproval = async (studentId: string, status: ApprovalStatus) => {
     const supabase = createClient();
     await supabase.from('students').update({ approval_status: status }).eq('id', studentId);
+    const target = students.find((s) => s.id === studentId);
+    if (target?.profile?.email) {
+      await triggerNotificationWebhook({
+        event: 'student_status_changed',
+        recipientEmail: target.profile.email,
+        studentName: target.profile.full_name,
+        data: { status, studentIdNumber: target.student_id_number },
+      });
+    }
     if (user) {
       await logAuditAction({
         actorId: user.id,

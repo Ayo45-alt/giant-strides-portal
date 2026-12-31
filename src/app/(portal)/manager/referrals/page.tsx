@@ -5,6 +5,7 @@ import { TrendingUp, Users, Wallet, CheckCircle2, Shield } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { formatNaira } from '@/lib/accountability';
 import { getArmyReferralRank } from '@/lib/referrals';
+import { triggerNotificationWebhook } from '@/lib/integrations';
 import type { ReferralRecord } from '@/types/database';
 
 export default function ManagerReferralsPage() {
@@ -33,6 +34,15 @@ export default function ManagerReferralsPage() {
       .from('referrals')
       .update({ status: 'settled', settled_at: new Date().toISOString() })
       .eq('id', id);
+    const refRow = referrals.find((r) => r.id === id);
+    if (refRow?.referrer?.email) {
+      await triggerNotificationWebhook({
+        event: 'referral_settled',
+        recipientEmail: refRow.referrer.email,
+        studentName: refRow.referrer.full_name,
+        data: { rewardNgn: refRow.reward_amount_ngn },
+      });
+    }
     load();
   };
 

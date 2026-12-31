@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Plus, Award } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/AuthProvider';
+import { triggerNotificationWebhook } from '@/lib/integrations';
 import type { Assessment, Cohort, StudentRecord } from '@/types/database';
 
 export default function ManagerAssessmentsPage() {
@@ -58,6 +59,16 @@ export default function ManagerAssessmentsPage() {
       max_score: Number(form.maxScore) || 400,
       is_published: true,
       created_by: user?.id ?? null,
+    });
+    await triggerNotificationWebhook({
+      event: 'assessment_published',
+      cohortId: form.cohortId,
+      data: {
+        title: form.title,
+        date: form.assessmentDate,
+        platformName: form.platformName,
+        platformLink: form.platformLink,
+      },
     });
     setShowCreate(false);
     setForm((p) => ({ ...p, title: '', platformLink: '' }));

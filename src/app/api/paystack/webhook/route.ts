@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { createClient } from '@supabase/supabase-js';
+import { postMakeWebhook } from '@/lib/server-webhook';
 
 export async function POST(req: Request) {
   try {
@@ -71,10 +72,35 @@ export async function POST(req: Request) {
         .update({ approval_status: 'approved' })
         .eq('id', studentId);
 
+      // Fetch student & parent info for payment receipt email
+      const { data: studentInfo } = await adminClient
+        .from('students')
+        .select('student_id_number, parent_email, profile:profiles(full_name, email)')
+        .eq('id', studentId)
+        .single();
+
+      const studProf = Array.isArray(studentInfo?.profile)
+        ? studentInfo?.profile[0]
+        : studentInfo?.profile;
+
+      await postMakeWebhook({
+        event: 'payment_verified',
+        recipientEmail: studProf?.email || data.customer?.email,
+        studentName: studProf?.full_name || 'Student',
+        data: {
+          studentIdNumber: studentInfo?.student_id_number,
+          parentEmail: studentInfo?.parent_email,
+          amountNgn,
+          planType,
+          reference,
+          expiryDate: expiry.toISOString().split('T')[0],
+        },
+      });
+
       // Award 10% referral commission if this student was referred
       const { data: pendingRef } = await adminClient
         .from('referrals')
-        .select('id, status')
+        .select('id, status, referrer_user_id')
         .eq('referred_student_id', studentId)
         .eq('status', 'pending_payment')
         .maybeSingle();
@@ -90,6 +116,24 @@ export async function POST(req: Request) {
             paid_at: new Date().toISOString(),
           })
           .eq('id', pendingRef.id);
+
+        const { data: referrerProf } = await adminClient
+          .from('profiles')
+          .select('full_name, email')
+          .eq('id', pendingRef.referrer_user_id)
+          .single();
+
+        if (referrerProf?.email) {
+          await postMakeWebhook({
+            event: 'referral_reward_earned',
+            recipientEmail: referrerProf.email,
+            studentName: referrerProf.full_name,
+            data: {
+              rewardNgn,
+              referredStudentName: studProf?.full_name || 'A referred student',
+            },
+          });
+        }
       }
     }
 
