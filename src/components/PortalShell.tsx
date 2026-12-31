@@ -156,6 +156,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
       items: [
         { label: 'Tutors & Operations', href: '/manager/tutors', icon: <Users className="h-5 w-5" /> },
         { label: 'Approved Students', href: '/manager/students', icon: <User className="h-5 w-5" /> },
+        { label: 'Courses & Bank', href: '/manager/subjects', icon: <BookOpen className="h-5 w-5" /> },
         { label: '4hr Daily Monitor', href: '/manager/submissions', icon: <CheckSquare className="h-5 w-5" /> },
         { label: 'Classes & Attendance', href: '/manager/classes', icon: <Calendar className="h-5 w-5" /> },
         { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
