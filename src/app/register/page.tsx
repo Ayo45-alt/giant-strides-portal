@@ -29,6 +29,25 @@ export default function RegisterPage() {
     preferredSubjects: [] as string[],
     referralCode: '',
     parentalConsent: false,
+    dateOfBirth: '',
+    gender: '',
+    stateOfResidence: '',
+    secondarySchool: '',
+    educationalStatus: '',
+    guardianRelationship: '',
+    firstTimeUtme: '',
+    preferredInstitution: '',
+    challengingSubjects: [] as string[],
+    targetScore: '',
+    cbtPractice: '',
+    biggestChallenge: '',
+    paymentOption: 'monthly',
+    hearAboutUs: '',
+    devices: [] as string[],
+    reliableInternet: '',
+    consentProgramme: false,
+    consentNoAuto: false,
+    consentMinor: false,
   });
 
   useEffect(() => {
@@ -110,6 +129,28 @@ export default function RegisterPage() {
           cohortId: form.cohortId,
           preferredSubjects: form.preferredSubjects,
           referralCode: form.referralCode,
+          enrollment: {
+            cohortName: cohorts.find((c) => c.id === form.cohortId)?.name || 'UTME 2027',
+            dateOfBirth: form.dateOfBirth,
+            gender: form.gender,
+            stateOfResidence: form.stateOfResidence,
+            secondarySchool: form.secondarySchool,
+            educationalStatus: form.educationalStatus,
+            guardianRelationship: form.guardianRelationship,
+            firstTimeUtme: form.firstTimeUtme,
+            preferredInstitution: form.preferredInstitution,
+            challengingSubjects: form.challengingSubjects,
+            targetScore: form.targetScore,
+            cbtPractice: form.cbtPractice,
+            biggestChallenge: form.biggestChallenge,
+            paymentOption: form.paymentOption,
+            hearAboutUs: form.hearAboutUs,
+            devices: form.devices,
+            reliableInternet: form.reliableInternet,
+            consentProgramme: form.consentProgramme,
+            consentNoAuto: form.consentNoAuto,
+            consentMinor: form.consentMinor,
+          },
         }),
       });
 
@@ -232,15 +273,15 @@ export default function RegisterPage() {
                 </div>
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Date of birth *</label>
-                  <input type="date" className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                  <input type="date" required value={form.dateOfBirth} onChange={(e) => setForm({ ...form, dateOfBirth: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
                 </div>
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Gender (optional)</label>
-                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Male</option><option>Female</option></select>
+                  <select value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Male</option><option>Female</option></select>
                 </div>
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">State of residence *</label>
-                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none">
+                  <select required value={form.stateOfResidence} onChange={(e) => setForm({ ...form, stateOfResidence: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none">
                     <option value="">Select state</option>
                       <option>Abia</option>
                       <option>Adamawa</option>
@@ -283,11 +324,11 @@ export default function RegisterPage() {
                 </div>
                 <div className="sm:col-span-2">
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Current or most recent secondary school *</label>
-                  <input className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                  <input required value={form.secondarySchool} onChange={(e) => setForm({ ...form, secondarySchool: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
                 </div>
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Educational status *</label>
-                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>SS3 Student</option><option>Recently Graduated</option><option>Awaiting Results</option><option>Other</option></select>
+                  <select required value={form.educationalStatus} onChange={(e) => setForm({ ...form, educationalStatus: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>SS3 Student</option><option>Recently Graduated</option><option>Awaiting Results</option><option>Other</option></select>
                 </div>
               </div>
             </section>
@@ -310,7 +351,7 @@ export default function RegisterPage() {
                 </div>
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Relationship *</label>
-                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Father</option><option>Mother</option><option>Guardian</option><option>Other</option></select>
+                  <select required value={form.guardianRelationship} onChange={(e) => setForm({ ...form, guardianRelationship: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Father</option><option>Mother</option><option>Guardian</option><option>Other</option></select>
                 </div>
               </div>
             </section>
@@ -321,7 +362,7 @@ export default function RegisterPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">First time writing UTME? *</label>
-                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Yes</option><option>No</option></select>
+                  <select required value={form.firstTimeUtme} onChange={(e) => setForm({ ...form, firstTimeUtme: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Yes</option><option>No</option></select>
                 </div>
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Intended course *</label>
@@ -329,7 +370,7 @@ export default function RegisterPage() {
                 </div>
                 <div className="sm:col-span-2">
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Preferred university or institution *</label>
-                  <input className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                  <input required value={form.preferredInstitution} onChange={(e) => setForm({ ...form, preferredInstitution: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
                 </div>
                 <div className="sm:col-span-2">
                   <span className="mb-1 block text-sm font-semibold text-slate-900">Four UTME subjects *</span>
@@ -452,15 +493,15 @@ export default function RegisterPage() {
                 </fieldset>
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Target UTME score (0 to 400) *</label>
-                  <input type="number" min={0} max={400} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                  <input type="number" required min={0} max={400} value={form.targetScore} onChange={(e) => setForm({ ...form, targetScore: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
                 </div>
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Do you practise on a CBT platform? *</label>
-                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Yes regularly</option><option>Occasionally</option><option>No</option></select>
+                  <select required value={form.cbtPractice} onChange={(e) => setForm({ ...form, cbtPractice: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Yes regularly</option><option>Occasionally</option><option>No</option></select>
                 </div>
                 <div className="sm:col-span-2">
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Biggest challenge with UTME preparation *</label>
-                  <textarea rows={4} maxLength={2000} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
+                  <textarea required rows={4} maxLength={2000} value={form.biggestChallenge} onChange={(e) => setForm({ ...form, biggestChallenge: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none" />
                 </div>
               </div>
             </section>
@@ -471,11 +512,11 @@ export default function RegisterPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Payment option *</label>
-                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option value="monthly">Monthly ₦20,000</option><option value="full">Full three months ₦50,000</option><option value="enquiry">I would like to make further enquiries</option></select>
+                  <select required value={form.paymentOption} onChange={(e) => setForm({ ...form, paymentOption: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option value="monthly">Monthly ₦20,000</option><option value="full">Full three months ₦50,000</option><option value="enquiry">I would like to make further enquiries</option></select>
                 </div>
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">How did you hear about us? *</label>
-                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>LinkedIn</option><option>Referral</option><option>Other</option></select>
+                  <select required value={form.hearAboutUs} onChange={(e) => setForm({ ...form, hearAboutUs: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>LinkedIn</option><option>Referral</option><option>Other</option></select>
                 </div>
                 <fieldset className="sm:col-span-2">
                   <legend className="mb-2 text-sm font-semibold text-slate-900">Devices you will use *</legend>
@@ -489,7 +530,7 @@ export default function RegisterPage() {
                 </fieldset>
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Reliable internet? *</label>
-                  <select className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Yes</option><option>Sometimes</option><option>No</option></select>
+                  <select required value={form.reliableInternet} onChange={(e) => setForm({ ...form, reliableInternet: e.target.value })} className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none"><option value="">Select</option><option>Yes</option><option>Sometimes</option><option>No</option></select>
                 </div>
                 <div>
                   <label className="mb-1 block text-sm font-semibold text-slate-900">Referral Code (Optional)</label>
@@ -507,13 +548,13 @@ export default function RegisterPage() {
             <section>
               <h2 className="mb-4 text-lg font-extrabold text-slate-900">Review &amp; submit</h2>
               <div className="grid gap-2.5 rounded-xl bg-slate-50 p-4">
-                <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700"><input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300" /> I understand that this is a three-month UTME preparation programme.</label>
-                <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700"><input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300" /> I understand that completing this form does not automatically confirm my enrolment.</label>
+                <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700"><input type="checkbox" required checked={form.consentProgramme} onChange={(e) => setForm({ ...form, consentProgramme: e.target.checked })} className="mt-0.5 h-4 w-4 rounded border-slate-300" /> I understand that this is a three-month UTME preparation programme.</label>
+                <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700"><input type="checkbox" required checked={form.consentNoAuto} onChange={(e) => setForm({ ...form, consentNoAuto: e.target.checked })} className="mt-0.5 h-4 w-4 rounded border-slate-300" /> I understand that completing this form does not automatically confirm my enrolment.</label>
                 <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700">
                   <input type="checkbox" checked={form.parentalConsent} onChange={(e) => setForm({ ...form, parentalConsent: e.target.checked })} className="mt-0.5 h-4 w-4 rounded border-slate-300" />
                   <span>I agree to receive programme updates and registration information through WhatsApp or email, and my parent/guardian consents to my registration.</span>
                 </label>
-                <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700"><input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300" /> If I am registering a minor, I confirm that I am the parent or authorised guardian.</label>
+                <label className="flex items-start gap-2.5 text-sm font-medium text-slate-700"><input type="checkbox" checked={form.consentMinor} onChange={(e) => setForm({ ...form, consentMinor: e.target.checked })} className="mt-0.5 h-4 w-4 rounded border-slate-300" /> If I am registering a minor, I confirm that I am the parent or authorised guardian.</label>
               </div>
             </section>
 
