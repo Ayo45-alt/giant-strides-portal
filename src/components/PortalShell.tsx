@@ -37,6 +37,11 @@ interface NavItem {
   highlight?: boolean;
 }
 
+interface NavSection {
+  label: string;
+  items: NavItem[];
+}
+
 export function PortalShell({ children }: { children: React.ReactNode }) {
   const { profile, student, subscription, signOut, loading } = useAuth();
   const pathname = usePathname();
@@ -64,80 +69,161 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
               ? 'Tutor'
               : 'Student';
 
-  const studentNav: NavItem[] = [
-    { label: 'Dashboard', href: '/dashboard', icon: <LayoutDashboard className="h-5 w-5" /> },
-    { label: 'Submit Score', href: '/submit-score', icon: <PlusCircle className="h-5 w-5" />, highlight: true },
-    { label: 'Practice & Goals', href: '/practice', icon: <Sparkles className="h-5 w-5" /> },
-    { label: 'Question Forum', href: '/forum', icon: <MessageSquare className="h-5 w-5" /> },
-    { label: 'My Performance', href: '/performance', icon: <TrendingUp className="h-5 w-5" /> },
-    { label: 'Score History', href: '/history', icon: <History className="h-5 w-5" /> },
-    { label: 'Timetable', href: '/timetable', icon: <Calendar className="h-5 w-5" /> },
-    { label: 'Mock Results', href: '/mocks', icon: <Award className="h-5 w-5" /> },
-    { label: 'Referrals & Rewards', href: '/referrals', icon: <Award className="h-5 w-5" /> },
-    { label: 'Notifications', href: '/notifications', icon: <Bell className="h-5 w-5" /> },
-    { label: 'Subscription', href: '/subscription', icon: <CreditCard className="h-5 w-5" /> },
-    { label: 'Profile', href: '/profile', icon: <User className="h-5 w-5" /> },
+  const studentSections: NavSection[] = [
+    {
+      label: 'Overview',
+      items: [
+        { label: 'Dashboard', href: '/dashboard', icon: <LayoutDashboard className="h-5 w-5" /> },
+      ],
+    },
+    {
+      label: 'Practice',
+      items: [
+        { label: 'Submit Score', href: '/submit-score', icon: <PlusCircle className="h-5 w-5" />, highlight: true },
+        { label: 'Practice & Goals', href: '/practice', icon: <Sparkles className="h-5 w-5" /> },
+        { label: 'Question Forum', href: '/forum', icon: <MessageSquare className="h-5 w-5" /> },
+      ],
+    },
+    {
+      label: 'Progress',
+      items: [
+        { label: 'My Performance', href: '/performance', icon: <TrendingUp className="h-5 w-5" /> },
+        { label: 'Score History', href: '/history', icon: <History className="h-5 w-5" /> },
+        { label: 'Mock Results', href: '/mocks', icon: <Award className="h-5 w-5" /> },
+      ],
+    },
+    {
+      label: 'Schedule',
+      items: [
+        { label: 'Timetable', href: '/timetable', icon: <Calendar className="h-5 w-5" /> },
+      ],
+    },
+    {
+      label: 'Account',
+      items: [
+        { label: 'Referrals & Rewards', href: '/referrals', icon: <Award className="h-5 w-5" /> },
+        { label: 'Notifications', href: '/notifications', icon: <Bell className="h-5 w-5" /> },
+        { label: 'Subscription', href: '/subscription', icon: <CreditCard className="h-5 w-5" /> },
+        { label: 'Profile', href: '/profile', icon: <User className="h-5 w-5" /> },
+      ],
+    },
   ];
 
-  const managerNav: NavItem[] = [
-    { label: 'Overview', href: '/manager', icon: <LayoutDashboard className="h-5 w-5" /> },
-    { label: 'Students', href: '/manager/students', icon: <Users className="h-5 w-5" /> },
-    { label: 'Tutors', href: '/manager/tutors', icon: <User className="h-5 w-5" /> },
-    { label: 'Courses & Bank', href: '/manager/subjects', icon: <BookOpen className="h-5 w-5" /> },
-    { label: 'Daily Monitor', href: '/manager/submissions', icon: <CheckSquare className="h-5 w-5" /> },
-    { label: 'Classes & Attendance', href: '/manager/classes', icon: <Calendar className="h-5 w-5" /> },
-    { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
-    { label: 'Mock Exams', href: '/manager/assessments', icon: <Award className="h-5 w-5" /> },
-    { label: 'Subscriptions', href: '/manager/subscriptions', icon: <CreditCard className="h-5 w-5" /> },
-    { label: 'Referral Growth', href: '/manager/referrals', icon: <TrendingUp className="h-5 w-5" /> },
-    { label: 'My Referrals', href: '/referrals', icon: <Sparkles className="h-5 w-5" /> },
-    { label: 'Reminders & Alerts', href: '/manager/notifications', icon: <Bell className="h-5 w-5" /> },
-    { label: 'Reports & Analytics', href: '/manager/reports', icon: <FileBarChart2 className="h-5 w-5" /> },
+  const managerSections: NavSection[] = [
+    {
+      label: 'Overview',
+      items: [
+        { label: 'Overview', href: '/manager', icon: <LayoutDashboard className="h-5 w-5" /> },
+      ],
+    },
+    {
+      label: 'People',
+      items: [
+        { label: 'Students', href: '/manager/students', icon: <Users className="h-5 w-5" /> },
+        { label: 'Tutors', href: '/manager/tutors', icon: <User className="h-5 w-5" /> },
+      ],
+    },
+    {
+      label: 'Academics',
+      items: [
+        { label: 'Courses & Bank', href: '/manager/subjects', icon: <BookOpen className="h-5 w-5" /> },
+        { label: 'Daily Monitor', href: '/manager/submissions', icon: <CheckSquare className="h-5 w-5" /> },
+        { label: 'Classes & Attendance', href: '/manager/classes', icon: <Calendar className="h-5 w-5" /> },
+        { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
+        { label: 'Mock Exams', href: '/manager/assessments', icon: <Award className="h-5 w-5" /> },
+      ],
+    },
+    {
+      label: 'Operations',
+      items: [
+        { label: 'Subscriptions', href: '/manager/subscriptions', icon: <CreditCard className="h-5 w-5" /> },
+        { label: 'Referral Growth', href: '/manager/referrals', icon: <TrendingUp className="h-5 w-5" /> },
+        { label: 'Reminders & Alerts', href: '/manager/notifications', icon: <Bell className="h-5 w-5" /> },
+      ],
+    },
+    {
+      label: 'Insights',
+      items: [
+        { label: 'Reports & Analytics', href: '/manager/reports', icon: <FileBarChart2 className="h-5 w-5" /> },
+        { label: 'My Referrals', href: '/referrals', icon: <Sparkles className="h-5 w-5" /> },
+      ],
+    },
   ];
 
-  const adminOpsNav: NavItem[] = [
-    { label: 'Tutors & Operations', href: '/manager/tutors', icon: <Users className="h-5 w-5" /> },
-    { label: 'Approved Students', href: '/manager/students', icon: <User className="h-5 w-5" /> },
-    { label: '4hr Daily Monitor', href: '/manager/submissions', icon: <CheckSquare className="h-5 w-5" /> },
-    { label: 'Classes & Attendance', href: '/manager/classes', icon: <Calendar className="h-5 w-5" /> },
-    { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
-    { label: 'Referrals & Rewards', href: '/referrals', icon: <Award className="h-5 w-5" /> },
-    { label: 'Analytics & Reports', href: '/manager/reports', icon: <FileBarChart2 className="h-5 w-5" /> },
+  const adminOpsSections: NavSection[] = [
+    {
+      label: 'Operations',
+      items: [
+        { label: 'Tutors & Operations', href: '/manager/tutors', icon: <Users className="h-5 w-5" /> },
+        { label: 'Approved Students', href: '/manager/students', icon: <User className="h-5 w-5" /> },
+        { label: '4hr Daily Monitor', href: '/manager/submissions', icon: <CheckSquare className="h-5 w-5" /> },
+        { label: 'Classes & Attendance', href: '/manager/classes', icon: <Calendar className="h-5 w-5" /> },
+        { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
+      ],
+    },
+    {
+      label: 'Insights & Account',
+      items: [
+        { label: 'Referrals & Rewards', href: '/referrals', icon: <Award className="h-5 w-5" /> },
+        { label: 'Analytics & Reports', href: '/manager/reports', icon: <FileBarChart2 className="h-5 w-5" /> },
+      ],
+    },
   ];
 
-  const tutorNav: NavItem[] = [
-    { label: 'Tutor Home', href: '/tutor', icon: <LayoutDashboard className="h-5 w-5" /> },
-    { label: 'Classes & Attendance', href: '/tutor/classes', icon: <Calendar className="h-5 w-5" /> },
-    { label: 'My Students', href: '/tutor/students', icon: <Users className="h-5 w-5" /> },
-    { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
-    { label: 'Referrals & Rewards', href: '/referrals', icon: <Award className="h-5 w-5" /> },
+  const tutorSections: NavSection[] = [
+    {
+      label: 'Teaching',
+      items: [
+        { label: 'Tutor Home', href: '/tutor', icon: <LayoutDashboard className="h-5 w-5" /> },
+        { label: 'Classes & Attendance', href: '/tutor/classes', icon: <Calendar className="h-5 w-5" /> },
+        { label: 'My Students', href: '/tutor/students', icon: <Users className="h-5 w-5" /> },
+        { label: 'Topic Struggles', href: '/tutor/forum', icon: <MessageSquare className="h-5 w-5" /> },
+      ],
+    },
+    {
+      label: 'Account',
+      items: [
+        { label: 'Referrals & Rewards', href: '/referrals', icon: <Award className="h-5 w-5" /> },
+      ],
+    },
   ];
 
-  const referralPartnerNav: NavItem[] = [
-    { label: 'Referrals & Rewards', href: '/referrals', icon: <Award className="h-5 w-5" />, highlight: true },
+  const referralPartnerSections: NavSection[] = [
+    {
+      label: 'Account',
+      items: [
+        { label: 'Referrals & Rewards', href: '/referrals', icon: <Award className="h-5 w-5" />, highlight: true },
+      ],
+    },
   ];
 
-  const adminNav: NavItem[] = [
-    { label: 'Founder Overview', href: '/admin', icon: <ShieldCheck className="h-5 w-5" /> },
-    ...managerNav,
-    { label: 'Users & Roles', href: '/admin/users', icon: <Users className="h-5 w-5" /> },
-    { label: 'Programme Settings', href: '/admin/settings', icon: <Settings className="h-5 w-5" /> },
-    { label: 'Audit Logs', href: '/admin/audit-logs', icon: <ClipboardList className="h-5 w-5" /> },
+  const adminSections: NavSection[] = [
+    {
+      label: 'Administration',
+      items: [
+        { label: 'Founder Overview', href: '/admin', icon: <ShieldCheck className="h-5 w-5" /> },
+        { label: 'Users & Roles', href: '/admin/users', icon: <Users className="h-5 w-5" /> },
+        { label: 'Programme Settings', href: '/admin/settings', icon: <Settings className="h-5 w-5" /> },
+        { label: 'Audit Logs', href: '/admin/audit-logs', icon: <ClipboardList className="h-5 w-5" /> },
+      ],
+    },
+    ...managerSections,
   ];
 
-  const navItems =
+  const navSections: NavSection[] =
     role === 'super_admin'
-      ? adminNav
+      ? adminSections
       : role === 'programme_manager'
-        ? managerNav
+        ? managerSections
         : role === 'admin'
-          ? adminOpsNav
+          ? adminOpsSections
           : role === 'referral_partner'
-            ? referralPartnerNav
+            ? referralPartnerSections
             : role === 'tutor'
-              ? tutorNav
-              : studentNav;
+              ? tutorSections
+              : studentSections;
 
+  const navItems = navSections.flatMap((section) => section.items);
   const mobileQuickTabs = navItems.slice(0, 4);
 
   const isSuspendedStudent =
@@ -161,10 +247,33 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
     );
   }
 
+  const renderNavItem = (item: NavItem, onNavigate?: () => void) => {
+    const active = pathname === item.href;
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        onClick={onNavigate}
+        className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+          item.highlight
+            ? active
+              ? 'bg-yellow-400 font-bold text-blue-950 shadow-sm'
+              : 'bg-yellow-400/95 font-bold text-blue-950 hover:bg-yellow-300'
+            : active
+              ? 'bg-blue-800 text-white shadow-sm'
+              : 'text-blue-100 hover:bg-blue-900/70 hover:text-white'
+        }`}
+      >
+        {item.icon}
+        <span>{item.label}</span>
+      </Link>
+    );
+  };
+
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen bg-slate-50 lg:h-screen lg:overflow-hidden">
       {/* Desktop Sidebar */}
-      <aside className="sidebar-waves hidden w-64 shrink-0 flex-col bg-gradient-to-b from-[#0033E0] via-[#002CFF] to-[#001BB4] text-white lg:sticky lg:top-0 lg:flex lg:h-screen">
+      <aside className="sidebar-waves hidden w-64 shrink-0 flex-col bg-gradient-to-b from-[#0033E0] via-[#002CFF] to-[#001BB4] text-white lg:flex lg:h-screen">
         <div className="flex items-center gap-3 border-b border-white/15 px-5 py-4">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-yellow-400 text-sm font-extrabold text-blue-950">
             {initials}
@@ -179,28 +288,19 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-          {navItems.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                  item.highlight
-                    ? active
-                      ? 'bg-yellow-400 font-bold text-blue-950 shadow-sm'
-                      : 'bg-yellow-400/95 font-bold text-blue-950 hover:bg-yellow-300'
-                    : active
-                      ? 'bg-blue-800 text-white shadow-sm'
-                      : 'text-blue-100 hover:bg-blue-900/70 hover:text-white'
-                }`}
-              >
-                {item.icon}
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
+        <nav className="flex-1 overflow-y-auto overscroll-contain px-3 py-4">
+          <div className="space-y-5">
+            {navSections.map((section) => (
+              <div key={section.label}>
+                <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-blue-200/70">
+                  {section.label}
+                </div>
+                <div className="space-y-1">
+                  {section.items.map((item) => renderNavItem(item))}
+                </div>
+              </div>
+            ))}
+          </div>
         </nav>
 
         <div className="border-t border-white/15 p-4">
@@ -215,7 +315,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main Content Column */}
-      <div className="flex flex-1 flex-col min-w-0">
+      <div className="flex flex-1 flex-col min-w-0 lg:h-screen lg:overflow-y-auto">
         {/* Mobile & Tablet Top Header */}
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 lg:px-8">
           <div className="flex items-center gap-3">
@@ -333,7 +433,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
             className="fixed inset-0 bg-slate-900/50"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="sidebar-waves relative flex w-72 max-w-[85vw] flex-col bg-gradient-to-b from-[#0033E0] via-[#002CFF] to-[#001BB4] text-white shadow-xl">
+          <div className="sidebar-waves relative flex h-full w-72 max-w-[85vw] flex-col bg-gradient-to-b from-[#0033E0] via-[#002CFF] to-[#001BB4] text-white shadow-xl">
             <div className="flex items-center justify-between border-b border-white/15 px-5 py-4">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow-400 text-sm font-extrabold text-blue-950">
@@ -351,27 +451,19 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-              {navItems.map((item) => {
-                const active = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
-                      item.highlight
-                        ? 'bg-yellow-400 font-bold text-blue-950'
-                        : active
-                          ? 'bg-blue-800 text-white'
-                          : 'text-blue-100 hover:bg-blue-900/70'
-                    }`}
-                  >
-                    {item.icon}
-                    <span>{item.label}</span>
-                  </Link>
-                );
-              })}
+            <nav className="flex-1 overflow-y-auto overscroll-contain px-3 py-4">
+              <div className="space-y-5">
+                {navSections.map((section) => (
+                  <div key={section.label}>
+                    <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-blue-200/70">
+                      {section.label}
+                    </div>
+                    <div className="space-y-1">
+                      {section.items.map((item) => renderNavItem(item, () => setMobileMenuOpen(false)))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </nav>
             <div className="border-t border-blue-900 p-4">
               <button
