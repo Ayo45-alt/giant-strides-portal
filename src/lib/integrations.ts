@@ -28,14 +28,31 @@ export async function triggerNotificationWebhook(payload: {
   studentName?: string;
   cohortId?: string;
   data?: Record<string, unknown>;
-}) {
+}): Promise<{ ok: boolean; error?: string }> {
   try {
-    await fetch('/api/notifications/dispatch', {
+    const res = await fetch('/api/notifications/dispatch', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
+      keepalive: true,
     });
+
+    const result = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      error?: string;
+      delivered?: boolean;
+    };
+
+    if (!res.ok || !result.ok) {
+      const error = result.error || `Automation dispatch failed (HTTP ${res.status})`;
+      console.warn(`Automation event "${payload.event}" failed:`, error);
+      return { ok: false, error };
+    }
+
+    return { ok: true };
   } catch (err) {
-    console.warn('Notification dispatch skipped:', err);
+    const error = err instanceof Error ? err.message : 'Network error';
+    console.warn(`Automation event "${payload.event}" failed:`, error);
+    return { ok: false, error };
   }
 }

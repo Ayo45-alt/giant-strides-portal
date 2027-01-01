@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { createClient } from '@supabase/supabase-js';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { postMakeWebhook } from '@/lib/server-webhook';
 
 async function requireStaffManager() {
   const supabase = await createServerSupabaseClient();
@@ -186,6 +187,22 @@ export async function POST(req: Request) {
       target_table: 'students',
       target_id: studData.id,
       details: { registrationId, studentIdNumber: studData.student_id_number },
+    });
+
+    await postMakeWebhook({
+      event: 'student_registered',
+      recipientEmail: email,
+      recipientPhone: String(reg.student_phone || '').trim(),
+      studentName: reg.student_full_name,
+      cohortId: defaultCohort?.id ?? undefined,
+      parentEmail: reg.guardian_email || undefined,
+      parentPhone: reg.guardian_phone || undefined,
+      data: {
+        studentIdNumber: studData.student_id_number,
+        tempPassword,
+        parentEmail: reg.guardian_email,
+        parentPhone: reg.guardian_phone,
+      },
     });
 
     return NextResponse.json({

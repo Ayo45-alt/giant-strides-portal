@@ -67,7 +67,7 @@ export default function LoginPage() {
     try {
       const supabase = createClient();
       const { error: resetErr } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: `${window.location.origin}/login`,
+        redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
       });
       if (resetErr) throw resetErr;
       setMessage('Password reset instructions have been sent to your email.');

@@ -81,8 +81,10 @@ export default function ManagerStudentsPage() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadStudents();
     loadEnrollments();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpsAdmin]);
 
   const updateApproval = async (studentId: string, status: ApprovalStatus) => {
@@ -165,19 +167,6 @@ export default function ManagerStudentsPage() {
         alert(data.error || 'Could not provision account');
         return;
       }
-
-      await triggerNotificationWebhook({
-        event: 'student_registered',
-        recipientEmail: data.email,
-        recipientPhone: data.phone,
-        studentName: data.fullName,
-        data: {
-          studentIdNumber: data.studentIdNumber,
-          tempPassword: data.tempPassword,
-          parentEmail: data.parentEmail,
-          parentPhone: data.parentPhone,
-        },
-      });
 
       setProvisionedResult(data);
       loadStudents();

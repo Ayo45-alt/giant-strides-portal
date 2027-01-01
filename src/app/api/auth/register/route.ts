@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { postMakeWebhook } from '@/lib/server-webhook';
 
 export async function POST(req: Request) {
   try {
@@ -163,6 +164,23 @@ export async function POST(req: Request) {
         // Ignore if `registrations` table is not present in standalone DB
       }
     }
+
+    // 6. Notify Make server-side so the welcome email is not lost if the browser closes.
+    await postMakeWebhook({
+      event: 'student_registered',
+      recipientEmail: String(email).trim(),
+      recipientPhone: String(phone || '').trim(),
+      studentName: String(fullName).trim(),
+      cohortId: cohortId || undefined,
+      parentEmail: String(parentEmail).trim(),
+      parentPhone: String(parentPhone).trim(),
+      data: {
+        studentIdNumber: studData.student_id_number,
+        parentName: String(parentName).trim(),
+        parentEmail: String(parentEmail).trim(),
+        parentPhone: String(parentPhone).trim(),
+      },
+    });
 
     return NextResponse.json({
       studentIdNumber: studData.student_id_number,

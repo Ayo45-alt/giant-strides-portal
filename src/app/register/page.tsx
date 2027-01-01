@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CheckCircle2, AlertCircle, ArrowRight, ArrowLeft } from 'lucide-react';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import { triggerNotificationWebhook } from '@/lib/integrations';
 import type { Cohort, Subject } from '@/types/database';
 
 export default function RegisterPage() {
@@ -55,6 +54,7 @@ export default function RegisterPage() {
   useEffect(() => {
     try {
       const ref = new URLSearchParams(window.location.search).get('ref');
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (ref) setForm((prev) => ({ ...prev, referralCode: ref.toUpperCase() }));
     } catch {
       // ignore
@@ -158,19 +158,6 @@ export default function RegisterPage() {
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Registration failed');
-
-      await triggerNotificationWebhook({
-        event: 'student_registered',
-        recipientEmail: form.email.trim(),
-        recipientPhone: form.phone.trim(),
-        studentName: form.fullName.trim(),
-        cohortId: form.cohortId,
-        data: {
-          studentIdNumber: data.studentIdNumber,
-          parentEmail: form.parentEmail.trim(),
-          parentPhone: form.parentPhone.trim(),
-        },
-      });
 
       setSuccessId(data.studentIdNumber);
     } catch (err) {
